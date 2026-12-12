@@ -66,7 +66,7 @@
 
 /* ------------------------------------------------------------ shrink to card */
 .shrink { position: relative; height: 260vh; background: var(--bg); }
-.shrink-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.shrink-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .shrink-media { position: absolute; inset: 0; aspect-ratio: auto; will-change: clip-path; }
 .shrink-media .media-inner { inset: 0; }
 .shrink-media::after { content: ''; position: absolute; inset: 0; background: rgba(12, 14, 18, 0.32); z-index: 1; pointer-events: none; }
@@ -167,7 +167,7 @@
 
 /* ------------------------------------------------------------ horizontal gallery */
 .hgallery { position: relative; }
-.hg-pin { height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: calc(var(--header) + 2vh) 0 4vh; }
+.hg-pin { height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: calc(var(--header) + 2vh) 0 4vh; }
 .hg-head { align-items: end; margin-bottom: 5vh; }
 .hg-head h2 { grid-column: 1 / 8; font-size: clamp(34px, 4.2vw, 72px); }
 .hg-head p { grid-column: 9 / 13; font-size: 16px; }

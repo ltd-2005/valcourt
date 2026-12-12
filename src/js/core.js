@@ -22,6 +22,16 @@ export function initScroll() {
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+ScrollTrigger.config({ ignoreMobileResize: true });
+gsap.config({ force3D: true });
+if (document.readyState !== 'complete') window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+
+/** Calls fn(true/false) when el comes into or leaves the screen (with a margin), so hidden loops can idle. */
+export function onVisible(el, fn, margin = '10% 0px') {
+  const io = new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting)), { rootMargin: margin });
+  io.observe(el);
+  return io;
+}
 export const scrollTo = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.6 }) : window.scrollTo({ top: typeof y === 'number' ? y : 0, behavior: 'smooth' }));
 
 // ------------------------------------------------------------ line splitting
@@ -200,31 +210,35 @@ export function initMenu() {
 
 // ------------------------------------------------------------ page transitions and loader
 const TKEY = 'valcourt-transition', LKEY = 'valcourt-seen';
-export function pageIntro(onReady) {
+const store_ = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* blocked */ } }, del: (k) => { try { sessionStorage.removeItem(k); } catch (e) { /* blocked */ } } };
+export function pageIntro(onReady, critical = Promise.resolve()) {
   const panel = $('[data-transition]');
   const loader = $('[data-loader]');
-  const fromTransition = sessionStorage.getItem(TKEY);
-  sessionStorage.removeItem(TKEY);
+  const fromTransition = store_.get(TKEY);
+  store_.del(TKEY);
   const done = () => { document.body.classList.remove('is-loading'); document.documentElement.classList.add('is-loaded'); onReady(); };
   if (reduced) { loader?.remove(); done(); return; }
   if (fromTransition) {
     loader?.remove();
     gsap.set(panel, { yPercent: 0 });
-    gsap.to(panel, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.1, onStart: done });
+    critical.then(() => gsap.to(panel, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05, onStart: done }));
     return;
   }
-  if (!sessionStorage.getItem(LKEY) && loader) {
-    sessionStorage.setItem(LKEY, '1');
+  if (!store_.get(LKEY) && loader) {
+    store_.set(LKEY, '1');
     const letters = $$('.loader-word span', loader), bar = $('.loader-bar i', loader);
-    gsap.timeline({ onComplete: () => loader.remove() })
-      .to(letters, { yPercent: -105, y: 0, duration: 1.1, ease: EASE, stagger: 0.05, startAt: { yPercent: 105 } })
-      .to(bar, { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, 0.1)
-      .to(letters, { yPercent: -210, duration: 0.8, ease: 'expo.in', stagger: 0.03 }, '+=0.15')
+    // letters rise and the bar fills while the first-screen photos load; it leaves once they are in (2.6 s at most)
+    const out = gsap.timeline({ paused: true, onComplete: () => loader.remove() })
+      .to(letters, { yPercent: -210, duration: 0.8, ease: 'expo.in', stagger: 0.03 })
       .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut', onStart: done }, '-=0.35');
+    const intro = gsap.timeline()
+      .to(letters, { yPercent: -105, y: 0, duration: 1.1, ease: EASE, stagger: 0.05, startAt: { yPercent: 105 } })
+      .to(bar, { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, 0.1);
+    Promise.all([critical, new Promise((r) => intro.eventCallback('onComplete', r))]).then(() => out.play());
     return;
   }
   loader?.remove();
-  done();
+  critical.then(done);
 }
 
 export function initTransitions() {
@@ -297,6 +311,9 @@ export function initFooter() {
   setup();
   window.addEventListener('resize', debounce(() => { setup(); ScrollTrigger.refresh(); }, 200));
   $('[data-to-top]', footer)?.addEventListener('click', () => scrollTo(0));
+  // the fixed footer sits under the page: keep it hidden, and its drift and pointer work idle, until the page lifts off it
+  let footerLive = false;
+  ScrollTrigger.create({ trigger: wrap, start: 'bottom bottom+=200', end: 'max', onToggle: (st) => { footerLive = st.isActive; footer.classList.toggle('is-live', st.isActive); } });
   if (reduced) { if (win) win.style.clipPath = 'none'; return; }
   const phone = () => window.innerWidth < 900;
   // the arch opens to the full stage, the dots dissolve, the letters climb at different speeds
@@ -318,9 +335,12 @@ export function initFooter() {
   });
   stage.addEventListener('pointerleave', () => { mx = null; px(0); py(0); lx.forEach((o) => o.x(0)); });
   gsap.ticker.add(() => {
-    lx.forEach((o) => {
+    if (!footerLive) return;
+    const rects = mx !== null ? lx.map((o) => o.l.getBoundingClientRect()) : null; // read everything first
+    lx.forEach((o, i) => {
       let target = 420;
-      if (mx !== null) { const r = o.l.getBoundingClientRect(); const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2)); target = 420 + 480 * Math.max(0, 1 - d / 420); }
+      if (rects) { const r = rects[i]; const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2)); target = 420 + 480 * Math.max(0, 1 - d / 420); }
+      if (Math.abs(target - o.w) < 0.5) return; // settled: no write
       o.w += (target - o.w) * 0.12;
       o.l.style.fontVariationSettings = `'wght' ${o.w.toFixed(0)}`;
     });
@@ -337,21 +357,20 @@ export function initMarquees() {
   });
   const measure = () => state.forEach((s) => (s.w = s.seq ? s.seq.offsetWidth : s.t.scrollWidth / 2));
   measure();
-  window.addEventListener('resize', debounce(measure, 200));
+  const ro = new ResizeObserver(() => measure());
+  state.forEach((s) => { if (s.seq) ro.observe(s.seq); s.live = true; onVisible(s.m, (v) => (s.live = v), '0px'); });
   // pointer: words near the pointer grow heavier, which pushes the rest of the line along
   state.forEach((s) => {
     s.m.addEventListener('pointermove', (e) => { s.px = e.clientX; s.py = e.clientY; });
     s.m.addEventListener('pointerleave', () => { s.px = null; });
   });
-  let dir = -1, frame = 0;
+  let dir = -1;
   gsap.ticker.add(() => {
-    frame++;
     const v = lenis ? lenis.velocity : 0;
     if (v > 0.5) dir = -1; else if (v < -0.5) dir = 1;
     const speed = reduced ? 0 : (0.6 + Math.min(Math.abs(v), 60) * 0.35) * dir;
     state.forEach((s) => {
-      if (frame % 20 === 0) s.w = s.seq ? s.seq.offsetWidth : s.w;
-      if (!s.w) return;
+      if (!s.w || !s.live) return;
       const hovering = s.px !== null;
       s.x += hovering ? speed * 0.25 : speed;
       if (s.x <= -s.w) s.x += s.w;
@@ -359,17 +378,19 @@ export function initMarquees() {
       s.t.style.transform = `translate3d(${s.x}px,0,0)`;
       if (hovering || s.hot) {
         s.hot = hovering;
-        s.words.forEach((w) => {
+        const rects = hovering ? s.words.map((w) => w.getBoundingClientRect()) : null; // read everything first
+        s.words.forEach((w, k) => {
           let target = 480;
           if (hovering) {
-            const r = w.getBoundingClientRect();
+            const r = rects[k];
             const d = s.px < r.left ? r.left - s.px : s.px > r.right ? s.px - r.right : 0;
             target = 480 + 420 * Math.max(0, 1 - d / 260);
             w.classList.toggle('is-hot', d === 0 && s.py > r.top && s.py < r.bottom);
           } else w.classList.remove('is-hot');
-          const cur = parseFloat(w.dataset.wg || 480);
+          const cur = w._wg || 480;
+          if (Math.abs(target - cur) < 0.5) return;
           const next = cur + (target - cur) * 0.18;
-          w.dataset.wg = next;
+          w._wg = next;
           w.style.fontVariationSettings = `'wght' ${next.toFixed(0)}`;
         });
       }

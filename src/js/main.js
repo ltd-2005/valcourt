@@ -15,6 +15,7 @@ import {
   initNumbers, initEstateMap, initFloatCards, initTilt, initRails, initPeople, initTestimonials, initQuartier, initMisc,
 } from './components.js';
 import { initHalftone, initKinetic, initPointerParallax, initGhosts } from './fx.js';
+import { initPhotos, criticalPhotos, registerPhotoCache } from './photos.js';
 
 document.documentElement.classList.add('js');
 if (reduced) document.documentElement.classList.add('no-motion');
@@ -22,6 +23,9 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
 async function start() {
+  initPhotos(); // before anything moves the layout: the first screen is measured as the visitor sees it
+  const critical = criticalPhotos(2600);
+  registerPhotoCache(document.body.dataset.base || '/');
   // measure lines only once the two typefaces are ready
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* fonts API missing */ }
   initScroll();
@@ -61,7 +65,7 @@ async function start() {
     initMisc();
     initReveals();
     ScrollTrigger.refresh();
-  });
+  }, critical);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

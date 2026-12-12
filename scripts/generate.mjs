@@ -54,19 +54,44 @@ const fileName = (photo) => `${photo.n}-${photo.slug}.${photo.png ? 'png' : 'jpg
 function findImage(id) { const ph = photoOf(spotOf(id)); imageLog.set(spotOf(id), ph); return fileForPhoto(ph); }
 function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
 
+// Web photos built by tools/make-photos.py: AVIF + WebP at several widths, listed in scripts/photos.json.
+const PHOTOS_JSON = path.join(ROOT, 'scripts', 'photos.json');
+const PHOTOS = fs.existsSync(PHOTOS_JSON) ? JSON.parse(fs.readFileSync(PHOTOS_JSON, 'utf8')) : {};
+const webPhoto = (photo) => {
+  const m = PHOTOS[photo.n];
+  return m && m.name.replace(/^\d+-/, '') === photo.slug && m.widths.every((w) => fs.existsSync(path.join(IMG_DIR, `${m.name}-${w}.webp`))) ? m : null;
+};
+let pagePreloads = [];
+
+/** <picture> for one photo. Below-the-fold photos ship their srcset held in data-srcset;
+ *  src/js/photos.js starts them in order (first screen first) with measured sizes. */
+function picture(photo, label, { eager = false, sizes = '100vw', cls = '' } = {}) {
+  const m = webPhoto(photo);
+  if (!m) return null;
+  const set = (ext) => m.widths.map((w) => `${u(`images/${m.name}-${w}.${ext}`)} ${w}w`).join(', ');
+  const attr = eager ? 'srcset' : 'data-srcset';
+  if (eager) pagePreloads.push(`<link rel="preload" as="image" type="image/avif" imagesrcset="${set('avif')}" imagesizes="${sizes}" fetchpriority="high">`);
+  const sz = eager ? ` sizes="${sizes}"` : '';
+  return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" ${attr}="${set('avif')}"${sz}><img ${attr}="${set('webp')}"${sz} data-w="${m.widths.join(',')}" width="${m.w}" height="${m.h}" alt="${esc(label)}" decoding="async"${eager ? ' fetchpriority="high" data-eager' : ' loading="lazy"'} data-photo-img></picture>`;
+}
+const tint = (photo) => { const m = webPhoto(photo); return m ? `background-color:${m.color};background-image:url(${m.lqip});` : ''; };
+
 /** A media frame. Uses the real photo when present, otherwise a labelled placeholder. */
-function media(id, label, { ratio = '4/5', cls = '', speed = 0.12, attrs = '', eager = false } = {}) {
+function media(id, label, { ratio = '4/5', cls = '', speed = 0.12, attrs = '', eager = false, sizes } = {}) {
   const spot = spotOf(id), photo = photoOf(spot);
-  const file = findImage(id);
-  const inner = file
-    ? `<img src="${u('images/' + file)}" alt="${esc(label)}" ${eager ? '' : 'loading="lazy"'} decoding="async">`
-    : `<div class="ph" data-tone="${photo.n % 6}"><span class="ph-label">${esc(photo.title)}</span><span class="ph-file">${fileName(photo)}</span></div>`;
-  return `<div class="media ${cls}" style="--ratio:${ratio}" data-photo="${photo.n}" ${attrs}><div class="media-inner" data-speed="${speed}">${inner}</div></div>`;
+  findImage(id);
+  const m = webPhoto(photo);
+  const cover = m ? `max(100vw, ${Math.round((100 * m.w) / m.h)}vh)` : '100vw';
+  const inner = picture(photo, label, { eager, sizes: sizes || cover })
+    || `<div class="ph" data-tone="${photo.n % 6}"><span class="ph-label">${esc(photo.title)}</span><span class="ph-file">${fileName(photo)}</span></div>`;
+  return `<div class="media ${cls}${m ? ' has-photo' : ''}" style="--ratio:${ratio}" data-photo="${photo.n}" ${attrs}><div class="media-inner" data-speed="${speed}" style="${tint(photo)}">${inner}</div></div>`;
 }
 
 function inlineMedia(id, label) {
-  const photo = photoOf(spotOf(id)), file = findImage(id);
-  return file ? `<img src="${u('images/' + file)}" alt="${esc(label)}">` : `<span class="ph" data-tone="${photo.n % 6}" aria-label="${esc(label)}"></span>`;
+  const photo = photoOf(spotOf(id));
+  findImage(id);
+  const pic = picture(photo, label);
+  return pic ? pic.replace('<picture>', `<picture class="inl" style="${tint(photo)}">`) : `<span class="ph" data-tone="${photo.n % 6}" aria-label="${esc(label)}"></span>`;
 }
 
 // Trim every place's photo list to its spots (2 for homes, buildings and gardens; 1 or 2 for rooms; 1 for services).
@@ -155,6 +180,7 @@ function layout({ title, description, body, page = 'page', theme = 'light' }) {
 <meta property="og:description" content="${esc(description)}">
 <meta name="theme-color" content="#ECEAE5">
 <link rel="icon" href="${u('favicon.svg')}" type="image/svg+xml">
+${pagePreloads.splice(0).join('\n')}
 <script type="module" src="/js/main.js"></script>
 </head>
 <body class="is-loading" data-page="${page}" data-base="${BASE}">
@@ -485,10 +511,10 @@ function home() {
 <section class="hero" data-hero data-theme="dark">
   <div class="hero-sticky">
     <div class="hero-sky hero-layer" data-depth="0.15">
-      ${findImage('hero-sky') ? media('hero-sky', 'Cloudy blue sky', { ratio: 'auto', speed: 0, eager: true, cls: 'hero-sky-img' }) : '<div class="sky-gradient"></div><div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'}
+      ${webPhoto(photoOf('hero-sky')) ? media('hero-sky', 'Cloudy blue sky', { ratio: 'auto', speed: 0, eager: true, cls: 'hero-sky-img', sizes: 'max(70vw, 105vh)' }) : '<div class="sky-gradient"></div><div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'}
     </div>
     <h1 class="hero-title hero-layer" data-depth="0.35" aria-label="Valcourt">${'VALCOURT'.split('').map((l) => `<span>${l}</span>`).join('')}</h1>
-    <div class="hero-building hero-layer" data-depth="0.7">${findImage('hero-building') ? `<img src="${u('images/' + findImage('hero-building'))}" alt="Le Grand Valcourt, the centrepiece building">` : buildingSVG()}</div>
+    <div class="hero-building hero-layer" data-depth="0.7">${(findImage('hero-building'), picture(photoOf('hero-building'), 'Le Grand Valcourt, the centrepiece building', { eager: true, sizes: 'min(124vw, 116vh)' })) || buildingSVG()}</div>
     <div class="hero-shade"></div><div class="hero-dim"></div>
     <p class="hero-sub hero-layer" data-depth="0.9">A walled estate of gardens and stone<br>in the 16th arrondissement of Paris</p>
     ${factsBar(D.facts, 'hero-facts')}
@@ -694,7 +720,7 @@ function storyPage(s, i) {
     ${split('h1', s.title, 'art-title')}
     <p class="art-lead h-md" data-split>${s.lead}</p>
   </header>
-  <div class="art-hero">${media(`story-${s.slug}-1`, `${s.title}, lead image`, { ratio: '16/9', speed: 0.12, attrs: 'data-clip', eager: true })}</div>
+  <div class="art-hero">${media(`story-${s.slug}-1`, `${s.title}, lead image`, { ratio: '16/9', speed: 0.12, attrs: 'data-clip', eager: true, sizes: 'min(100vw, 1600px)' })}</div>
   <div class="art-body grid">
     <div class="art-text">
       <p data-fade>${s.body[0]}</p>
@@ -719,7 +745,7 @@ function personPage(p, i) {
   const body = `
 <section class="person grid" data-theme="light">
   <a class="art-back" href="${u('personnes/')}">Personnes</a>
-  <div class="person-portrait">${media(`person-${p.slug}-1`, `${p.name}, ${p.role.toLowerCase()}`, { ratio: '3/4', speed: 0.1, attrs: 'data-clip', eager: true })}</div>
+  <div class="person-portrait">${media(`person-${p.slug}-1`, `${p.name}, ${p.role.toLowerCase()}`, { ratio: '3/4', speed: 0.1, attrs: 'data-clip', eager: true, sizes: '(max-width: 900px) 140vw, 60vw' })}</div>
   <div class="person-text">
     ${split('h1', p.name, 'person-name')}
     <p class="person-role"><span class="tag">${p.role}</span> <span class="muted">${p.since}</span></p>
@@ -885,6 +911,8 @@ write('404.html', notFound());
 // image checklist
 // Every spot must be used somewhere, and the site must not invent new ones.
 const unusedSpots = Object.keys(SPOTS).filter((k) => !imageLog.has(k) && k !== 'hero-sky');
+const missing = IMAGES.filter((i) => !webPhoto(i)).map((i) => i.n);
+if (missing.length) console.warn('Photos without web files (placeholders shown):', missing.join(', '));
 if (unusedSpots.length) console.warn('Spots not placed on any page:', unusedSpots.join(', '));
 writeImageDocs({ ROOT, IMAGES, SPOTS, BATCHES, fileName, fileForPhoto });
 console.log(`Generated pages. ${Object.keys(SPOTS).length} photo spots, ${IMAGES.length} photos.`);

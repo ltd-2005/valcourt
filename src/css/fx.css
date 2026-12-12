@@ -1,11 +1,10 @@
 /* ------------------------------------------------------------ film grain over the whole site */
 body::after {
-  content: ''; position: fixed; inset: -50%; z-index: 96; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply;
+  content: ''; position: fixed; inset: 0; z-index: 96; pointer-events: none; opacity: 0.09;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
 }
-@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
-.no-motion body::after { animation: none; }
+/* the grain is static and blends normally: an animated multiply layer four screens big cost most of the dropped frames.
+   On this light ground the difference from multiply is under half a level of brightness. */
 
 /* ------------------------------------------------------------ section textures */
 .tx-hatch, .tx-check, .tx-dots, .tx-grid, .tx-grass { position: relative; isolation: isolate; }
@@ -40,9 +39,9 @@ body::after {
   mix-blend-mode: screen; opacity: 0.85;
   transition: --dot 1.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 1.8s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.media.has-dots.is-dev::before { --dot: 0px; opacity: 0; }
+.media.has-dots.is-dev::before { --dot: 0px; opacity: 0; visibility: hidden; transition: --dot 1.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 1.8s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 1.8s; }
 /* hovering a card brings a light screen back for a moment */
-a:hover > .media.has-dots.is-dev::before, a:hover .rcard-media .media.has-dots.is-dev::before, .love:hover .media.has-dots::before { --dot: 0.9px; opacity: 0.5; transition-duration: 0.5s; }
+a:hover > .media.has-dots.is-dev::before, a:hover .rcard-media .media.has-dots.is-dev::before, .love:hover .media.has-dots::before { --dot: 0.9px; opacity: 0.5; visibility: visible; transition: --dot 0.5s, opacity 0.5s, visibility 0s; }
 
 /* ------------------------------------------------------------ ghost words behind sections */
 .ghost { position: absolute; left: -2vw; top: 4vh; z-index: -1; pointer-events: none; font-family: var(--display); font-size: clamp(120px, 26vw, 460px); line-height: 0.8; letter-spacing: -0.06em; font-variation-settings: 'wght' 700; color: transparent; -webkit-text-stroke: 1px rgba(22, 22, 22, 0.13); white-space: nowrap; }

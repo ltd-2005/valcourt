@@ -1,5 +1,5 @@
 // Halftone develop, kinetic type, cursor parallax and background ghost words.
-import { gsap, ScrollTrigger, $, $$, reduced, finePointer, lenis } from './core.js';
+import { gsap, ScrollTrigger, $, $$, reduced, finePointer, lenis, onVisible } from './core.js';
 
 // Photos start as a coarse halftone screen and develop as they come into view.
 export function initHalftone() {
@@ -28,10 +28,14 @@ export function initKinetic() {
     const ws = letters.map(() => 560);
     h.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; });
     h.addEventListener('pointerleave', () => { mx = null; });
+    let live = true;
+    onVisible(h, (v) => (live = v), '0px');
     gsap.ticker.add(() => {
+      if (!live) return;
+      const rects = mx !== null ? letters.map((l) => l.getBoundingClientRect()) : null; // read everything first
       letters.forEach((l, i) => {
         let t = 560;
-        if (mx !== null) { const r = l.getBoundingClientRect(); const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2)); t = 560 + 340 * Math.max(0, 1 - d / 300); }
+        if (rects) { const r = rects[i]; const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2)); t = 560 + 340 * Math.max(0, 1 - d / 300); }
         if (Math.abs(t - ws[i]) < 0.5) return;
         ws[i] += (t - ws[i]) * 0.14;
         l.style.fontVariationSettings = `'wght' ${ws[i].toFixed(0)}`;
@@ -55,11 +59,12 @@ export function initKinetic() {
 export function initPointerParallax() {
   const els = $$('[data-pointer]');
   if (!els.length || reduced || !finePointer) return;
-  const st = els.map((el) => ({ el, s: parseFloat(el.dataset.pointer) || 12, x: 0, y: 0 }));
+  const st = els.map((el) => { const o = { el, s: parseFloat(el.dataset.pointer) || 12, x: 0, y: 0, live: false }; onVisible(el, (v) => (o.live = v), '0px'); return o; });
   let nx = 0, ny = 0;
   window.addEventListener('pointermove', (e) => { nx = e.clientX / window.innerWidth - 0.5; ny = e.clientY / window.innerHeight - 0.5; });
   gsap.ticker.add(() => {
     st.forEach((o) => {
+      if (!o.live) return;
       const tx = -nx * o.s, ty = -ny * o.s;
       if (Math.abs(tx - o.x) < 0.05 && Math.abs(ty - o.y) < 0.05) return;
       o.x += (tx - o.x) * 0.07; o.y += (ty - o.y) * 0.07;

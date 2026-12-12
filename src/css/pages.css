@@ -12,7 +12,7 @@
 .dhero-facts .fact:last-child { text-align: right; }
 @media (max-width: 900px) { .dhero-sub { left: var(--m); top: auto; bottom: 150px; } .dhero-title { top: 30vh; max-width: calc(100vw - 2 * var(--m)); font-size: clamp(40px, 11vw, 64px); } .dhero-facts { grid-template-columns: repeat(2, 1fr); row-gap: 10px; } }
 
-.dcontent { position: relative; z-index: 5; background: var(--bg); box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.15); }
+.dcontent { position: relative; z-index: 5; background: var(--bg); }
 .dintro { padding-block: 12vh 12vh; row-gap: 40px; }
 .dlead { grid-column: 1 / 8; font-size: clamp(24px, 2.4vw, 40px); }
 .dbody { grid-column: 8 / 12; padding-top: 0.6em; font-size: 17px; }
@@ -127,8 +127,8 @@
 /* ------------------------------------------------------------ stories index */
 .stories-page { padding-block: 6vh 14vh; }
 .cat-filter { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6vh; }
-.cat-filter button { height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); font-size: 14px; transition: background 0.4s, color 0.4s; }
-.cat-filter button.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cat-filter .btn { height: 34px; padding: 0 14px; font-size: 14px; border: 1px solid var(--ink); --btn-bg: transparent; }
+.cat-filter .btn.is-active { --btn-bg: var(--ink); --btn-fg: var(--bg); --btn-bg-h: #3a3936; --btn-fg-h: var(--bg); }
 .stories-grid { row-gap: 8vh; }
 .stories-grid .story-card { grid-column: span 4; }
 .stories-grid .story-card.is-big { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--g); align-items: end; }
@@ -144,3 +144,9 @@
 .legal-text h2 { margin: 30px 0 10px; }
 .nf { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--m); gap: 24px; align-items: flex-start; }
 @media (max-width: 900px) { .legal-text { grid-column: 1 / -1; } }
+
+/* placeholder captions in full-screen headers sit top right, clear of the titles and facts */
+.dhero .ph, .next .ph, .shrink .ph { justify-content: flex-start; align-items: flex-end; text-align: right; padding-top: calc(var(--header) + 24px); }
+.plan-media { color: var(--ink); }
+.plan-svg { width: 100%; height: auto; display: block; }
+.plan-svg text { font-family: var(--text); }

@@ -124,3 +124,28 @@ export function quartierMapSVG(places) {
   ${pins}
 </svg>`;
 }
+
+// A simple line-drawn floor plan, different for each home type.
+export function planSVG(slug, seed = 0) {
+  const W = 1000, H = 625;
+  let x = 0; const rnd = () => { x = (x * 9301 + 49297 + seed * 233 + slug.length * 17) % 233280; return x / 233280; };
+  for (const c of slug) x = (x + c.charCodeAt(0) * 31) % 233280;
+  const cols = 3 + Math.floor(rnd() * 3), left = 90, top = 80, w = 820, h = 440;
+  const xs = [left]; for (let i = 1; i < cols; i++) xs.push(left + Math.round((w / cols) * (i + (rnd() - 0.5) * 0.5))); xs.push(left + w);
+  const split = top + Math.round(h * (0.45 + rnd() * 0.15));
+  const names = ['Salon', 'Chambre', 'Cuisine', 'Bain', 'Bureau', 'Salle à manger', 'Chambre', 'Dressing'];
+  let s = `<svg class="plan-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Typical floor plan"><g fill="none" stroke="currentColor">`;
+  s += `<rect class="draw" x="${left}" y="${top}" width="${w}" height="${h}" stroke-width="6" pathLength="1"/>`;
+  xs.slice(1, -1).forEach((xx, i) => { s += `<line class="draw" x1="${xx}" y1="${i % 2 ? top : split}" x2="${xx}" y2="${i % 2 ? split : top + h}" stroke-width="3" pathLength="1"/>`; });
+  s += `<line class="draw" x1="${left}" y1="${split}" x2="${left + w * 0.78}" y2="${split}" stroke-width="3" pathLength="1"/>`;
+  // windows along the top wall
+  for (let i = 0; i < cols + 2; i++) { const wx = left + 40 + i * ((w - 80) / (cols + 1)); s += `<line x1="${wx}" y1="${top}" x2="${wx + 46}" y2="${top}" stroke="var(--bg)" stroke-width="8"/><line x1="${wx}" y1="${top - 4}" x2="${wx + 46}" y2="${top - 4}" stroke-width="1.5"/><line x1="${wx}" y1="${top + 4}" x2="${wx + 46}" y2="${top + 4}" stroke-width="1.5"/>`; }
+  // door swings
+  xs.slice(0, -1).forEach((xx, i) => { const dx = xx + 30; s += `<path d="M${dx} ${split} a40 40 0 0 ${i % 2} 40 ${i % 2 ? -40 : 40}" stroke-width="1.5" stroke-dasharray="4 4"/>`; });
+  // balcony
+  s += `<rect x="${left + 30}" y="${top - 46}" width="${w - 60}" height="26" stroke-width="1.5"/>`;
+  s += `</g><g font-size="15" fill="currentColor" font-family="var(--text)">`;
+  xs.slice(0, -1).forEach((xx, i) => { const cx = (xx + xs[i + 1]) / 2; s += `<text x="${cx}" y="${top + (split - top) / 2}" text-anchor="middle">${names[(i + seed) % names.length]}</text><text x="${cx}" y="${split + (top + h - split) / 2}" text-anchor="middle" opacity="0.6">${names[(i + seed + 3) % names.length]}</text>`; });
+  s += `<text x="${left}" y="${H - 30}" opacity="0.6">Typical plan, not to scale</text></g></svg>`;
+  return s;
+}

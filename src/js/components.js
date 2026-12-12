@@ -23,7 +23,7 @@ export function initHero() {
   tl.to(sky, { yPercent: 10, ease: 'none' }, 0)
     .to(title, { y: () => window.innerHeight * 0.2, scale: 0.92, ease: 'none' }, 0)
     .to(building, { y: () => -window.innerHeight * 0.12, scale: 1.08, ease: 'none' }, 0)
-    .to([sub, facts], { opacity: 0, y: -40, ease: 'none', duration: 0.3 }, 0)
+    .to([sub, facts], { opacity: 0, y: -40, ease: 'none', duration: 0.1 }, 0)
     .to($('.hero-dim', hero), { opacity: 0.58, ease: 'power1.in' }, 0);
   $$('.hero-scroll [data-split]', hero).forEach((p) => ScrollTrigger.create({ trigger: p, start: 'top 85%', once: true, onEnter: () => revealLines(p) }));
   if (!finePointer) return;

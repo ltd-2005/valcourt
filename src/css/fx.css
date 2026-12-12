@@ -1,0 +1,65 @@
+/* ------------------------------------------------------------ film grain over the whole site */
+body::after {
+  content: ''; position: fixed; inset: -50%; z-index: 96; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
+.no-motion body::after { animation: none; }
+
+/* ------------------------------------------------------------ section textures */
+.tx-hatch, .tx-check, .tx-dots, .tx-grid, .tx-grass { position: relative; isolation: isolate; }
+.tx-hatch::before, .tx-check::before, .tx-dots::before, .tx-grid::before, .tx-grass::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* fine linen weave */
+.tx-hatch::before { background: repeating-linear-gradient(45deg, rgba(22, 22, 22, 0.035) 0 1px, transparent 1px 6px), repeating-linear-gradient(-45deg, rgba(22, 22, 22, 0.02) 0 1px, transparent 1px 9px); }
+/* picnic tablecloth check */
+.tx-check::before {
+  background:
+    repeating-linear-gradient(0deg, rgba(22, 22, 22, 0.05) 0 28px, transparent 28px 56px),
+    repeating-linear-gradient(90deg, rgba(22, 22, 22, 0.05) 0 28px, transparent 28px 56px),
+    repeating-linear-gradient(45deg, rgba(22, 22, 22, 0.025) 0 1px, transparent 1px 4px);
+  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 85%, transparent);
+}
+/* halftone field that thins out across the section */
+.tx-dots::before { background: radial-gradient(circle, rgba(22, 22, 22, 0.22) 0 1.3px, transparent 1.6px) 0 0 / 9px 9px; mask-image: radial-gradient(ellipse at 80% 30%, #000, transparent 65%); }
+/* surveyor's grid behind the plan */
+.tx-grid::before { background: linear-gradient(rgba(22, 22, 22, 0.06) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(22, 22, 22, 0.06) 1px, transparent 1px) 0 0 / 40px 40px; mask-image: radial-gradient(ellipse at 60% 55%, #000 30%, transparent 75%); }
+/* short grass along the bottom of the day row */
+.tx-grass::before {
+  top: auto; height: 46%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='60'%3E%3Cg fill='none' stroke='%23161616' stroke-width='1' stroke-linecap='round' opacity='0.16'%3E%3Cpath d='M6 60q2-14 -3-24M12 60q-1-18 6-28M20 60q3-10 0-20M31 60q-3-16 -9-22M38 60q2-20 9-30M47 60q-1-12 -5-18M55 60q4-15 2-26M63 60q-2-19 -8-27M71 60q3-12 8-19M80 60q-2-16 2-30M86 60q1-9 -3-14'/%3E%3C/g%3E%3C/svg%3E") 0 100% / 90px 60px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='40'%3E%3Cg fill='none' stroke='%23161616' stroke-width='1' stroke-linecap='round' opacity='0.08'%3E%3Cpath d='M4 40q1-10 -3-16M15 40q-2-12 4-20M27 40q2-8 0-14M39 40q-3-11 -6-15M50 40q2-13 7-19M62 40q-1-9 -4-12'/%3E%3C/g%3E%3C/svg%3E") 22px 100% / 70px 40px repeat-x;
+  -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%);
+}
+[data-theme='dark'].tx-hatch::before { filter: invert(1); }
+
+/* ------------------------------------------------------------ halftone screen on photos, dissolving as they come into view */
+@property --dot { syntax: '<length>'; inherits: true; initial-value: 2.4px; }
+.media.has-dots::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; --dot: 2.4px;
+  background: radial-gradient(circle, var(--bg) 0 var(--dot), transparent calc(var(--dot) + 0.4px)) 0 0 / 6px 6px;
+  mix-blend-mode: screen; opacity: 0.85;
+  transition: --dot 1.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 1.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.media.has-dots.is-dev::before { --dot: 0px; opacity: 0; }
+/* hovering a card brings a light screen back for a moment */
+a:hover > .media.has-dots.is-dev::before, a:hover .rcard-media .media.has-dots.is-dev::before, .love:hover .media.has-dots::before { --dot: 0.9px; opacity: 0.5; transition-duration: 0.5s; }
+
+/* ------------------------------------------------------------ ghost words behind sections */
+.ghost { position: absolute; left: -2vw; top: 4vh; z-index: -1; pointer-events: none; font-family: var(--display); font-size: clamp(120px, 26vw, 460px); line-height: 0.8; letter-spacing: -0.06em; font-variation-settings: 'wght' 700; color: transparent; -webkit-text-stroke: 1px rgba(22, 22, 22, 0.13); white-space: nowrap; }
+.ghost > span { display: block; }
+.ghost-right { left: auto; right: -2vw; }
+[data-theme='dark'] .ghost { -webkit-text-stroke-color: rgba(236, 234, 229, 0.12); }
+.page-head, .numbers, .estate-map, .stories-sec, .visit-sec { position: relative; isolation: isolate; overflow: clip; }
+.page-head .ghost { top: auto; bottom: -4vh; left: auto; right: -3vw; }
+
+/* ------------------------------------------------------------ kinetic page titles */
+.page-title { font-family: var(--display); font-size: clamp(64px, 12vw, 220px); line-height: 0.86; letter-spacing: -0.055em; grid-column: 1 / -1; }
+.kt-mask { display: block; overflow: hidden; padding: 0.12em 0.08em 0.16em; margin: -0.12em -0.08em -0.16em; }
+.page-title.is-in .kt-mask { overflow: visible; }
+.kt-w { display: inline-block; white-space: nowrap; }
+.kt-l { display: inline-block; font-variation-settings: 'wght' 560; will-change: transform; }
+html.js .page-title:not(.is-in) .kt-l { transform: translateY(115%); }
+html:not(.js) .kt-l, .no-motion .kt-l { transform: none !important; }
+
+/* ------------------------------------------------------------ big type leans with scroll speed */
+.h-xl, .page-title, .marquee-sec .marquee { transform: skewX(calc(var(--lean, 0deg) * -1)); }

@@ -4,6 +4,7 @@ import '../css/base.css';
 import '../css/layout.css';
 import '../css/home.css';
 import '../css/pages.css';
+import '../css/fx.css';
 
 import {
   ScrollTrigger, reduced, initScroll, initSplits, initReveals, initCovers, initHeader, initMenu,
@@ -13,6 +14,7 @@ import {
   heroIntro, initHero, initShrink, initBuildingIndex, initResidences, initHGallery, initAccordion, initLife,
   initNumbers, initEstateMap, initFloatCards, initTilt, initRails, initPeople, initTestimonials, initQuartier, initMisc,
 } from './components.js';
+import { initHalftone, initKinetic, initPointerParallax, initGhosts } from './fx.js';
 
 document.documentElement.classList.add('js');
 if (reduced) document.documentElement.classList.add('no-motion');
@@ -50,7 +52,11 @@ async function start() {
   initQuartier();
   initMarquees();
   initMagnetic();
+  initPointerParallax();
+  initGhosts();
+  initHalftone();
   pageIntro(() => {
+    initKinetic();
     heroIntro();
     initMisc();
     initReveals();

@@ -78,14 +78,14 @@ export function initSplits() {
   window.addEventListener('resize', debounce(() => {
     if (Math.abs(window.innerWidth - w) < 40) return;
     w = window.innerWidth;
-    els.forEach((el) => { const shown = el.dataset.shown; const inners = splitLines(el); if (shown || reduced) gsap.set(inners, { yPercent: 0, y: 0 }); });
+    els.forEach((el) => { const shown = el.dataset.shown; const inners = splitLines(el); if (shown || reduced) { gsap.set(inners, { yPercent: 0, y: 0 }); el.classList.add('is-revealed'); } });
     ScrollTrigger.refresh();
   }, 250));
 }
 
 export function revealLines(el, delay = 0) {
   el.dataset.shown = '1';
-  return gsap.to($$('.line-inner', el), { y: 0, yPercent: 0, duration: 1.3, ease: EASE, stagger: 0.085, delay });
+  return gsap.to($$('.line-inner', el), { y: 0, yPercent: 0, duration: 1.3, ease: EASE, stagger: 0.085, delay, onComplete: () => el.classList.add('is-revealed') });
 }
 
 // ------------------------------------------------------------ reveals
@@ -262,14 +262,8 @@ export function initScrollbar() {
   if (lenis) lenis.on('scroll', upd); else window.addEventListener('scroll', upd, { passive: true });
 }
 
-export function initMagnetic() {
-  if (!finePointer || reduced) return;
-  $$('[data-magnetic]').forEach((el) => {
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3' }), yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3' });
-    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.3); yTo((e.clientY - r.top - r.height / 2) * 0.4); });
-    el.addEventListener('pointerleave', () => { gsap.to(el, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.4)' }); });
-  });
-}
+// Buttons stay where they are: hover is handled in CSS (colour dissolve, text roll, hard shadow).
+export function initMagnetic() {}
 
 export const cursor = (() => {
   let el, xTo, yTo, shown = false;
@@ -291,7 +285,8 @@ export const cursor = (() => {
 export function initFooter() {
   const footer = $('.site-footer'), wrap = $('[data-page-wrap]');
   if (!footer || !wrap) return;
-  const letters = $$('.footer-word span', footer);
+  const win = $('[data-ft-window]', footer), dots = $('.ft-dots', footer), photo = $('[data-ft-photo]', footer), stage = $('[data-ft-stage]', footer);
+  const letters = $$('[data-ft-l]', footer);
   const setup = () => {
     const fh = footer.offsetHeight;
     const curtain = !reduced && fh < window.innerHeight * 0.98;
@@ -301,36 +296,83 @@ export function initFooter() {
   };
   setup();
   window.addEventListener('resize', debounce(() => { setup(); ScrollTrigger.refresh(); }, 200));
-  if (reduced) { gsap.set(letters, { yPercent: 0 }); return; }
-  ScrollTrigger.create({
-    trigger: footer, start: 'top 75%', endTrigger: document.documentElement, end: 'bottom bottom',
-    onEnter: () => gsap.to(letters, { yPercent: 0, duration: 1.3, ease: EASE, stagger: 0.05 }),
-  });
-  // when the footer is fixed, the trigger above never moves, so also watch the wrap's bottom edge
-  ScrollTrigger.create({ trigger: wrap, start: 'bottom 45%', once: true, onEnter: () => gsap.to(letters, { yPercent: 0, duration: 1.3, ease: EASE, stagger: 0.05 }) });
-  gsap.fromTo($('.footer-inner', footer), { yPercent: -18 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: wrap, start: 'bottom bottom', end: () => `bottom ${window.innerHeight - footer.offsetHeight}px`, scrub: true } });
   $('[data-to-top]', footer)?.addEventListener('click', () => scrollTo(0));
+  if (reduced) { if (win) win.style.clipPath = 'none'; return; }
+  const phone = () => window.innerWidth < 900;
+  // the arch opens to the full stage, the dots dissolve, the letters climb at different speeds
+  const tl = gsap.timeline({ scrollTrigger: { trigger: wrap, start: 'bottom bottom', end: () => `bottom ${Math.max(0, window.innerHeight - footer.offsetHeight)}px`, scrub: 0.6, invalidateOnRefresh: true } });
+  tl.fromTo(win, { clipPath: () => (phone() ? 'inset(10% 18% 0% 18% round 30vw 30vw 0vw 0vw)' : 'inset(14% 36% 0% 36% round 16vw 16vw 0vw 0vw)') }, { clipPath: 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)', ease: 'power2.inOut' }, 0)
+    .fromTo(dots, { '--dot': '2.6px' }, { '--dot': '0.7px', ease: 'none' }, 0)
+    .fromTo($('.footer-inner', footer), { yPercent: -10 }, { yPercent: 0, ease: 'none' }, 0);
+  letters.forEach((l, i) => tl.fromTo(l, { yPercent: 60 + (i % 3) * 50 }, { yPercent: 0, ease: 'power2.out' }, 0));
+  // pointer: letters thicken near the pointer and the photo leans away from it
+  if (!finePointer) return;
+  const lx = letters.map((l) => ({ l, x: gsap.quickTo(l, 'x', { duration: 1.2, ease: 'power3' }), w: 420 }));
+  const px = gsap.quickTo(photo, 'x', { duration: 1.6, ease: 'power3' }), py = gsap.quickTo(photo, 'y', { duration: 1.6, ease: 'power3' });
+  let mx = null, my = null;
+  stage.addEventListener('pointermove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    const nx = e.clientX / window.innerWidth - 0.5, r = stage.getBoundingClientRect(), ny = (e.clientY - r.top) / r.height - 0.5;
+    px(-nx * 40); py(-ny * 30);
+    lx.forEach((o) => o.x(nx * 30 * parseFloat(o.l.dataset.depth)));
+  });
+  stage.addEventListener('pointerleave', () => { mx = null; px(0); py(0); lx.forEach((o) => o.x(0)); });
+  gsap.ticker.add(() => {
+    lx.forEach((o) => {
+      let target = 420;
+      if (mx !== null) { const r = o.l.getBoundingClientRect(); const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2)); target = 420 + 480 * Math.max(0, 1 - d / 420); }
+      o.w += (target - o.w) * 0.12;
+      o.l.style.fontVariationSettings = `'wght' ${o.w.toFixed(0)}`;
+    });
+  });
 }
 
 // ------------------------------------------------------------ marquees driven by scroll velocity
 export function initMarquees() {
-  const tracks = $$('[data-marquee] .marquee-track');
-  if (!tracks.length || reduced) return;
-  const state = tracks.map((t) => ({ t, x: 0, w: 0 }));
-  const measure = () => state.forEach((s) => (s.w = s.t.scrollWidth / 2));
+  const marquees = $$('[data-marquee]');
+  if (!marquees.length) return;
+  const state = marquees.map((m) => {
+    const t = $('.marquee-track', m), seq = $('.mq-seq', t);
+    return { m, t, seq, x: 0, w: 0, px: null, words: $$('.mq-word', m) };
+  });
+  const measure = () => state.forEach((s) => (s.w = s.seq ? s.seq.offsetWidth : s.t.scrollWidth / 2));
   measure();
   window.addEventListener('resize', debounce(measure, 200));
-  let dir = -1;
+  // pointer: words near the pointer grow heavier, which pushes the rest of the line along
+  state.forEach((s) => {
+    s.m.addEventListener('pointermove', (e) => { s.px = e.clientX; s.py = e.clientY; });
+    s.m.addEventListener('pointerleave', () => { s.px = null; });
+  });
+  let dir = -1, frame = 0;
   gsap.ticker.add(() => {
+    frame++;
     const v = lenis ? lenis.velocity : 0;
     if (v > 0.5) dir = -1; else if (v < -0.5) dir = 1;
-    const speed = (0.6 + Math.min(Math.abs(v), 60) * 0.35) * dir;
+    const speed = reduced ? 0 : (0.6 + Math.min(Math.abs(v), 60) * 0.35) * dir;
     state.forEach((s) => {
+      if (frame % 20 === 0) s.w = s.seq ? s.seq.offsetWidth : s.w;
       if (!s.w) return;
-      s.x += speed;
+      const hovering = s.px !== null;
+      s.x += hovering ? speed * 0.25 : speed;
       if (s.x <= -s.w) s.x += s.w;
       if (s.x > 0) s.x -= s.w;
       s.t.style.transform = `translate3d(${s.x}px,0,0)`;
+      if (hovering || s.hot) {
+        s.hot = hovering;
+        s.words.forEach((w) => {
+          let target = 480;
+          if (hovering) {
+            const r = w.getBoundingClientRect();
+            const d = s.px < r.left ? r.left - s.px : s.px > r.right ? s.px - r.right : 0;
+            target = 480 + 420 * Math.max(0, 1 - d / 260);
+            w.classList.toggle('is-hot', d === 0 && s.py > r.top && s.py < r.bottom);
+          } else w.classList.remove('is-hot');
+          const cur = parseFloat(w.dataset.wg || 480);
+          const next = cur + (target - cur) * 0.18;
+          w.dataset.wg = next;
+          w.style.fontVariationSettings = `'wght' ${next.toFixed(0)}`;
+        });
+      }
     });
   });
 }

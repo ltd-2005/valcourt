@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as D from './data.mjs';
-import { buildingSVG, estateMapSVG, quartierMapSVG } from './svg.mjs';
+import { buildingSVG, estateMapSVG, quartierMapSVG, planSVG } from './svg.mjs';
+import { IMAGES, SPOTS, photoOf } from './images.mjs';
+import { writeImageDocs } from './image-docs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
@@ -16,36 +18,66 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const byslug = (arr, s) => arr.find((x) => x.slug === s);
 
 // ------------------------------------------------------------------ images
+// The site has 70 photo spots (scripts/images.mjs), filled by 50 photos.
+// A photo file is public/images/<n>-<slug>.<ext>; the leading number is optional.
 const imageLog = new Map();
 const EXT = ['jpg', 'jpeg', 'png', 'webp', 'avif'];
-function findImage(id) {
-  for (const e of EXT) if (fs.existsSync(path.join(IMG_DIR, `${id}.${e}`))) return `${id}.${e}`;
+const imgFiles = fs.existsSync(IMG_DIR) ? fs.readdirSync(IMG_DIR) : [];
+function fileForPhoto(photo) {
+  for (const f of imgFiles) {
+    const m = f.match(/^(?:\d+-)?(.+)\.([a-z0-9]+)$/i);
+    if (m && m[1] === photo.slug && EXT.includes(m[2].toLowerCase())) return f;
+  }
   return null;
 }
+// Older slot names that now point at one of the 70 spots.
+const ALIAS = {
+  'nav-residences': 'residence-appartement-haussmann-1', 'nav-batiments': 'building-grand-valcourt-1', 'nav-jardins': 'garden-grande-cour-1',
+  'nav-espaces': 'space-bibliotheque-1', 'nav-services': 'service-conciergerie-1', 'nav-histoires': 'story-les-tilleuls-1',
+  'nav-personnes': 'garden-potager-2', 'nav-quartier': 'quartier-1',
+  'person-margaux-delaunay-1': 'garden-potager-2', 'person-hugo-marchetti-1': 'service-conciergerie-1', 'person-claire-varenne-1': 'story-l-escalier-1',
+  'person-theo-lambert-1': 'residence-atelier-1', 'person-ines-belkacem-1': 'garden-cour-des-tilleuls-2', 'person-jean-baptiste-roux-1': 'space-cave-1',
+  'person-amelie-fournier-1': 'story-le-miel-1', 'person-louis-perrin-1': 'building-pavillon-est-1',
+  'story-l-escalier-2': 'building-grand-valcourt-1', 'story-la-fontaine-2': 'garden-grande-cour-1', 'story-la-pierre-2': 'building-grand-valcourt-1',
+  'story-le-concierge-2': 'service-conciergerie-1', 'story-le-miel-2': 'garden-toits-verts-1', 'story-le-premier-hiver-2': 'garden-jardin-d-hiver-1',
+  'story-les-ateliers-2': 'residence-atelier-1', 'story-les-tilleuls-2': 'garden-cour-des-tilleuls-2',
+};
+function spotOf(id) {
+  const m = id.match(/^garden-(.+)-season-(\d)$/);
+  if (m) return ['season-spring', `garden-${m[1]}-1`, 'season-autumn', 'season-winter'][+m[2] - 1];
+  const s = ALIAS[id] || id;
+  if (!SPOTS[s]) throw new Error(`Unknown photo spot: ${id}`);
+  return s;
+}
+const photoN = (id) => SPOTS[spotOf(id)][0];
+const fileName = (photo) => `${photo.n}-${photo.slug}.${photo.png ? 'png' : 'jpg'}`;
+function findImage(id) { const ph = photoOf(spotOf(id)); imageLog.set(spotOf(id), ph); return fileForPhoto(ph); }
 function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
 
-/** A media frame. Uses the real image when present, otherwise a labelled placeholder. */
+/** A media frame. Uses the real photo when present, otherwise a labelled placeholder. */
 function media(id, label, { ratio = '4/5', cls = '', speed = 0.12, attrs = '', eager = false } = {}) {
-  if (!imageLog.has(id)) imageLog.set(id, label);
+  const spot = spotOf(id), photo = photoOf(spot);
   const file = findImage(id);
-  const tone = hash(id) % 6;
   const inner = file
     ? `<img src="${u('images/' + file)}" alt="${esc(label)}" ${eager ? '' : 'loading="lazy"'} decoding="async">`
-    : `<div class="ph" data-tone="${tone}"><span class="ph-label">${esc(label)}</span><span class="ph-file">${id}.jpg</span></div>`;
-  return `<div class="media ${cls}" style="--ratio:${ratio}" ${attrs}><div class="media-inner" data-speed="${speed}">${inner}</div></div>`;
+    : `<div class="ph" data-tone="${photo.n % 6}"><span class="ph-label">${esc(photo.title)}</span><span class="ph-file">${fileName(photo)}</span></div>`;
+  return `<div class="media ${cls}" style="--ratio:${ratio}" data-photo="${photo.n}" ${attrs}><div class="media-inner" data-speed="${speed}">${inner}</div></div>`;
 }
 
 function inlineMedia(id, label) {
-  if (!imageLog.has(id)) imageLog.set(id, label);
-  const file = findImage(id);
-  return file ? `<img src="${u('images/' + file)}" alt="${esc(label)}">` : `<span class="ph" data-tone="${hash(id) % 6}" aria-label="${esc(label)}"></span>`;
+  const photo = photoOf(spotOf(id)), file = findImage(id);
+  return file ? `<img src="${u('images/' + file)}" alt="${esc(label)}">` : `<span class="ph" data-tone="${photo.n % 6}" aria-label="${esc(label)}"></span>`;
 }
+
+// Trim every place's photo list to its spots (2 for homes, buildings and gardens; 1 or 2 for rooms; 1 for services).
+const trimShots = (arr, prefix) => arr.forEach((x) => { x.shots = x.shots.filter((_, k) => SPOTS[`${prefix}-${x.slug}-${k + 1}`]); });
+trimShots(D.residences, 'residence'); trimShots(D.buildings, 'building'); trimShots(D.gardens, 'garden'); trimShots(D.spaces, 'space'); trimShots(D.services, 'service');
 
 // ------------------------------------------------------------------ text helpers
 const split = (tag, text, cls = '', extra = '') => `<${tag} class="${cls}" data-split ${extra}>${text}</${tag}>`;
 const arrow = `<svg class="ico-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
-const linkBtn = (href, label, cls = '') => `<a class="link-btn ${cls}" href="${href}" data-magnetic><span class="dot"></span><span class="link-btn-text">${label}</span></a>`;
-const pill = (href, label, cls = '') => `<a class="pill ${cls}" href="${href}" data-magnetic><span class="pill-text" data-text="${esc(label)}">${label}</span></a>`;
+const linkBtn = (href, label, cls = '') => `<a class="link-btn ${cls}" href="${href}"><span class="dot"></span><span class="link-btn-text">${label}</span></a>`;
+const pill = (href, label, cls = '') => `<a class="pill ${cls}" href="${href}"><span class="pill-text" data-text="${esc(label)}">${label}</span></a>`;
 
 // ------------------------------------------------------------------ layout
 function header() {
@@ -81,20 +113,31 @@ function menu() {
 }
 
 function footer() {
-  const letters = 'VALCOURT'.split('').map((l) => `<span>${l}</span>`).join('');
+  // Letters of the wordmark, scattered across the stage at different heights.
+  const spots = [[2, 6], [13, 30], [24, 2], [37, 38], [50, 10], [62, 44], [74, 14], [86, 34]];
+  const letters = 'VALCOURT'.split('').map((l, i) => `<span class="ft-l" style="left:${spots[i][0]}%;top:${spots[i][1]}%" data-ft-l data-depth="${(0.4 + (i % 3) * 0.35).toFixed(2)}">${l}</span>`).join('');
   const navLinks = D.nav.map((n) => `<a href="${u(n.href)}">${n.label}</a>`).join('');
   return `
 <footer class="site-footer" data-theme="dark">
   <div class="footer-inner">
-    <div class="marquee" data-marquee><div class="marquee-track"><span>Vivre à Valcourt</span><i>/</i><span>Vivre à Valcourt</span><i>/</i><span>Vivre à Valcourt</span><i>/</i><span>Vivre à Valcourt</span><i>/</i></div></div>
+    <div class="ft-stage" data-ft-stage>
+      <div class="ft-window" data-ft-window>
+        <div class="ft-photo" data-ft-photo>${media('footer-photo', 'La Grande Cour from the roof at the end of a summer day', { ratio: 'auto', speed: 0 })}</div>
+        <div class="ft-dots" aria-hidden="true"></div>
+      </div>
+      <div class="ft-letters" aria-hidden="true">${letters}</div>
+      <div class="ft-call">
+        <p class="ft-line">Five stone buildings.<br><b>One great yard.</b></p>
+        <a class="pill pill-light" href="${u('visiter/')}"><span class="pill-text" data-text="Book a visit">Book a visit</span></a>
+      </div>
+    </div>
     <div class="footer-cols grid">
       <div class="footer-col"><h3>Visit</h3><p>${D.site.address}<br>${D.site.city}</p><p><a href="mailto:${D.site.email}">${D.site.email}</a><br><a href="tel:${D.site.phone.replace(/\s/g, '')}">${D.site.phone}</a></p></div>
       <div class="footer-col footer-nav"><h3>Navigation</h3>${navLinks}</div>
       <div class="footer-col"><h3>Follow</h3><a href="#" data-noop>Instagram</a><a href="#" data-noop>Pinterest</a><a href="#" data-noop>LinkedIn</a></div>
       <div class="footer-col"><h3>Letters from the estate</h3><p>Seasonal news from the gardens, the stories and the last homes available.</p>
-        <form class="news-form" data-news><label class="sr-only" for="news-email">Email</label><input id="news-email" type="email" placeholder="Email address" required><button type="submit">Subscribe</button><p class="form-done">Thank you. The next letter comes with the lime blossom.</p></form></div>
+        <form class="news-form" data-news><label class="sr-only" for="news-email">Email</label><input id="news-email" type="email" placeholder="Email address" required><button type="submit" class="btn btn-sub"><span class="pill-text" data-text="Subscribe">Subscribe</span></button><p class="form-done">Thank you. The next letter comes with the lime blossom.</p></form></div>
     </div>
-    <div class="footer-word" aria-hidden="true">${letters}</div>
     <div class="footer-base grid"><span>© ${new Date().getFullYear()} Domaine Valcourt. A fictional estate.</span><a href="${u('mentions-legales/')}">Legal notice</a><span>Paris 16e</span><button class="to-top" data-to-top>Back to top ${arrow}</button></div>
   </div>
 </footer>`;
@@ -137,10 +180,13 @@ function factsBar(list, cls = '') {
   return `<dl class="facts ${cls}">${list.map((f) => `<div class="fact"><dt>${f.k}</dt><dd>${f.v}</dd></div>`).join('')}</dl>`;
 }
 
+const ghost = (word, cls = '') => `<span class="ghost ${cls}" data-ghost aria-hidden="true"><span data-pointer="36">${word}</span></span>`;
 function pageHead(title, intro, { theme = 'light' } = {}) {
+  const letters = title.split(' ').map((w) => `<span class="kt-w">${[...w].map((c) => `<span class="kt-l">${c}</span>`).join('')}</span>`).join(' ');
   return `
 <section class="page-head grid" data-theme="${theme}">
-  ${split('h1', title, 'page-title')}
+  ${ghost(title.split(' ').pop())}
+  <h1 class="page-title" data-kt aria-label="${esc(title)}"><span class="kt-mask" aria-hidden="true">${letters}</span></h1>
   <p class="page-intro" data-fade>${intro}</p>
 </section>`;
 }
@@ -176,7 +222,7 @@ function residenceRow(r) {
 function residencesBrowser({ filters = false } = {}) {
   const filterUI = filters ? `
   <div class="filters" data-filters>
-    <button class="filters-pill" data-filters-toggle aria-expanded="false">Filters <span class="chev"></span></button>
+    <button class="filters-pill btn pill-dark" data-filters-toggle aria-expanded="false"><span class="pill-text" data-text="Filters">Filters</span> <span class="chev"></span></button>
     <div class="filters-panel">
       <fieldset><legend>Bedrooms</legend>${[['all', 'All'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4 and more']].map(([v, l], i) => `<label><input type="radio" name="beds" value="${v}" ${i === 0 ? 'checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>
       <fieldset><legend>Building</legend><label><input type="radio" name="building" value="all" checked><span>All</span></label>${D.buildings.filter((b) => b.homes).map((b) => `<label><input type="radio" name="building" value="${b.slug}"><span>${b.name}</span></label>`).join('')}</fieldset>
@@ -198,7 +244,9 @@ function buildingIndex() {
     const layout = [
       ['l-a', '3/4'], ['l-b', '4/5'], ['l-c', '1/1'],
     ];
-    const imgs = b.shots.slice(0, 3).map((s, k) => `<a href="${u(`batiments/${b.slug}/`)}" class="bi-img ${layout[(k + i) % 3][0]}-${k}" tabindex="-1">${media(`building-${b.slug}-${k + 1}`, s, { ratio: layout[(k + i) % 3][1], speed: 0.08 })}</a>`).join('');
+    const third = { 'grand-valcourt': 'garden-grande-cour-1', 'pavillon-est': 'residence-appartement-1', 'pavillon-ouest': 'space-bibliotheque-1', orangerie: 'garden-jardin-d-hiver-1', ateliers: 'residence-atelier-1' }[b.slug];
+    const list = [...b.shots.map((s, k) => ({ id: `building-${b.slug}-${k + 1}`, s })), { id: third, s: b.name }];
+    const imgs = list.map(({ id, s }, k) => `<a href="${u(`batiments/${b.slug}/`)}" class="bi-img ${layout[(k + i) % 3][0]}-${k}" tabindex="-1">${media(id, s, { ratio: layout[(k + i) % 3][1], speed: 0.08 })}</a>`).join('');
     return `<div class="bi-item" data-bi-item="${i}">${imgs}</div>`;
   }).join('');
   const labels = D.buildings.map((b, i) => `<a class="bi-label${i === 0 ? ' is-active' : ''}" href="${u(`batiments/${b.slug}/`)}" data-bi-label="${i}"><span class="bi-name">${b.name}</span><span class="tag">${b.role}</span><span class="bi-count">${b.homes ? `${b.homes} homes, ${b.floors} floors` : 'Shared pavilion'}</span></a>`).join('');
@@ -245,7 +293,7 @@ function spacesAccordion({ full = false } = {}) {
 function lifeStack() {
   const H = [100, 64, 82, 56, 74, 60, 88];
   return `
-<section class="day" data-theme="light" data-day>
+<section class="day tx-grass" data-theme="light" data-day>
   <div class="day-row">
     <div class="day-panel day-intro" style="--h:${H[0]}%" tabindex="0">
       <div class="day-intro-top"><h2 class="day-intro-title">A day at Valcourt</h2><p class="day-intro-text">From the first rake of the gravel to the last lamp in the ateliers, one day on the estate in six moments.</p></div>
@@ -266,7 +314,8 @@ function lifeStack() {
 function numbersSection() {
   return `
 <section class="numbers" data-theme="light">
-  <svg class="numbers-circles" viewBox="0 0 600 600" aria-hidden="true" data-rotate><circle cx="300" cy="300" r="290"/><ellipse cx="300" cy="300" rx="290" ry="130"/><ellipse cx="300" cy="300" rx="130" ry="290"/><ellipse cx="300" cy="300" rx="220" ry="290"/><circle cx="300" cy="300" r="200"/></svg>
+  ${ghost('1872', 'ghost-right')}
+  <svg class="numbers-circles" viewBox="0 0 600 600" aria-hidden="true" data-rotate data-pointer="40"><circle cx="300" cy="300" r="290"/><ellipse cx="300" cy="300" rx="290" ry="130"/><ellipse cx="300" cy="300" rx="130" ry="290"/><ellipse cx="300" cy="300" rx="220" ry="290"/><circle cx="300" cy="300" r="200"/></svg>
   <div class="numbers-list">
     ${D.numbers.map((n, i) => `<div class="num num-${i}" data-fade><span class="num-v" data-count="${n.n}" data-dec="${n.dec || 0}" ${n.plain ? 'data-plain' : ''}>0</span><span class="num-s">${n.suffix}</span><p>${n.label}</p></div>`).join('')}
   </div>
@@ -276,7 +325,8 @@ function numbersSection() {
 function estateMap() {
   const list = [...D.buildings.map((b) => ({ id: b.slug, name: b.name, href: `batiments/${b.slug}/`, kind: b.role })), ...D.gardens.map((g) => ({ id: g.slug, name: g.name, href: `jardins/${g.slug}/`, kind: g.size }))];
   return `
-<section class="estate-map" data-theme="light" data-estate>
+<section class="estate-map tx-grid" data-theme="light" data-estate>
+  ${ghost('Plan')}
   <div class="grid">
     ${split('h2', 'The plan of the estate, behind one gate on the rue des Tilleuls-Hauts.', 'em-title h-lg')}
     <ul class="em-list">${list.map((l) => `<li><a href="${u(l.href)}" data-map-link="${l.id}"><span>${l.name}</span><span class="muted">${l.kind}</span></a></li>`).join('')}</ul>
@@ -292,7 +342,7 @@ function servicesSection({ full = false } = {}) {
     <h3>${s.name}</h3><p>${s.lead}</p><span class="scard-go">${arrow}</span>
   </a>`).join('');
   return `
-<section class="services-sec" data-theme="light">
+<section class="services-sec tx-hatch" data-theme="light">
   <div class="grid">
     ${full ? '' : split('h2', 'Service that feels like a good hotel, in a home that is entirely yours.', 'svc-title h-lg')}
     <div class="scards">${cards}</div>
@@ -314,7 +364,8 @@ function storyCard(s, i, big = false, rail = false) {
 
 function storiesRail() {
   return `
-<section class="stories-sec" data-theme="light">
+<section class="stories-sec tx-hatch" data-theme="light">
+  ${ghost('Histoires', 'ghost-right')}
   <div class="grid">${split('h2', 'Stories and tales from a house with a long memory.', 'h-lg stories-title')}${linkBtn(u('histoires/'), 'All stories', 'stories-all')}</div>
   <div class="rail" data-rail><div class="rail-track">${D.stories.map((s, i) => storyCard(s, i, false, true)).join('')}</div></div>
 </section>`;
@@ -322,9 +373,9 @@ function storiesRail() {
 
 function peopleList() {
   const items = D.people.map((p, i) => `<li><a href="${u(`personnes/${p.slug}/`)}" data-person="${i}"><span class="pl-name">${p.name}</span><span class="pl-role muted">${p.role}</span></a></li>`).join('');
-  const portraits = D.people.map((p, i) => `<div class="pf-item" data-pf="${i}">${media(`person-${p.slug}-1`, `Portrait of ${p.name}, ${p.role.toLowerCase()}`, { ratio: '3/4', speed: 0 })}</div>`).join('');
+  const portraits = D.people.map((p, i) => `<div class="pf-item" data-pf="${i}">${media(`person-${p.slug}-1`, `${p.name}, ${p.role.toLowerCase()}`, { ratio: '3/4', speed: 0 })}</div>`).join('');
   return `
-<section class="people-sec" data-theme="light" data-people>
+<section class="people-sec tx-hatch" data-theme="light" data-people>
   <div class="grid">
     ${split('h2', 'The people who keep the house, and the people who make it home.', 'h-lg people-title')}
     <ul class="people-list">${items}</ul>
@@ -347,10 +398,10 @@ function testimonialsSection() {
 
 function quartierSection({ full = false } = {}) {
   return `
-<section class="quartier-sec" data-theme="light" data-quartier>
+<section class="quartier-sec tx-dots" data-theme="light" data-quartier>
   <div class="grid">
     ${full ? '' : split('h2', 'Le Quartier: a village of markets and cafés, nine minutes from the Bois de Boulogne.', 'h-lg q-title')}
-    <div class="q-map">${quartierMapSVG(D.places)}</div>
+    <div class="q-map" data-pointer="10">${quartierMapSVG(D.places)}</div>
     <ul class="q-list">${D.places.map((p, i) => `<li data-place="${i}"><span class="q-name">${p.name}</span><span class="muted">${p.type}</span><span class="q-walk"><b>${p.walk}</b> min walk</span></li>`).join('')}</ul>
   </div>
 </section>`;
@@ -377,14 +428,15 @@ function visitForm() {
   <div class="field"><input id="vf-phone" name="phone" placeholder=" "><label for="vf-phone">Phone</label><i></i></div>
   <div class="field"><select id="vf-res" name="res"><option>Any residence</option>${opts}</select><label for="vf-res" class="is-up">Residence</label><i></i></div>
   <div class="field field-wide"><textarea id="vf-msg" name="msg" rows="3" placeholder=" "></textarea><label for="vf-msg">A word about what you are looking for</label><i></i></div>
-  <button class="pill pill-dark" type="submit" data-magnetic><span class="pill-text" data-text="Request a visit">Request a visit</span></button>
+  <button class="pill pill-dark" type="submit"><span class="pill-text" data-text="Request a visit">Request a visit</span></button>
   <p class="form-done">Thank you. A member of the visits team will call you within one working day.</p>
 </form>`;
 }
 
 function visitSection() {
   return `
-<section class="visit-sec" data-theme="light">
+<section class="visit-sec tx-check" data-theme="light">
+  ${ghost('Visite')}
   <div class="grid">
     ${split('h2', 'Come and see it. Visits run every day except Sunday.', 'h-lg visit-title')}
     <div class="visit-avail">${availabilityTable(D.availability.slice(0, 6))}${linkBtn(u('visiter/'), 'Every available home')}</div>
@@ -393,17 +445,34 @@ function visitSection() {
 </section>`;
 }
 
-function marquee(text, cls = '') {
-  const t = Array(4).fill(`<span>${text}</span><i>/</i>`).join('');
-  return `<section class="marquee-sec ${cls}" data-theme="light"><div class="marquee" data-marquee><div class="marquee-track">${t}</div></div></section>`;
+// A moving line of words and photo pills. Words thicken and darken as the pointer passes over them.
+function marquee(items, { cls = '', theme = 'light', size = '' } = {}) {
+  const seq = items.map((it) => (it.img
+    ? `<span class="mq-pill" data-mq-item>${inlineMedia(it.img, photoOf(spotOf(it.img)).title)}</span>`
+    : `<span class="mq-word${it.muted ? ' is-muted' : ''}" data-mq-item>${it.t}</span>`)).join('');
+  const copies = Array(3).fill(`<span class="mq-seq">${seq}</span>`).join('');
+  return `<section class="marquee-sec ${cls} ${size}" data-theme="${theme}"><div class="marquee mq" data-marquee data-mq><div class="marquee-track">${copies}</div></div></section>`;
 }
+const MQ = {
+  home1: [{ t: 'Vivre' }, { img: 'garden-grande-cour-1' }, { t: 'à Valcourt', muted: true }, { img: 'building-grand-valcourt-2' }, { t: 'Paris 16e' }, { img: 'season-spring' }],
+  home2: [{ t: 'Cinq bâtiments' }, { img: 'building-orangerie-1' }, { t: 'une cour', muted: true }, { img: 'garden-toits-verts-1' }, { t: 'mille saisons' }, { img: 'space-bibliotheque-1' }],
+  residences: [{ t: 'Six façons de vivre' }, { img: 'residence-appartement-haussmann-1' }, { t: 'du pied-à-terre', muted: true }, { img: 'residence-penthouse-jardin-1' }, { t: 'au toit-jardin' }, { img: 'residence-duplex-sous-les-toits-1' }],
+  buildings: [{ t: 'Pierre de Paris' }, { img: 'building-grand-valcourt-2' }, { t: 'zinc et ardoise', muted: true }, { img: 'building-orangerie-2' }, { t: 'depuis 1872' }, { img: 'story-la-pierre-1' }],
+  gardens: [{ t: 'Tilleuls' }, { img: 'garden-cour-des-tilleuls-1' }, { t: 'potager', muted: true }, { img: 'garden-potager-1' }, { t: 'toits fleuris' }, { img: 'season-autumn' }],
+  spaces: [{ t: 'Lire' }, { img: 'space-bibliotheque-1' }, { t: 'nager', muted: true }, { img: 'space-cinema-1' }, { t: 'goûter' }, { img: 'space-cave-1' }],
+  services: [{ t: 'Jour et nuit' }, { img: 'service-menage-1' }, { t: 'à votre service', muted: true }, { img: 'building-pavillon-est-2' }],
+  stories: [{ t: 'Histoires' }, { img: 'story-la-pierre-1' }, { t: 'et légendes', muted: true }, { img: 'story-la-fontaine-1' }, { t: 'de la maison' }, { img: 'season-winter' }],
+  people: [{ t: 'Ceux qui font' }, { img: 'garden-potager-1' }, { t: 'la maison', muted: true }, { img: 'space-cave-1' }],
+  quartier: [{ t: 'Marché' }, { img: 'quartier-1' }, { t: 'théâtre', muted: true }, { img: 'quartier-3' }, { t: 'Bois de Boulogne' }, { img: 'quartier-2' }],
+  visit: [{ t: 'Venez voir' }, { img: 'building-grand-valcourt-1' }, { t: 'du lundi au samedi', muted: true }, { img: 'garden-grande-cour-2' }],
+};
 
 function imageRows(rows) {
   return `
 <section class="irows" data-theme="light">
   ${rows.map((r, i) => `
   <div class="irow grid ${i % 2 ? 'is-flip' : ''}">
-    <div class="irow-media">${media(r.img, r.shot, { ratio: '4/5', speed: 0.18, cls: 'is-shaded' })}</div>
+    <div class="irow-media" data-pointer="14">${media(r.img, r.shot, { ratio: '4/5', speed: 0.18, cls: 'is-shaded' })}</div>
     <div class="irow-text"><span class="irow-n">0${i + 1}</span>${split('h3', r.title, 'h-lg')}<p data-fade>${r.text}</p>${r.href ? linkBtn(r.href, 'Discover') : ''}</div>
   </div>`).join('')}
 </section>`;
@@ -460,6 +529,8 @@ ${lifeStack()}
 
 ${numbersSection()}
 
+${marquee(MQ.home2, { size: 'mq-big' })}
+
 ${estateMap()}
 
 ${servicesSection()}
@@ -470,7 +541,7 @@ ${peopleList()}
 
 ${testimonialsSection()}
 
-${marquee('Vivre à Valcourt')}
+${marquee(MQ.home1)}
 
 ${quartierSection()}
 
@@ -479,12 +550,15 @@ ${visitSection()}`;
 }
 
 // ------------------------------------------------------------------ detail template (after the Lincoln page)
-function detail({ kind, item, title, subtitle, facts, card, gallery, prefix, extra = '', similar, next, parentHref, parentLabel }) {
+function detail({ kind, item, title, subtitle, facts, card, gallery, prefix, extra = '', similar, next, parentHref, parentLabel, related = [], mq = null }) {
   const shots = item.shots.map((s, k) => ({ id: `${prefix}-${item.slug}-${k + 1}`, s }));
   const hero = shots[0];
-  const g = gallery !== false ? `
+  // Gallery: this place's own photos, then related places, never repeating a photo on the page.
+  const seenPhotos = new Set([photoN(hero.id)]);
+  const cells = [...shots.slice(1), ...related.map((id) => ({ id, s: photoOf(spotOf(id)).title }))].filter((c) => (seenPhotos.has(photoN(c.id)) ? false : seenPhotos.add(photoN(c.id)))).slice(0, 3);
+  const g = gallery !== false && cells.length ? `
 <section class="gallery" data-theme="light">
-  ${shots.slice(1).map((sh, k) => {
+  ${cells.map((sh, k) => {
     const wide = k % 3 === 2;
     return `<div class="gal-cell ${wide ? 'is-wide' : ''}">${media(sh.id, sh.s, { ratio: wide ? '16/9' : '4/5', speed: 0.14, attrs: 'data-clip' })}</div>`;
   }).join('')}
@@ -520,6 +594,7 @@ function detail({ kind, item, title, subtitle, facts, card, gallery, prefix, ext
 ${extra}
 ${g}
 ${sim}
+${marquee(mq || MQ.home1)}
 ${nx}
 </div>
 ${card ? floatingCard(card) : ''}`;
@@ -535,15 +610,15 @@ function residencePage(r, i) {
   const extra = `
 <section class="plan grid" data-theme="light">
   <h2 class="h-sm">Typical plan</h2>
-  <div class="plan-media">${media(`plan-${r.slug}`, `Floor plan drawing of ${r.name}, line drawing on white`, { ratio: '16/10', speed: 0, attrs: 'data-clip' })}</div>
+  <div class="plan-media" data-clip>${planSVG(r.slug, i)}</div>
   <div class="plan-avail">${rows.length ? availabilityTable(rows) : '<p class="muted">Every home of this type is currently reserved. Ask the visits team to join the waiting list.</p>'}${pill(u('visiter/'), 'Book a visit', 'pill-dark')}</div>
 </section>`;
   const sims = D.residences.filter((x) => x.slug !== r.slug).slice(0, 2).map((x) => ({ href: u(`residences/${x.slug}/`), name: x.name, text: `${x.kind}. ${x.surface}`, imgs: x.shots.slice(0, 3).map((s, k) => ({ id: `residence-${x.slug}-${k + 1}`, s })) }));
   return detail({
-    kind: 'residence', item: r, prefix: 'residence', title: r.name, subtitle: `${r.kind}.<br>${b.name}`,
+    kind: 'residence', mq: MQ.residences, item: r, prefix: 'residence', title: r.name, subtitle: `${r.kind}.<br>${b.name}`,
     facts: [{ k: 'Surface', v: r.surface }, { k: 'Rooms', v: r.rooms }, { k: 'Floors', v: r.floors }, { k: 'Outdoor', v: r.outdoor }],
     card: [{ k: 'Homes of this type', v: r.count }, { k: 'Building', v: b.name }, { k: 'Delivery', v: D.site.delivery }],
-    extra, similar: sims, next: { href: u(`residences/${n.slug}/`), name: n.name, img: `residence-${n.slug}-1`, shot: n.shots[0] },
+    extra, similar: sims, related: [`building-${r.building}-1`, `building-${r.building}-2`, 'garden-grande-cour-1'], next: { href: u(`residences/${n.slug}/`), name: n.name, img: `residence-${n.slug}-1`, shot: n.shots[0] },
     parentHref: u('residences/'), parentLabel: 'Résidences',
   });
 }
@@ -558,10 +633,10 @@ function buildingPage(b, i) {
   <div class="inside-list">${uniq.map(residenceRow).join('')}</div>
 </section>` : '';
   return detail({
-    kind: 'building', item: b, prefix: 'building', title: b.name, subtitle: `${b.role}.<br>${b.year}`,
+    kind: 'building', mq: MQ.buildings, item: b, prefix: 'building', title: b.name, subtitle: `${b.role}.<br>${b.year}`,
     facts: [{ k: 'Role', v: b.role }, { k: 'Floors', v: b.floors }, { k: 'Homes', v: b.homes || 'None, shared' }, { k: 'Built', v: b.year }],
     card: [{ k: 'Floors', v: b.floors }, { k: 'Homes', v: b.homes || 'Shared' }, { k: 'Built', v: b.year.split(',')[0] }],
-    extra, similar: null, next: { href: u(`batiments/${n.slug}/`), name: n.name, img: `building-${n.slug}-1`, shot: n.shots[0] },
+    extra, similar: null, related: uniq.map((r) => `residence-${r.slug}-1`).concat(['garden-grande-cour-2']), next: { href: u(`batiments/${n.slug}/`), name: n.name, img: `building-${n.slug}-1`, shot: n.shots[0] },
     parentHref: u('batiments/'), parentLabel: 'Bâtiments',
   });
 }
@@ -575,10 +650,10 @@ function gardenPage(g, i) {
   <div class="seasons-strip">${seasons.map((s, k) => `<div class="season" data-fade>${media(`garden-${g.slug}-season-${k + 1}`, `${g.name} in ${['spring', 'summer', 'autumn', 'winter'][k]}`, { ratio: '3/4', speed: 0.06 })}<span>${s}</span></div>`).join('')}</div>
 </section>`;
   return detail({
-    kind: 'garden', item: g, prefix: 'garden', title: g.name, subtitle: `${g.size} of garden.<br>${g.season}`,
+    kind: 'garden', mq: MQ.gardens, item: g, prefix: 'garden', title: g.name, subtitle: `${g.size} of garden.<br>${g.season}`,
     facts: [{ k: 'Size', v: g.size }, { k: 'Best', v: g.season }, { k: 'Trees', v: g.trees }, { k: 'Care', v: 'Estate gardeners' }],
     card: [{ k: 'Size', v: g.size }, { k: 'Trees', v: g.trees }, { k: 'Season', v: g.season }],
-    extra, next: { href: u(`jardins/${n.slug}/`), name: n.name, img: `garden-${n.slug}-1`, shot: n.shots[0] },
+    extra, related: D.gardens.filter((x) => x.slug !== g.slug).map((x) => `garden-${x.slug}-1`), next: { href: u(`jardins/${n.slug}/`), name: n.name, img: `garden-${n.slug}-1`, shot: n.shots[0] },
     parentHref: u('jardins/'), parentLabel: 'Jardins',
   });
 }
@@ -586,10 +661,10 @@ function gardenPage(g, i) {
 function spacePage(s, i) {
   const n = nextOf(D.spaces, i);
   return detail({
-    kind: 'space', item: s, prefix: 'space', title: s.name, subtitle: `${s.where}.<br>${s.hours}`,
+    kind: 'space', mq: MQ.spaces, item: s, prefix: 'space', title: s.name, subtitle: `${s.where}.<br>${s.hours}`,
     facts: [{ k: 'Where', v: s.where }, { k: 'Hours', v: s.hours }, { k: 'For', v: 'All residents' }, { k: 'Booking', v: 'Residents’ app' }],
     card: [{ k: 'Open', v: s.hours }, { k: 'Where', v: s.where.split(',')[0] }],
-    next: { href: u(`espaces/${n.slug}/`), name: n.name, img: `space-${n.slug}-1`, shot: n.shots[0] },
+    related: D.spaces.filter((x) => x.slug !== s.slug).slice(i % 3, i % 3 + 3).map((x) => `space-${x.slug}-1`), next: { href: u(`espaces/${n.slug}/`), name: n.name, img: `space-${n.slug}-1`, shot: n.shots[0] },
     parentHref: u('espaces/'), parentLabel: 'Espaces',
   });
 }
@@ -599,9 +674,9 @@ function servicePage(s, i) {
   const item = { ...s, features: null };
   const extra = `<section class="how grid" data-theme="light"><h2 class="h-sm">How to book</h2><p class="h-md" data-split>${s.how}</p></section>`;
   return detail({
-    kind: 'service', item, prefix: 'service', title: s.name, subtitle: `${s.stat}.<br>${s.statLabel}`,
+    kind: 'service', mq: MQ.services, item, prefix: 'service', title: s.name, subtitle: `${s.stat}.<br>${s.statLabel}`,
     facts: [{ k: 'Availability', v: `${s.stat}, ${s.statLabel}` }, { k: 'For', v: 'All residents' }, { k: 'Included', v: 'Yes, in the service charge' }, { k: 'Contact', v: 'Concierge, ext. 1' }],
-    card: null, extra, gallery: true,
+    card: null, extra, gallery: true, related: D.services.filter((x) => x.slug !== s.slug).map((x) => `service-${x.slug}-1`),
     next: { href: u(`services/${n.slug}/`), name: n.name, img: `service-${n.slug}-1`, shot: n.shots[0] },
     parentHref: u('services/'), parentLabel: 'Services',
   });
@@ -629,6 +704,7 @@ function storyPage(s, i) {
   </div>
   <div class="art-wide">${media(`story-${s.slug}-2`, `${s.title}, second image`, { ratio: '21/9', speed: 0.15, attrs: 'data-clip' })}</div>
 </article>
+${marquee(MQ.stories)}
 <a class="next" href="${u(`histoires/${n.slug}/`)}" data-theme="dark">
   <div class="next-media">${media(`story-${n.slug}-1`, `${n.title}, lead image`, { ratio: 'auto', speed: 0 })}</div>
   <span class="next-k">Next story</span><span class="next-name h-xl">${n.title}</span>${arrow}
@@ -643,7 +719,7 @@ function personPage(p, i) {
   const body = `
 <section class="person grid" data-theme="light">
   <a class="art-back" href="${u('personnes/')}">Personnes</a>
-  <div class="person-portrait">${media(`person-${p.slug}-1`, `Portrait of ${p.name}, ${p.role.toLowerCase()}`, { ratio: '3/4', speed: 0.1, attrs: 'data-clip', eager: true })}</div>
+  <div class="person-portrait">${media(`person-${p.slug}-1`, `${p.name}, ${p.role.toLowerCase()}`, { ratio: '3/4', speed: 0.1, attrs: 'data-clip', eager: true })}</div>
   <div class="person-text">
     ${split('h1', p.name, 'person-name')}
     <p class="person-role"><span class="tag">${p.role}</span> <span class="muted">${p.since}</span></p>
@@ -652,12 +728,13 @@ function personPage(p, i) {
   </div>
 </section>
 <section class="person-quote grid" data-theme="dark"><blockquote class="h-xl" data-split>“${p.quote}”</blockquote><svg class="signature" viewBox="0 0 320 90" aria-hidden="true" data-signature><path d="M10 60 C 30 20, 50 20, 55 55 S 80 80, 95 40 S 120 10, 130 50 S 150 75, 170 45 C 180 30, 195 30, 200 50 S 220 70, 240 40 S 270 20, 310 35"/></svg></section>
+${marquee(MQ.people)}
 <section class="loves" data-theme="light">
   <div class="grid"><h2 class="h-sm">Places ${p.name.split(' ')[0]} loves</h2></div>
   <div class="loves-list grid">${loves.map((l) => `<a class="love" href="${u(l.href)}" data-tilt>${media(`${l.pre}-${l.slug}-1`, l.shots[0], { ratio: '4/5', speed: 0 })}<h3>${l.name}</h3></a>`).join('')}</div>
 </section>
 <a class="next" href="${u(`personnes/${n.slug}/`)}" data-theme="dark">
-  <div class="next-media">${media(`person-${n.slug}-1`, `Portrait of ${n.name}, ${n.role.toLowerCase()}`, { ratio: 'auto', speed: 0 })}</div>
+  <div class="next-media">${media(`person-${n.slug}-1`, `${n.name}, ${n.role.toLowerCase()}`, { ratio: 'auto', speed: 0 })}</div>
   <span class="next-k">Next</span><span class="next-name h-xl">${n.name}</span>${arrow}
 </a>`;
   return layout({ title: `${p.name}, ${p.role}, Domaine Valcourt`, description: p.lead, body, page: 'person' });
@@ -669,9 +746,9 @@ function residencesIndex() {
   const body = `
 ${pageHead('Les Résidences', 'Six types of home across five buildings, from 48 m² to 320 m². Every one opens onto a garden, a balcony or a roof terrace.')}
 <section class="res-sec res-sec-page" data-theme="light">${residencesBrowser({ filters: true })}</section>
-${marquee('Six façons de vivre')}
+${marquee(MQ.residences)}
 ${imageRows(rows)}
-<section class="visit-sec" data-theme="light"><div class="grid">${split('h2', 'Homes available now', 'h-lg visit-title')}<div class="visit-avail visit-avail-full">${availabilityTable()}</div></div></section>`;
+<section class="visit-sec tx-check" data-theme="light"><div class="grid">${split('h2', 'Homes available now', 'h-lg visit-title')}<div class="visit-avail visit-avail-full">${availabilityTable()}</div></div></section>`;
   return layout({ title: 'Les Résidences, Domaine Valcourt', description: 'Six types of home at Domaine Valcourt, from a pied-à-terre to a penthouse with a roof garden.', body, page: 'residences' });
 }
 
@@ -679,6 +756,7 @@ function buildingsIndex() {
   const body = `
 ${pageHead('Les Bâtiments', 'One great house of 1872, two new wings, an orangery and a row of carriage houses, all in the same Paris limestone.')}
 ${buildingIndex()}
+${marquee(MQ.buildings)}
 ${estateMap()}`;
   return layout({ title: 'Les Bâtiments, Domaine Valcourt', description: 'The five buildings of Domaine Valcourt.', body, page: 'buildings' });
 }
@@ -688,17 +766,18 @@ function gardensIndex() {
   const body = `
 ${pageHead('Les Jardins', 'A yard of 1.2 hectares, a winter garden, roofs of wildflowers, a kitchen garden and one quiet court of old lime trees.')}
 ${gardensGallery()}
+${marquee(MQ.gardens)}
 ${imageRows(rows)}`;
   return layout({ title: 'Les Jardins, Domaine Valcourt', description: 'The gardens of Domaine Valcourt.', body, page: 'gardens' });
 }
 
 function spacesIndex() {
-  const body = `${pageHead('Les Espaces', 'Six shared rooms for every resident, open early and late, and looked after by the estate team.')}${spacesAccordion({ full: true })}${lifeStack()}`;
+  const body = `${pageHead('Les Espaces', 'Six shared rooms for every resident, open early and late, and looked after by the estate team.')}${spacesAccordion({ full: true })}${marquee(MQ.spaces)}${lifeStack()}`;
   return layout({ title: 'Les Espaces, Domaine Valcourt', description: 'Shared spaces at Domaine Valcourt.', body, page: 'spaces' });
 }
 
 function servicesIndex() {
-  const body = `${pageHead('Les Services', 'Five services run by the estate’s own team, included in every home’s service charge.')}${servicesSection({ full: true })}${numbersSection()}`;
+  const body = `${pageHead('Les Services', 'Five services run by the estate’s own team, included in every home’s service charge.')}${marquee(MQ.services)}${servicesSection({ full: true })}${numbersSection()}`;
   return layout({ title: 'Les Services, Domaine Valcourt', description: 'Services at Domaine Valcourt.', body, page: 'services' });
 }
 
@@ -707,17 +786,19 @@ function storiesIndex() {
   const body = `
 ${pageHead('Histoires', 'Stories and tales from the estate: its history, its gardens, its restorers and the people who live here now.')}
 <section class="stories-page" data-theme="light" data-story-filter>
-  <div class="grid"><div class="cat-filter">${['All', ...cats].map((c, i) => `<button class="${i === 0 ? 'is-active' : ''}" data-cat="${c}">${c}</button>`).join('')}</div></div>
+  <div class="grid"><div class="cat-filter">${['All', ...cats].map((c, i) => `<button class="btn btn-cat${i === 0 ? ' is-active' : ''}" data-cat="${c}"><span class="pill-text" data-text="${c}">${c}</span></button>`).join('')}</div></div>
   <div class="stories-grid grid">${storyCard(D.stories[0], 0, true)}${D.stories.slice(1).map((s, i) => storyCard(s, i + 1)).join('')}</div>
-</section>`;
+</section>
+${marquee(MQ.stories)}`;
   return layout({ title: 'Histoires, Domaine Valcourt', description: 'Stories and tales from Domaine Valcourt.', body, page: 'stories' });
 }
 
 function peopleIndex() {
-  const cards = D.people.map((p, i) => `<a class="pcard" href="${u(`personnes/${p.slug}/`)}" data-col="${i % 4}">${media(`person-${p.slug}-1`, `Portrait of ${p.name}, ${p.role.toLowerCase()}`, { ratio: '4/5', speed: 0 })}<div class="pcard-meta"><h3>${p.name}</h3><span>${p.role}</span></div></a>`).join('');
+  const cards = D.people.map((p, i) => `<a class="pcard" href="${u(`personnes/${p.slug}/`)}" data-col="${i % 4}">${media(`person-${p.slug}-1`, `${p.name}, ${p.role.toLowerCase()}`, { ratio: '4/5', speed: 0 })}<div class="pcard-meta"><h3>${p.name}</h3><span>${p.role}</span></div></a>`).join('');
   const body = `
 ${pageHead('Les Personnes', 'Gardeners, concierges, makers and neighbours. The estate is only as good as the people in it.')}
 ${peopleList()}
+${marquee(MQ.people)}
 <section class="team" data-theme="light"><div class="team-grid grid" data-team>${cards}</div></section>
 <section class="founder grid" data-theme="light"><blockquote class="h-md" data-split>“My great-great-grandfather moved this house four metres to save nine trees. We tried to restore it in that spirit.”</blockquote><svg class="signature" viewBox="0 0 320 90" aria-hidden="true" data-signature><path d="M12 55 C 28 18, 52 22, 48 58 S 74 82, 92 44 S 118 12, 126 52 S 152 70, 168 42 C 184 24, 198 36, 204 52 S 226 66, 246 38 S 276 26, 308 40"/></svg><p class="muted">Claire Varenne, architect of the restoration</p></section>`;
   return layout({ title: 'Les Personnes, Domaine Valcourt', description: 'The people of Domaine Valcourt.', body, page: 'people' });
@@ -727,6 +808,7 @@ function quartierIndex() {
   const body = `
 ${pageHead('Le Quartier', 'Markets, schools, cafés and a theatre within a few minutes on foot, and the Bois de Boulogne at the end of the street.')}
 ${quartierSection({ full: true })}
+${marquee(MQ.quartier)}
 ${imageRows([
     { img: 'quartier-1', shot: 'Market stalls under plane trees', title: 'Marché des Tilleuls', text: 'Three mornings a week, forty stalls fill the square at the end of the street: cheese, fish, flowers and the best bread in the arrondissement.' },
     { img: 'quartier-2', shot: 'Path into the Bois de Boulogne', title: 'Bois de Boulogne', text: 'Nine minutes on foot to 845 hectares of woods, lakes and riding paths. Residents run there most mornings.' },
@@ -738,13 +820,14 @@ ${imageRows([
 function visitIndex() {
   const body = `
 ${pageHead('Visiter', 'Visits run Monday to Saturday, 9:00 to 19:00. Tell us a little about what you are looking for and we will call you back within a day.')}
-<section class="visit-sec visit-page" data-theme="light">
+<section class="visit-sec visit-page tx-check" data-theme="light">
   <div class="grid">
     <div class="visit-avail visit-avail-full">${availabilityTable()}</div>
     <div class="visit-form-wrap">${split('h2', 'Request a visit', 'h-md')}${visitForm()}</div>
     <div class="visit-contact"><p><span class="muted">Address</span><br>${D.site.address}<br>${D.site.city}</p><p><span class="muted">Email</span><br><a href="mailto:${D.site.email}">${D.site.email}</a></p><p><span class="muted">Phone</span><br>${D.site.phone}</p></div>
   </div>
-</section>`;
+</section>
+${marquee(MQ.visit)}`;
   return layout({ title: 'Visiter, Domaine Valcourt', description: 'Book a visit to Domaine Valcourt.', body, page: 'visit' });
 }
 
@@ -800,6 +883,8 @@ write('mentions-legales/index.html', legal());
 write('404.html', notFound());
 
 // image checklist
-const lines = [...imageLog.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, label]) => `| ${findImage(id) ? 'yes' : ''} | \`${id}.jpg\` | ${label} |`);
-fs.writeFileSync(path.join(ROOT, 'IMAGES.md'), `# Image list\n\nDrop each photo into \`public/images/\` with the file name below (jpg, png, webp or avif all work). On the next build it replaces its placeholder. The hero building must be a transparent PNG named \`hero-building.png\`; an optional \`hero-sky.jpg\` replaces the drawn sky.\n\n${imageLog.size} images in total.\n\n| Added | File | Shot |\n| --- | --- | --- |\n| ${findImage('hero-building') ? 'yes' : ''} | \`hero-building.png\` | Le Grand Valcourt cut out on a transparent background, seen straight on |\n${lines.join('\n')}\n`);
-console.log(`Generated pages. ${imageLog.size} image slots.`);
+// Every spot must be used somewhere, and the site must not invent new ones.
+const unusedSpots = Object.keys(SPOTS).filter((k) => !imageLog.has(k) && k !== 'hero-sky');
+if (unusedSpots.length) console.warn('Spots not placed on any page:', unusedSpots.join(', '));
+writeImageDocs({ ROOT, IMAGES, SPOTS, fileName, fileForPhoto });
+console.log(`Generated pages. ${Object.keys(SPOTS).length} photo spots, ${IMAGES.length} photos.`);

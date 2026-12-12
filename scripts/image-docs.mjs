@@ -1,0 +1,119 @@
+// Writes docs/image-prompts.md (one self-contained prompt per photo) and IMAGES.md (where each photo goes).
+import fs from 'node:fs';
+import path from 'node:path';
+
+const RAIL = ['4:3', '2:3', '1:1', '16:10', '3:4', '4:5', '3:2'];
+const r = (s) => { const [a, b] = s.split(':').map(Number); return a / b; };
+const pct = (x) => `${Math.round(x * 100)}%`;
+
+// Shapes listed for a photo's spots -> ratios.
+function shapesOf(photo, SPOTS) {
+  const out = [];
+  for (const [, [n, , shapes]] of Object.entries(SPOTS)) {
+    if (n !== photo.n) continue;
+    for (const sh of shapes) {
+      if (sh.startsWith('story rail')) RAIL.forEach((x) => out.push({ name: `story card ${x}`, ratio: x }));
+      else { const m = sh.match(/(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)/); if (m) out.push({ name: sh.replace(/ png.*$/, ''), ratio: `${m[1]}:${m[2]}` }); }
+    }
+  }
+  const seen = new Set();
+  return out.filter((s) => (seen.has(s.name) ? false : seen.add(s.name)));
+}
+
+function cropNote(photo, shapes) {
+  const m = r(photo.master);
+  let tightW = 1, tightWName = '', tightH = 1, tightHName = '';
+  for (const s of shapes) {
+    const k = r(s.ratio);
+    if (k < m) { const f = k / m; if (f < tightW) { tightW = f; tightWName = s.name; } }
+    else { const f = m / k; if (f < tightH) { tightH = f; tightHName = s.name; } }
+  }
+  const parts = [];
+  if (tightW < 0.999) parts.push(`the ${tightWName} crop keeps only the middle ${pct(tightW)} of the width`);
+  if (tightH < 0.999) parts.push(`the ${tightHName} crop keeps only the middle ${pct(tightH)} of the height`);
+  return { parts, list: shapes.map((s) => s.name).join(', ') };
+}
+
+const PX = { '3:2': '6000 x 4000', '4:5': '4800 x 6000', '3:4': '4500 x 6000', '16:11': '6400 x 4400' };
+
+const STYLE = 'STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally';
+const PEOPLE = 'PEOPLE: nobody faces the camera and no face is visible at all, not even partly or blurred; people are seen from behind, from the side at a distance, or cropped so only hands and body show. They look absorbed in what they are doing, unposed, wearing simple natural fabrics.';
+const NOPEOPLE = 'No people in the frame.';
+const EDGE = 'EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.';
+const AVOID = 'AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.';
+
+export function writeImageDocs({ ROOT, IMAGES, SPOTS, fileName, fileForPhoto }) {
+  const spotsFor = (n) => Object.entries(SPOTS).filter(([, v]) => v[0] === n);
+  const people = IMAGES.filter((i) => i.people);
+
+  const prompts = IMAGES.map((p) => {
+    const shapes = shapesOf(p, SPOTS);
+    const c = cropNote(p, shapes);
+    const where = spotsFor(p.n).map(([, v]) => v[1]).join('; ');
+    const px = PX[p.master] || '6000 x 4000';
+    const prompt = [
+      `A photorealistic photograph, aspect ratio ${p.master}${p.png ? ', delivered as a transparent PNG' : ''}, at least ${px} pixels: ${p.subject}.`,
+      `COMPOSITION: ${p.composition} Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (${c.list})${c.parts.length ? `; ${c.parts.join(', and ')}` : ''}.`,
+      `LIGHT: ${p.light}`,
+      `${STYLE} ${px} pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.`,
+      p.people ? PEOPLE : NOPEOPLE,
+      p.extra || '',
+      p.png ? 'TRANSPARENCY: the background is fully transparent; edges of the cut-out are clean and natural, with no halo, fringe or leftover sky pixels.' : EDGE,
+      AVOID,
+    ].filter(Boolean).join('\n\n');
+    return `## ${p.n}. ${p.title}\n\n**Save as:** \`public/images/${fileName(p)}\`  \n**Shape:** ${p.master}${p.people ? '  \n**People:** yes, never facing the camera' : ''}  \n**Used in:** ${where}\n\n\`\`\`text\n${prompt}\n\`\`\`\n`;
+  }).join('\n');
+
+  const md = `# Domaine Valcourt: image prompts
+
+These are the 50 photos the site uses. Each prompt below is complete on its own: paste one into your image generator as it is. The site has 70 photo spots, and several spots share a photo, so every photo here is used at least once.
+
+Nothing has been generated yet. These are prompts only.
+
+## How to name and add the files
+
+Every file name starts with its prompt number, then a short name from the caption, for example \`3-la-grande-cour-from-the-roof.jpg\`. Numbers run from 1 to 50 with no gaps, so it is easy to see which ones are done. Put the file in \`public/images/\`, push, and the photo replaces its placeholder everywhere it is used. The site ignores the leading number when it matches files, so \`la-grande-cour-from-the-roof.jpg\` works too. JPG, PNG, WebP and AVIF are all fine. Photo 1 must be a transparent PNG.
+
+## How the pictures are cropped
+
+The site cuts the same photo to different shapes in different places, so each prompt asks for the subject in the middle half of the frame, a little off centre.
+
+- Full-screen headers are 16:9 on a computer and about 9:19.5 on a phone. On a phone only a narrow middle strip of a landscape photo shows.
+- Cards and tiles are 4:5, 3:4 or square.
+- The day panels on the home page are tall slivers (about 1:3) until you hover them, then open to about 3:4.
+- The story cards on the home page come in 4:3, 2:3, square, 16:10, 3:4, 4:5 and 3:2.
+- Photo 7 is also shown as a small 2.3:1 pill inside the opening headline, so it needs a bold, simple shape in the middle band and no people.
+- Photo 3 also sits behind the footer as a wide 21:9 strip that slowly drifts.
+
+Each prompt names the tightest crop it gets and how much of the frame that crop keeps.
+
+## Rules for the edges
+
+Every photo must fill its canvas to all four edges: no white or coloured border, frame, mat, rounded corners, drop shadow, letterbox bars or vignette box, and never a photo of a printed or framed picture. Each prompt says this, and the Avoid list repeats it. A generator's own corner watermark or logo can't be removed with a prompt. If one appears, regenerate or switch tools, and don't save that file. If you'd like a safety net, I can add a small script that trims a plain border off any photo before it goes on the site.
+
+## Rules for people
+
+${people.length} of the 50 photos include people (${people.map((p) => p.n).join(', ')}). Nobody faces the camera and no face is visible: people are seen from behind, from the side at a distance, or only as hands. There are no portraits anywhere on the site. The people pages use photos of each person's corner of the estate instead.
+
+## Style shared by every prompt
+
+Natural light, true colour, a muted palette of Paris limestone, zinc, lime-leaf green and oak, real lens depth of field and fine grain. Every composition is off-axis and a little uneven: no mirrored halves, centred subjects, matching pairs or tidy rows, plus small real-life imperfections. These rules are already written into every prompt below.
+
+---
+
+${prompts}`;
+  fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'docs', 'image-prompts.md'), md);
+
+  const rows = IMAGES.map((p) => `| ${fileForPhoto(p) ? 'yes' : ''} | ${p.n} | \`${fileName(p)}\` | ${spotsFor(p.n).map(([k]) => `\`${k}\``).join(', ')} |`).join('\n');
+  fs.writeFileSync(path.join(ROOT, 'IMAGES.md'), `# Image list
+
+The site has 70 photo spots, filled by 50 photos. The prompts for all 50 are in [docs/image-prompts.md](docs/image-prompts.md).
+
+Save each photo in \`public/images/\` with the file name below and push. It fills every spot listed next to it. The leading number is only there to keep the files in order, so the site also accepts the name without it.
+
+| Added | # | File | Spots |
+| --- | --- | --- | --- |
+${rows}
+`);
+}

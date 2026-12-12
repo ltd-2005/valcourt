@@ -1,0 +1,78 @@
+// Halftone develop, kinetic type, cursor parallax and background ghost words.
+import { gsap, ScrollTrigger, $, $$, reduced, finePointer, lenis } from './core.js';
+
+// Photos start as a coarse halftone screen and develop as they come into view.
+export function initHalftone() {
+  const frames = $$('.media').filter((m) => !m.closest('.hero, .mq-pill, .inline-media, .ft-window'));
+  frames.forEach((m) => m.classList.add('has-dots'));
+  if (reduced) { frames.forEach((m) => m.classList.add('is-dev')); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-dev'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  frames.forEach((m) => io.observe(m));
+}
+
+// Page titles: letters rise in, spread apart as you scroll, and thicken near the pointer.
+export function initKinetic() {
+  $$('[data-kt]').forEach((h) => {
+    const letters = $$('.kt-l', h);
+    if (reduced) { gsap.set(letters, { yPercent: 0 }); return; }
+    gsap.fromTo(letters, { yPercent: 115 }, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.035, delay: 0.15, onComplete: () => h.classList.add('is-in') });
+    const head = h.closest('section') || h;
+    letters.forEach((l, i) => {
+      const k = (i - (letters.length - 1) / 2) / letters.length;
+      gsap.to(l, { x: () => k * window.innerWidth * 0.14, y: (i % 3) * -18, ease: 'none', scrollTrigger: { trigger: head, start: 'top top', end: 'bottom top', scrub: true } });
+    });
+    if (!finePointer) return;
+    let mx = null, my = null;
+    const ws = letters.map(() => 560);
+    h.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; });
+    h.addEventListener('pointerleave', () => { mx = null; });
+    gsap.ticker.add(() => {
+      letters.forEach((l, i) => {
+        let t = 560;
+        if (mx !== null) { const r = l.getBoundingClientRect(); const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2)); t = 560 + 340 * Math.max(0, 1 - d / 300); }
+        if (Math.abs(t - ws[i]) < 0.5) return;
+        ws[i] += (t - ws[i]) * 0.14;
+        l.style.fontVariationSettings = `'wght' ${ws[i].toFixed(0)}`;
+      });
+    });
+  });
+  // big headings lean with scroll speed
+  const leaners = $$('.h-xl, .page-title, .marquee-sec');
+  if (reduced || !leaners.length) return;
+  let skew = 0;
+  gsap.ticker.add(() => {
+    const v = lenis ? lenis.velocity : 0;
+    const target = Math.max(-6, Math.min(6, v * 0.35));
+    skew += (target - skew) * 0.12;
+    if (Math.abs(skew) < 0.01 && Math.abs(target) < 0.01) return;
+    leaners.forEach((el) => { el.style.setProperty('--lean', `${skew.toFixed(2)}deg`); });
+  });
+}
+
+// Elements marked data-pointer="n" drift a few pixels away from the pointer (CSS translate, so it never fights GSAP transforms).
+export function initPointerParallax() {
+  const els = $$('[data-pointer]');
+  if (!els.length || reduced || !finePointer) return;
+  const st = els.map((el) => ({ el, s: parseFloat(el.dataset.pointer) || 12, x: 0, y: 0 }));
+  let nx = 0, ny = 0;
+  window.addEventListener('pointermove', (e) => { nx = e.clientX / window.innerWidth - 0.5; ny = e.clientY / window.innerHeight - 0.5; });
+  gsap.ticker.add(() => {
+    st.forEach((o) => {
+      const tx = -nx * o.s, ty = -ny * o.s;
+      if (Math.abs(tx - o.x) < 0.05 && Math.abs(ty - o.y) < 0.05) return;
+      o.x += (tx - o.x) * 0.07; o.y += (ty - o.y) * 0.07;
+      o.el.style.translate = `${o.x.toFixed(2)}px ${o.y.toFixed(2)}px`;
+    });
+  });
+}
+
+// Huge outlined words behind sections, moving slower than the page.
+export function initGhosts() {
+  if (reduced) return;
+  $$('[data-ghost]').forEach((g) => {
+    const host = g.parentElement;
+    gsap.fromTo(g, { yPercent: 40 }, { yPercent: -40, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+}

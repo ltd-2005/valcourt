@@ -6,7 +6,7 @@ Website for Domaine Valcourt, a fictional walled estate of five Haussmann-style 
 
 ## Pages
 
-- Home, with 17 sections plus the footer
+- Home, with 18 sections plus the footer
 - Résidences (6 home types, each with its own page)
 - Bâtiments (5 buildings), Jardins (5 gardens), Espaces (6 shared spaces), Services (5 services)
 - Histoires (8 stories), Personnes (8 people), Quartier, Visiter, Mentions légales, 404
@@ -15,12 +15,14 @@ Website for Domaine Valcourt, a fictional walled estate of five Haussmann-style 
 
 ## Adding the photos
 
-Every image is a placeholder for now. `IMAGES.md` lists all 186 of them with the file name each one expects and a short description of the shot.
+The site has 70 photo spots, filled by 50 photos. Every image is a placeholder for now.
 
-1. Put the photo in `public/images/` with the exact file name from `IMAGES.md` (`.jpg`, `.jpeg`, `.png`, `.webp` and `.avif` all work).
-2. Commit and push. The site rebuilds and the photo replaces its placeholder.
+- `docs/image-prompts.md` has one complete image-generator prompt for each of the 50 photos, with its shape, crops and file name.
+- `IMAGES.md` lists the 50 file names and which spots each one fills.
 
-The hero needs `hero-building.png`: Le Grand Valcourt cut out on a transparent background. Until it is added, a drawn façade stands in. An optional `hero-sky.jpg` replaces the drawn sky and clouds.
+Each file name starts with its prompt number, for example `3-la-grande-cour-from-the-roof.jpg`, so you can track which ones are done. Put the photo in `public/images/` and push. It replaces its placeholder everywhere it's used. The build ignores the leading number when it matches files, so the name without it works too. JPG, PNG, WebP and AVIF are all fine.
+
+The hero needs `1-le-grand-valcourt-cut-out.png`: Le Grand Valcourt cut out on a transparent background. Until it is added, a drawn façade stands in. `2-cloudy-blue-paris-sky.jpg` replaces the drawn sky and clouds.
 
 ## Running it locally
 

@@ -1,0 +1,359 @@
+// Section components. Each init function is safe to call on any page.
+import { gsap, ScrollTrigger, $, $$, reduced, finePointer, EASE, revealLines, cursor, lenis } from './core.js';
+
+// ------------------------------------------------------------ home hero: four depths + pointer tilt
+export function heroIntro() {
+  const hero = $('[data-hero]');
+  if (!hero) return;
+  const letters = $$('.hero-title span', hero), building = $('.hero-building', hero), sky = $('.hero-sky', hero);
+  gsap.set(building, { xPercent: -50, x: 0 });
+  if (reduced) return;
+  gsap.timeline()
+    .fromTo(sky, { scale: 1.18 }, { scale: 1, duration: 2.4, ease: EASE }, 0)
+    .fromTo(letters, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, ease: EASE, stagger: 0.06 }, 0.1)
+    .fromTo(building, { yPercent: 18 }, { yPercent: 0, duration: 2, ease: EASE }, 0.25)
+    .fromTo($$('.hero-sub, .hero-facts .fact', hero), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.07 }, 0.9);
+}
+
+export function initHero() {
+  const hero = $('[data-hero]');
+  if (!hero || reduced) return;
+  const title = $('.hero-title', hero), building = $('.hero-building', hero), sky = $('.hero-sky', hero), sub = $('.hero-sub', hero), facts = $('.hero-facts', hero), shade = $('.hero-shade', hero);
+  const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
+  tl.to(sky, { yPercent: 10, ease: 'none' }, 0)
+    .to(title, { y: () => window.innerHeight * 0.2, scale: 0.92, ease: 'none' }, 0)
+    .to(building, { y: () => -window.innerHeight * 0.12, scale: 1.08, ease: 'none' }, 0)
+    .to([sub, facts], { opacity: 0, y: -40, ease: 'none', duration: 0.3 }, 0)
+    .to($('.hero-dim', hero), { opacity: 0.58, ease: 'power1.in' }, 0);
+  $$('.hero-scroll [data-split]', hero).forEach((p) => ScrollTrigger.create({ trigger: p, start: 'top 85%', once: true, onEnter: () => revealLines(p) }));
+  if (!finePointer) return;
+  const layers = [[sky, 12], [title, 24], [building, 46]].map(([el, d]) => ({ x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), r: gsap.quickTo(el, 'rotationY', { duration: 1.4, ease: 'power3' }), d }));
+  hero.addEventListener('pointermove', (e) => {
+    const nx = e.clientX / window.innerWidth - 0.5;
+    layers.forEach((l) => { l.x(-nx * l.d); });
+  });
+}
+
+// ------------------------------------------------------------ shrink full-bleed into an inset card
+export function initShrink() {
+  $$('[data-shrink]').forEach((sec) => {
+    const media = $('.shrink-media', sec), title = $('[data-shrink-title]', sec), inner = $('.media-inner', media);
+    if (reduced) { gsap.set(title, { opacity: 1 }); return; }
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true } });
+    tl.fromTo(media, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(16% 26% 16% 26% round 8px)', ease: 'none', duration: 1 }, 0.15)
+      .fromTo(inner, { scale: 1.25 }, { scale: 1, ease: 'none', duration: 1.15 }, 0)
+      .fromTo(title, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.35 }, 0.05)
+      .to(title, { opacity: 0, y: -40, ease: 'none', duration: 0.12 }, 1.03);
+    ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { sec.dataset.theme = s.progress > 0.55 ? 'light' : 'dark'; }, onLeave: () => (sec.dataset.theme = 'light'), onLeaveBack: () => (sec.dataset.theme = 'dark') });
+  });
+}
+
+// ------------------------------------------------------------ building index: centre rule, scattered images
+export function initBuildingIndex() {
+  $$('[data-bindex]').forEach((sec) => {
+    const labels = $$('[data-bi-label]', sec), fill = $('[data-bi-fill]', sec);
+    const items = $$('[data-bi-item]', sec);
+    const setActive = (i) => labels.forEach((l) => l.classList.toggle('is-active', +l.dataset.biLabel === i));
+    items.forEach((it, i) => ScrollTrigger.create({ trigger: it, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => s.isActive && setActive(i) }));
+    if (reduced) return;
+    gsap.to(fill, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: $('.bi-items', sec), start: 'top 50%', end: 'bottom 50%', scrub: true } });
+    $$('.bi-img', sec).forEach((img, k) => {
+      const speed = [-120, 80, -40, 140, -90, 50][k % 6];
+      gsap.fromTo(img, { y: speed * -0.5, clipPath: 'inset(100% 0 0 0)' }, { y: speed * 0.5, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
+      ScrollTrigger.create({ trigger: img, start: 'top 92%', once: true, onEnter: () => gsap.to(img, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }) });
+    });
+  });
+}
+
+// ------------------------------------------------------------ residences: grid/list, cycling cards, filters
+export function initResidences() {
+  $$('[data-rbrowser]').forEach((rb) => {
+    $$('[data-view]', rb).forEach((b) => b.addEventListener('click', () => {
+      $$('[data-view]', rb).forEach((x) => x.classList.toggle('is-active', x === b));
+      const list = b.dataset.view === 'list';
+      const target = list ? $('.rlist', rb) : $('.rgrid', rb);
+      rb.classList.toggle('is-list', list);
+      gsap.fromTo(target.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE, stagger: 0.05, overwrite: true });
+      ScrollTrigger.refresh();
+    }));
+    // touch: show thumbnails for rows in view
+    if (!finePointer) $$('.rrow', rb).forEach((r) => ScrollTrigger.create({ trigger: r, start: 'top 80%', onEnter: () => r.classList.add('is-in') }));
+    const filters = $('[data-filters]', rb);
+    if (filters) {
+      ScrollTrigger.create({ trigger: rb, start: 'top 70%', end: 'bottom 60%', toggleClass: { targets: filters, className: 'is-shown' } });
+      $('[data-filters-toggle]', filters).addEventListener('click', () => { const o = filters.classList.toggle('is-open'); $('[data-filters-toggle]', filters).setAttribute('aria-expanded', o); });
+      filters.addEventListener('change', () => {
+        const beds = $('input[name=beds]:checked', filters).value, building = $('input[name=building]:checked', filters).value;
+        $$('.rcard, .rrow', rb).forEach((c) => {
+          const b = +c.dataset.beds;
+          const okBeds = beds === 'all' || (beds === '4' ? b >= 4 : b === +beds);
+          const okB = building === 'all' || c.dataset.building === building;
+          c.classList.toggle('is-filtered-out', !(okBeds && okB));
+        });
+        gsap.fromTo($$('.rcard:not(.is-filtered-out), .rrow:not(.is-filtered-out)', rb), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: EASE, stagger: 0.04 });
+        ScrollTrigger.refresh();
+      });
+    }
+  });
+  // cycling images in cards while they are on screen
+  const cycles = $$('[data-cycle]');
+  if (!cycles.length || reduced) return;
+  const visible = new Set();
+  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target))), { threshold: 0.3 });
+  cycles.forEach((c) => io.observe(c));
+  let tick = 0;
+  setInterval(() => {
+    tick++;
+    [...visible].forEach((c, i) => {
+      if ((tick + i) % 2) return;
+      const items = $$('.cycle-item', c);
+      const cur = items.findIndex((x) => x.classList.contains('is-active'));
+      items[cur].classList.remove('is-active');
+      items[(cur + 1) % items.length].classList.add('is-active');
+    });
+  }, 1600);
+}
+
+// ------------------------------------------------------------ horizontal gallery pinned to vertical scroll
+export function initHGallery() {
+  $$('[data-hgallery]').forEach((sec) => {
+    const pin = $('.hg-pin', sec), track = $('.hg-track', sec), fill = $('[data-hg-fill]', sec);
+    const cards = $$('.hcard', track);
+    if (reduced || window.innerWidth < 700) { track.style.overflowX = 'auto'; track.style.width = 'auto'; return; }
+    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    const tween = gsap.to(track, { x: () => -dist(), ease: 'none' });
+    ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + dist(), pin, scrub: 1, animation: tween, invalidateOnRefresh: true, onUpdate: (s) => gsap.set(fill, { scaleX: s.progress }) });
+    gsap.set(cards, { clipPath: 'inset(0 0 100% 0)' });
+    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: () => gsap.to(cards, { clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'expo.inOut', stagger: 0.08 }) });
+    if (!finePointer) return;
+    const inners = cards.map((c) => $('.media-inner', c)).filter(Boolean);
+    const setters = inners.map((m) => ({ x: gsap.quickTo(m, 'x', { duration: 1.2, ease: 'power3' }), s: gsap.quickTo(m, 'scale', { duration: 1.2, ease: 'power3' }) }));
+    sec.addEventListener('pointermove', (e) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      setters.forEach((st, i) => { st.x(nx * (18 + (i % 3) * 10)); st.s(1.08); });
+    });
+    sec.addEventListener('pointerleave', () => setters.forEach((st) => { st.x(0); st.s(1); }));
+  });
+}
+
+// ------------------------------------------------------------ dark accordion with swapping image
+export function initAccordion() {
+  $$('[data-accordion]').forEach((sec) => {
+    const items = $$('[data-acc-item]', sec), imgs = $$('[data-acc-img]', sec);
+    const set = (i) => { items.forEach((it, k) => it.classList.toggle('is-active', k === i)); imgs.forEach((im, k) => im.classList.toggle('is-active', k === i)); };
+    items.forEach((it, i) => {
+      $('.acc-head', it).addEventListener('click', () => { set(i); setTimeout(() => ScrollTrigger.refresh(), 750); });
+      $('.acc-head', it).addEventListener('pointerenter', () => { imgs.forEach((im, k) => im.classList.toggle('is-active', k === i)); });
+      if (!reduced && window.innerWidth > 900) ScrollTrigger.create({ trigger: it, start: 'top 55%', end: 'bottom 55%', onEnter: () => set(i), onEnterBack: () => set(i) });
+    });
+  });
+}
+
+// ------------------------------------------------------------ stacked life cards
+export function initLife() {
+  const cards = $$('[data-life-card]');
+  if (reduced) return;
+  cards.forEach((c, i) => {
+    const next = cards[i + 1];
+    if (!next) return;
+    gsap.to(c, { scale: 0.9, filter: 'brightness(0.82)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top+=120', scrub: true } });
+  });
+  cards.forEach((c) => { const t = $('.life-text', c); gsap.fromTo(t, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, scrollTrigger: { trigger: c, start: 'top 60%', once: true } }); });
+}
+
+// ------------------------------------------------------------ count-up numbers and turning circles
+export function initNumbers() {
+  $$('[data-count]').forEach((el) => {
+    const to = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, plain = el.hasAttribute('data-plain');
+    const fmt = (v) => (plain ? Math.round(v).toString() : v.toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+    if (reduced) { el.textContent = fmt(to); return; }
+    const o = { v: plain ? to - 140 : 0 };
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 2.2, ease: 'power3.out', onUpdate: () => (el.textContent = fmt(o.v)) }) });
+  });
+  $$('[data-rotate]').forEach((svg) => { if (!reduced) gsap.to(svg, { rotation: 120, ease: 'none', scrollTrigger: { trigger: svg.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+}
+
+// ------------------------------------------------------------ estate plan
+export function initEstateMap() {
+  $$('[data-estate]').forEach((sec) => {
+    const svg = $('.estate-svg', sec), card = $('[data-map-card]', sec), wrap = $('.em-svg', sec);
+    const els = $$('.em-el', svg), links = $$('[data-map-link]', sec);
+    const hrefOf = (id) => links.find((l) => l.dataset.mapLink === id)?.href;
+    const hot = (id, on) => {
+      svg.classList.toggle('has-hot', on);
+      els.forEach((e) => e.classList.toggle('is-hot', on && e.dataset.mapId === id));
+      links.forEach((l) => l.classList.toggle('is-hot', on && l.dataset.mapLink === id));
+      const el = els.find((e) => e.dataset.mapId === id);
+      if (on && el) {
+        const b = el.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+        card.style.left = b.left - w.left + b.width / 2 + 'px';
+        card.style.top = b.top - w.top + 'px';
+        $('.em-card-name', card).textContent = el.dataset.name;
+        $('.em-card-kind', card).textContent = el.dataset.kind;
+      }
+      card.classList.toggle('is-on', on);
+    };
+    els.forEach((e) => {
+      e.addEventListener('pointerenter', () => hot(e.dataset.mapId, true));
+      e.addEventListener('pointerleave', () => hot(e.dataset.mapId, false));
+      e.addEventListener('focus', () => hot(e.dataset.mapId, true));
+      e.addEventListener('blur', () => hot(e.dataset.mapId, false));
+      const go = () => { const h = hrefOf(e.dataset.mapId); if (h) { const a = document.createElement('a'); a.href = h; document.body.appendChild(a); a.click(); a.remove(); } };
+      e.addEventListener('click', go);
+      e.addEventListener('keydown', (k) => { if (k.key === 'Enter') go(); });
+    });
+    links.forEach((l) => { l.addEventListener('pointerenter', () => hot(l.dataset.mapLink, true)); l.addEventListener('pointerleave', () => hot(l.dataset.mapLink, false)); });
+    const draws = $$('.draw', svg), trees = $$('.em-tree', svg);
+    if (reduced) { gsap.set(draws, { strokeDashoffset: 0 }); return; }
+    trees.forEach((t) => (t.dataset.r = t.getAttribute('r')));
+    gsap.set(trees, { attr: { r: 0 } });
+    ScrollTrigger.create({ trigger: svg, start: 'top 80%', once: true, onEnter: () => {
+      gsap.to(draws, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.025 });
+      gsap.to(trees, { attr: { r: (i, t) => t.dataset.r }, duration: 0.8, ease: 'back.out(2)', stagger: 0.015, delay: 0.8 });
+    } });
+  });
+}
+
+// ------------------------------------------------------------ floating card (cycles, expands on click)
+export function initFloatCards() {
+  $$('[data-float-card]').forEach((card) => {
+    const items = $$('.float-card-item', card), dots = $$('.float-card-dots i', card);
+    let i = 0;
+    const host = card.closest('section') || $('.dcontent') || $('main');
+    ScrollTrigger.create({ trigger: host, start: 'top 60%', end: 'bottom 70%', toggleClass: { targets: card, className: 'is-shown' } });
+    setInterval(() => {
+      if (card.classList.contains('is-open') || items.length < 2) return;
+      items[i].classList.remove('is-active'); dots[i].classList.remove('is-active');
+      i = (i + 1) % items.length;
+      items[i].classList.add('is-active'); dots[i].classList.add('is-active');
+    }, 2600);
+    $('[data-float-toggle]', card).addEventListener('click', () => card.classList.toggle('is-open'));
+  });
+}
+
+// ------------------------------------------------------------ 3D tilt toward the pointer
+export function initTilt() {
+  if (!finePointer || reduced) return;
+  $$('[data-tilt]').forEach((el) => {
+    const rx = gsap.quickTo(el, 'rotationX', { duration: 0.8, ease: 'power3' }), ry = gsap.quickTo(el, 'rotationY', { duration: 0.8, ease: 'power3' });
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 10); rx(-((e.clientY - r.top) / r.height - 0.5) * 10); });
+    el.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  });
+}
+
+// ------------------------------------------------------------ drag rail with inertia
+export function initRails() {
+  $$('[data-rail]').forEach((rail) => {
+    const track = $('.rail-track', rail);
+    let x = 0, target = 0, down = false, startX = 0, startT = 0, moved = 0, lastX = 0, vel = 0;
+    const min = () => Math.min(0, rail.clientWidth - track.scrollWidth - parseFloat(getComputedStyle(rail).paddingLeft) * 2);
+    const clamp = (v) => Math.max(min(), Math.min(0, v));
+    rail.addEventListener('pointerenter', () => cursor.show('Drag'));
+    rail.addEventListener('pointerleave', () => { cursor.hide(); down = false; });
+    rail.addEventListener('pointerdown', (e) => { down = true; moved = 0; startX = lastX = e.clientX; startT = target; vel = 0; cursor.press(true); });
+    window.addEventListener('pointermove', (e) => { if (!down) return; const d = e.clientX - startX; moved = Math.abs(d); vel = e.clientX - lastX; lastX = e.clientX; target = clamp(startT + d * 1.2); });
+    window.addEventListener('pointerup', () => { if (!down) return; down = false; cursor.press(false); target = clamp(target + vel * 14); });
+    rail.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    rail.addEventListener('dragstart', (e) => e.preventDefault());
+    // vertical scroll nudges the rail too
+    ScrollTrigger.create({ trigger: rail, start: 'top bottom', end: 'bottom top', onUpdate: (s) => { if (!down) target = clamp(target - s.getVelocity() * 0.012); } });
+    gsap.ticker.add(() => {
+      x += (target - x) * 0.09;
+      const skew = Math.max(-4, Math.min(4, (target - x) * 0.01));
+      track.style.transform = `translate3d(${x}px,0,0) skewX(${skew}deg)`;
+    });
+    if (!reduced) gsap.fromTo($$('.story-card', track), { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 1.4, ease: EASE, stagger: 0.07, scrollTrigger: { trigger: rail, start: 'top 85%', once: true } });
+  });
+}
+
+// ------------------------------------------------------------ people list: portrait follows the pointer
+export function initPeople() {
+  $$('[data-people]').forEach((sec) => {
+    const follow = $('[data-portrait-follow]', sec);
+    if (!follow || !finePointer) return;
+    document.body.appendChild(follow);
+    const items = $$('[data-pf]', follow), links = $$('[data-person]', sec);
+    const xTo = gsap.quickTo(follow, 'x', { duration: 0.7, ease: 'power3' }), yTo = gsap.quickTo(follow, 'y', { duration: 0.7, ease: 'power3' }), rTo = gsap.quickTo(follow, 'rotation', { duration: 0.9, ease: 'power3' });
+    let lx = 0;
+    const list = $('.people-list', sec);
+    list.addEventListener('pointermove', (e) => { xTo(e.clientX + 30); yTo(e.clientY - 160); rTo(Math.max(-12, Math.min(12, (e.clientX - lx) * 0.6))); lx = e.clientX; });
+    list.addEventListener('pointerenter', () => gsap.to(follow, { opacity: 1, scale: 1, duration: 0.5, ease: EASE }));
+    list.addEventListener('pointerleave', () => gsap.to(follow, { opacity: 0, scale: 0.6, duration: 0.4, ease: EASE }));
+    links.forEach((l) => l.addEventListener('pointerenter', () => items.forEach((it) => it.classList.toggle('is-active', it.dataset.pf === l.dataset.person))));
+  });
+}
+
+// ------------------------------------------------------------ testimonials
+export function initTestimonials() {
+  $$('[data-testi]').forEach((sec) => {
+    const items = $$('.testi-item', sec), bar = $('[data-testi-bar]', sec), count = $('[data-testi-i]', sec);
+    let i = 0, tween;
+    const go = (n) => {
+      items[i].classList.remove('is-active');
+      i = (n + items.length) % items.length;
+      items[i].classList.add('is-active');
+      count.textContent = String(i + 1).padStart(2, '0');
+      const q = $('blockquote', items[i]);
+      if (!reduced) gsap.fromTo(q, { opacity: 0, y: 30, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: EASE });
+      tween?.kill();
+      tween = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 7, ease: 'none', onComplete: () => go(i + 1) });
+    };
+    $('[data-testi-next]', sec).addEventListener('click', () => go(i + 1));
+    $('[data-testi-prev]', sec).addEventListener('click', () => go(i - 1));
+    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: () => go(0) });
+  });
+}
+
+// ------------------------------------------------------------ neighbourhood map
+export function initQuartier() {
+  $$('[data-quartier]').forEach((sec) => {
+    const pins = $$('.q-pin', sec), rows = $$('[data-place]', sec), streets = $$('.q-street', sec);
+    const hot = (i, on) => { pins[i]?.classList.toggle('is-hot', on); rows[i]?.classList.toggle('is-hot', on); };
+    rows.forEach((r, i) => { r.addEventListener('pointerenter', () => hot(i, true)); r.addEventListener('pointerleave', () => hot(i, false)); });
+    pins.forEach((p, i) => { p.addEventListener('pointerenter', () => hot(i, true)); p.addEventListener('pointerleave', () => hot(i, false)); });
+    const inners = pins.map((p) => $('.q-pin-in', p));
+    if (reduced) { gsap.set(streets, { strokeDashoffset: 0 }); gsap.set(inners, { y: 0, opacity: 1 }); return; }
+    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: () => {
+      gsap.to(streets, { strokeDashoffset: 0, duration: 2, ease: 'power2.inOut', stagger: 0.12 });
+      gsap.to(inners, { y: 0, opacity: 1, duration: 0.9, ease: 'bounce.out', stagger: 0.12, delay: 0.9 });
+    } });
+  });
+}
+
+// ------------------------------------------------------------ signatures, read progress, story filter, team drift, detail hero
+export function initMisc() {
+  $$('[data-signature] path').forEach((p) => {
+    p.setAttribute('pathLength', '1');
+    if (reduced) { p.style.strokeDashoffset = 0; return; }
+    gsap.to(p, { strokeDashoffset: 0, duration: 2.4, ease: 'power2.inOut', scrollTrigger: { trigger: p.closest('svg'), start: 'top 85%', once: true } });
+  });
+  const rp = $('[data-read-progress] i');
+  if (rp) gsap.to(rp, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.article', start: 'top top', end: 'bottom bottom', scrub: true } });
+  $$('[data-story-filter]').forEach((sec) => {
+    const btns = $$('[data-cat]', $('.cat-filter', sec)), cards = $$('.story-card', sec);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.classList.toggle('is-active', x === b));
+      cards.forEach((c) => c.classList.toggle('is-filtered-out', b.dataset.cat !== 'All' && c.dataset.cat !== b.dataset.cat));
+      gsap.fromTo(cards.filter((c) => !c.classList.contains('is-filtered-out')), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE, stagger: 0.05 });
+      ScrollTrigger.refresh();
+    }));
+  });
+  if (!reduced) {
+    $$('[data-team] .pcard').forEach((c) => {
+      const col = +c.dataset.col;
+      gsap.fromTo(c, { y: [40, -30, 70, -10][col] }, { y: [-40, 30, -70, 10][col], ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    const dh = $('[data-dhero]');
+    if (dh) {
+      const m = $('.dhero-media', dh);
+      gsap.fromTo(m, { scale: 1.18 }, { scale: 1, duration: 2.4, ease: EASE });
+      gsap.fromTo($$('.dhero-facts .fact, .dhero-back', dh), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.06, delay: 0.5 });
+    }
+  }
+}
+
+// ------------------------------------------------------------ intro reveal of the first screen
+export function introReveal() {
+  const first = $$('[data-split]').filter((el) => el.getBoundingClientRect().top < window.innerHeight && !el.closest('.hero-scroll'));
+  first.forEach((el, i) => revealLines(el, 0.15 + i * 0.12));
+}

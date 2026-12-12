@@ -1,0 +1,4 @@
+node_modules
+dist
+src/**/*.html
+.DS_Store

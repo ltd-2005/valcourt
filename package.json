@@ -1,0 +1,22 @@
+{
+  "name": "valcourt",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Domaine Valcourt: a fictional Parisian residential estate website.",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "dev": "node scripts/generate.mjs && vite",
+    "build": "node scripts/generate.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

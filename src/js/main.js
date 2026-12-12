@@ -1,0 +1,62 @@
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/instrument-sans';
+import '../css/base.css';
+import '../css/layout.css';
+import '../css/home.css';
+import '../css/pages.css';
+
+import {
+  ScrollTrigger, reduced, initScroll, initSplits, initReveals, initCovers, initHeader, initMenu,
+  pageIntro, initTransitions, initScrollbar, initMagnetic, cursor, initFooter, initMarquees, initForms,
+} from './core.js';
+import {
+  heroIntro, initHero, initShrink, initBuildingIndex, initResidences, initHGallery, initAccordion, initLife,
+  initNumbers, initEstateMap, initFloatCards, initTilt, initRails, initPeople, initTestimonials, initQuartier, initMisc,
+} from './components.js';
+
+document.documentElement.classList.add('js');
+if (reduced) document.documentElement.classList.add('no-motion');
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
+async function start() {
+  // measure lines only once the two typefaces are ready
+  try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* fonts API missing */ }
+  initScroll();
+  initSplits();
+  initHeader();
+  initMenu();
+  initTransitions();
+  initScrollbar();
+  initForms();
+  cursor.init();
+  initFooter();
+  // layout-affecting pieces first so every later trigger measures the right positions
+  initHero();
+  initShrink();
+  initHGallery();
+  initCovers();
+  initBuildingIndex();
+  initResidences();
+  initAccordion();
+  initLife();
+  initNumbers();
+  initEstateMap();
+  initFloatCards();
+  initTilt();
+  initRails();
+  initPeople();
+  initTestimonials();
+  initQuartier();
+  initMarquees();
+  initMagnetic();
+  pageIntro(() => {
+    heroIntro();
+    initMisc();
+    initReveals();
+    ScrollTrigger.refresh();
+  });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();

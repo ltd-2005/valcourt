@@ -35,6 +35,7 @@
 .inside-list { grid-column: 5 / 13; }
 .inside-list .rrow { grid-template-columns: 3fr 2fr 2fr 2fr; }
 .inside-list .rrow-thumbs { display: none; }
+@media (max-width: 900px) { .inside-list .rrow { grid-template-columns: 1fr 1fr; } }
 .how p { grid-column: 5 / 12; }
 @media (max-width: 900px) { .plan > *, .inside > *, .how > * { grid-column: 1 / -1 !important; } }
 

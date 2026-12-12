@@ -1,0 +1,1643 @@
+{
+ "1": {
+  "n": 1,
+  "name": "1-le-grand-valcourt-cut-out",
+  "w": 1848,
+  "h": 1270,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1848
+  ],
+  "alpha": true,
+  "q": {
+   "avif": 70,
+   "webp": 86
+  },
+  "ssim": {
+   "avif": 0.9877,
+   "webp": 0.9889
+  },
+  "kb": {
+   "avif-640": 47,
+   "avif-1024": 100,
+   "avif-1440": 172,
+   "avif-1848": 256,
+   "webp-640": 67,
+   "webp-1024": 149,
+   "webp-1440": 258,
+   "webp-1848": 372
+  },
+  "color": "#868078",
+  "lqip": "data:image/webp;base64,UklGRp4BAABXRUJQVlA4WAoAAAAQAAAAFwAADwAAQUxQSOkAAAANgBzZtmpl7/vd3d1naCKESQAk4u6z7/7h2T04hBAREwC4ldsbMAJTCz5TtIAiSgvcEV+n0HgJ3gzd2eu3sDFXYipbq9yBK/06rs16IWO0tjJPtzHjKfQ08bd7EcN2vDoaUeZWaFXrLXVyfnQc2x+aEAAk4XPpQNgJJFaZE39p7YDfAC4AIOltPMBr4Y8ECY+N/6VbQMjfKASUxj8S/06A8jeBUFFsKn4jIgIhqcXtsicq6FGAkFo72rYtx1gudWN0+NZs5wLimG9vq/l0Op/NX8Wf877eXlwvKx1z2J++aX80EY+F/B7lAgBWUDggjgAAABAEAJ0BKhgAEAA+3VymTKilI6IwCAEQG4llALsAHhQ3/1duGG3p+WXAAP6HUdV8bQSAa7TwIjWoZrc/zGmqdZBgD27lUKE4epcQ6brkzjCMnt5z8eV3G9yYkGB+n73xYXuW4auAR8RTkWKPjYuQ6wDavDlBfqZ1gqefOUkMdoWl2NldGqBpjl1I8peyYAA="
+ },
+ "2": {
+  "n": 2,
+  "name": "2-cloudy-blue-paris-sky",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 70,
+   "webp": 86
+  },
+  "ssim": {
+   "avif": 0.9767,
+   "webp": 0.973
+  },
+  "kb": {
+   "avif-640": 14,
+   "avif-1024": 26,
+   "avif-1440": 41,
+   "avif-1872": 60,
+   "webp-640": 16,
+   "webp-1024": 30,
+   "webp-1440": 48,
+   "webp-1872": 70
+  },
+  "color": "#7e8fa2",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoYABAAPt1apkyopSOiMAgBEBuJYgCdACIew/02B9YPakaHwAD+zVx9KX9BKnkJ5qYbVoh7kV+WQmkGWrBpFwLgYvuFNJFQ3cuHo83MDH0aAOcCHtLDX+xjpooCw+ng24uupvuZjgvKUMGPnz7gAA=="
+ },
+ "3": {
+  "n": 3,
+  "name": "3-le-grand-valcourt-facade-from-the-yard",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.968,
+   "webp": 0.9714
+  },
+  "kb": {
+   "avif-640": 50,
+   "avif-1024": 123,
+   "avif-1440": 228,
+   "avif-1872": 370,
+   "webp-640": 64,
+   "webp-1024": 157,
+   "webp-1440": 290,
+   "webp-1872": 465
+  },
+  "color": "#74715b",
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYABAAPt1apkyopSOiMAgBEBuJQBdmUABAB11R82IKoDpUZqgA/njmDX1UmxViXbiyJQK+1TXNh8Bk7lPrTgaTQs283eYmdLRiuZ5WrP7Pt0irT/CmPXf/WoDB15cnW9g1Q8PFR00HV2n1O3v3tWBisfRZ/Ge0AAA="
+ },
+ "4": {
+  "n": 4,
+  "name": "4-la-grande-cour-from-the-roof",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 81
+  },
+  "ssim": {
+   "avif": 0.9661,
+   "webp": 0.9723
+  },
+  "kb": {
+   "avif-640": 57,
+   "avif-1024": 144,
+   "avif-1440": 275,
+   "avif-1872": 442,
+   "webp-640": 73,
+   "webp-1024": 188,
+   "webp-1440": 351,
+   "webp-1872": 558
+  },
+  "color": "#6a674e",
+  "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYABAAPt1cpkyopSOiMAgBEBuJQBdgBC43tVeN2ysvByrbyucAAP54zMFGz8tKzhXxrhdm2vFK1EHUzrGhe3HDJfO3rwH97H8JuNzqne2WfqyhpSLgnbQI3bWvj2mTkrbR06yoidQ1asoh5vTsJ4E7gtD2Jgytv+zaxxQYx+KCXKX0suXuoAAA"
+ },
+ "5": {
+  "n": 5,
+  "name": "5-lime-tree-alley-in-summer-shade",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9675,
+   "webp": 0.9721
+  },
+  "kb": {
+   "avif-480": 64,
+   "avif-800": 171,
+   "avif-1200": 336,
+   "avif-1363": 420,
+   "webp-480": 79,
+   "webp-800": 211,
+   "webp-1200": 418,
+   "webp-1363": 525
+  },
+  "color": "#595e3a",
+  "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBQCdASoYAB4APt1apUyopSOiMAgBEBuJQBadBDc4b86T5u7rb/LT+i96g/ZFLEFSC0AA/uvjt3wsYexgjcjSy4AvjlbBz7oTiZ0tJWAb8VppcqEpqwu7Rr68yNLro1kXomK+37yFO7ohMPKYUf9i1oO60vNj+XYNjfI+ZLZMa03MOHBsAUS/K9MtW88F6JoSJ6/2urs9S/OKDdqQJZJ/ZbuPoYb1BL8/AAAA"
+ },
+ "6": {
+  "n": 6,
+  "name": "6-gravel-walk-with-long-shadows",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.972,
+   "webp": 0.9792
+  },
+  "kb": {
+   "avif-640": 63,
+   "avif-1024": 162,
+   "avif-1440": 295,
+   "avif-1872": 453,
+   "webp-640": 82,
+   "webp-1024": 211,
+   "webp-1440": 394,
+   "webp-1872": 607
+  },
+  "color": "#696649",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoYABAAPt1cpkyopSOiMAgBEBuJQBdgtQAzltkylVSBDVtRmAD+7sShkGLlRFpt8ve9cqKapmllvszdifCI4i2fE3Ba9Fl2s7LqJpM2G3ott23hwt/aOL5t0J+p4rK8my41HqZi98X+hBu0x28AAA=="
+ },
+ "7": {
+  "n": 7,
+  "name": "7-carved-keystone-and-zinc-mansard",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 70,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.9724,
+   "webp": 0.9694
+  },
+  "kb": {
+   "avif-480": 30,
+   "avif-800": 78,
+   "avif-1200": 168,
+   "avif-1363": 219,
+   "webp-480": 44,
+   "webp-800": 108,
+   "webp-1200": 216,
+   "webp-1363": 278
+  },
+  "color": "#938b82",
+  "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBQCdASoYAB4APt1cqU6opKOiMBgIARAbiWMAsPAIAGzDWvCgSsQ4rkn6ypwLK3BvwDRAAP37b3X9tb5rObXeGsDpH2M75vlErrjQyMT4J4RcnPAPRJI0aECDWlWe21Ahuh/wHAVaPcMy+wQ9CkpH1T00p0JZ2wKcGcFPOexybxQM5C6uPJQJgzz+KKDS80cuJh4zHNghLe13GsOf5hP6TPaszH1DQMtYdAD+Kf9anToWPV6AAA=="
+ },
+ "8": {
+  "n": 8,
+  "name": "8-estate-garden-in-spring-blossom",
+  "w": 1314,
+  "h": 1752,
+  "widths": [
+   480,
+   800,
+   1314
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 58,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9693,
+   "webp": 0.9844
+  },
+  "kb": {
+   "avif-480": 69,
+   "avif-800": 177,
+   "avif-1314": 387,
+   "webp-480": 110,
+   "webp-800": 281,
+   "webp-1314": 622
+  },
+  "color": "#7c7659",
+  "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADwBACdASoYACAAPt1cpkyopSOiMAgBEBuJYwClrBc5sHTY9rQZITCBqBhtlHKYypAA9wlxruT450D469wuS41IXPfPvO3wZ3CT2Au8mvLga73hpZJ17rfdyBs9T2lZqbjkKZN2hqW1jUrHnsqXdMfmwX1aZ09zA30xBAjXBWrk+bGakGhUaiK/U+FTw2B0N39QFEvsvrXShMz0ChO3w/iCcM0N0IZ/9xWN/HDGXLNpqbRUAISljnI0+QqjYWvn6oZb8AAA"
+ },
+ "9": {
+  "n": 9,
+  "name": "9-estate-garden-in-autumn-gold",
+  "w": 1314,
+  "h": 1752,
+  "widths": [
+   480,
+   800,
+   1314
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 58,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9656,
+   "webp": 0.9794
+  },
+  "kb": {
+   "avif-480": 66,
+   "avif-800": 170,
+   "avif-1314": 370,
+   "webp-480": 104,
+   "webp-800": 267,
+   "webp-1314": 577
+  },
+  "color": "#816d42",
+  "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABQBQCdASoYACAAPt1iqk+opSOiKAqpEBuJYgCdABIzI7dkO2YnHigJZm6JYRCI2lU4RmAA/rewv1p9KVKhXeUXJHbDpihExyWqPYisdxRV/ko7NelocmbqGUyXrmQBibH/4WCtmkWUNEf239gBMTOs35NejqwSdPpEnqhwhYi5SpPM6Wn8sVm04n2O7hvYzzO3o0Cs2uV0QlJnddsjwPy/c2Wal6b3+Q6aUssP6iWdZ7v35BUSwAAA"
+ },
+ "10": {
+  "n": 10,
+  "name": "10-estate-garden-in-winter-frost",
+  "w": 1314,
+  "h": 1752,
+  "widths": [
+   480,
+   800,
+   1314
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9687,
+   "webp": 0.978
+  },
+  "kb": {
+   "avif-480": 66,
+   "avif-800": 185,
+   "avif-1314": 462,
+   "webp-480": 88,
+   "webp-800": 240,
+   "webp-1314": 608
+  },
+  "color": "#797875",
+  "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACwBQCdASoYACAAPt1cqU6opKOiMBgIARAbiWUAv/ALIe/qHvhQPMzcqijc1Rt1bQyFFZqshAAAzAoWirEnMRzGHoKFZelTB4f6vMVLSXJPDfcuHH9fAP695kc678GS0x9OQ3voat3s/p9BO86fQFsUorkWsT/xv9wn/WVgoiuTTWsbT4YJ712PU4Yre8OoMlLd3xQQnyUDWzeI9LimYrDoLH4cjmjh/8HBvkNGkpHCa9gAAAA="
+ },
+ "11": {
+  "n": 11,
+  "name": "11-pavillon-est-with-planted-balconies",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 81
+  },
+  "ssim": {
+   "avif": 0.9657,
+   "webp": 0.9702
+  },
+  "kb": {
+   "avif-480": 43,
+   "avif-800": 106,
+   "avif-1200": 204,
+   "avif-1363": 256,
+   "webp-480": 65,
+   "webp-800": 157,
+   "webp-1200": 301,
+   "webp-1363": 374
+  },
+  "color": "#837761",
+  "lqip": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAABwBgCdASoYAB4APt1gp0yopaOiMAgBEBuJZQDInvA1brS2alVueuDjzYlKyKBkEITPWyss23n7La3SoUAA/ra+RXBpLCgD2HIpO1GhPtLb3sqVI5xp66i4fIlmZOixSYTMYxqD4t83RyNAtVCd28FR7t4bbZ6CoxL46KO0CAXmla2Sk94/II7EFO95EFGclkcuajgWPjwymcSXAsf9UehGpEQ3itR0oIqJlYE8JgWxrIKX73Bxh6JK/gTgE3U9vj+/YZE9KWVoJcpyi6KbgTo+GyPhiP/KeEvjbX9qgHxx4ne9IfMY+VFWZB5I0rcAAAA="
+ },
+ "12": {
+  "n": 12,
+  "name": "12-pavillon-ouest-in-evening-light",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 81
+  },
+  "ssim": {
+   "avif": 0.967,
+   "webp": 0.9664
+  },
+  "kb": {
+   "avif-640": 53,
+   "avif-1024": 132,
+   "avif-1440": 244,
+   "avif-1872": 390,
+   "webp-640": 63,
+   "webp-1024": 154,
+   "webp-1440": 284,
+   "webp-1872": 448
+  },
+  "color": "#4a4839",
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoYABAAPt1apkyopSOiMAgBEBuJYwC7ACBXYFOzfyvkWFgCiAD+8zTawi/7hzk7zfQ73rZ1hm1Iq8rCEYlSXp+rcRYs8RFjf9cgYaPAkGI9DGbAWT55ZKPGZzMtZnXFjm51VFzgWhYoAA=="
+ },
+ "13": {
+  "n": 13,
+  "name": "13-orangerie-steel-windows-from-the-garden",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 84
+  },
+  "ssim": {
+   "avif": 0.9667,
+   "webp": 0.9707
+  },
+  "kb": {
+   "avif-480": 46,
+   "avif-800": 118,
+   "avif-1200": 236,
+   "avif-1363": 298,
+   "webp-480": 67,
+   "webp-800": 167,
+   "webp-1200": 331,
+   "webp-1363": 412
+  },
+  "color": "#767060",
+  "lqip": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACwBQCdASoYAB4APtlcp0yoJSOiMBgMAQAbCWMAt72rwJzoNrJ/2IVBcmVAy24DjUXTZ9IR3wAA/u49V+sPIO0G71JBNzAzCPWKJ5JQHjMP1BVORrvK9opePV9TW7OYfKs+9uamqt7mATSH9YG8X+oBVhz8/IBOx11HULl5lfbN7ImKznAKa3r0dP02Kubqq6iEHaQuPsyzRN+PQUtAU9dNQ2CAHqokyiQ8MJgjbg/gy+CppU7dZwP9Gz9AAA=="
+ },
+ "14": {
+  "n": 14,
+  "name": "14-carriage-doors-of-les-ateliers",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 81
+  },
+  "ssim": {
+   "avif": 0.969,
+   "webp": 0.9678
+  },
+  "kb": {
+   "avif-640": 49,
+   "avif-1024": 116,
+   "avif-1440": 210,
+   "avif-1872": 333,
+   "webp-640": 61,
+   "webp-1024": 143,
+   "webp-1440": 257,
+   "webp-1872": 394
+  },
+  "color": "#7a6f5c",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBACdASoYABAAPt1cpkyopSOiMAgBEBuJYwCdMoACxIjcpxNHoC+YoGY1AAD+RkFe9w0QZfH353BLyETZHrQB2CeUclpluSXJT+zOYQuCjxSVUymY6NxyPbMc+SxTwDa6e6gJejc3kan3YpuwTSuXgAA="
+ },
+ "15": {
+  "n": 15,
+  "name": "15-fountain-lit-at-night",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 70,
+   "webp": 90
+  },
+  "ssim": {
+   "avif": 0.9665,
+   "webp": 0.9744
+  },
+  "kb": {
+   "avif-640": 43,
+   "avif-1024": 100,
+   "avif-1440": 178,
+   "avif-1872": 283,
+   "webp-640": 64,
+   "webp-1024": 151,
+   "webp-1440": 273,
+   "webp-1872": 437
+  },
+  "color": "#2f3030",
+  "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoYABAAPt1cpkyopSOiMAgBEBuJYwCxC8ACuU1I/bIB3/3PU6NhAAD+9InoLNDnCpx1JfhJ2sA+SiZ0Bft639WwakBP6Mzrq4GJrQs1/Y2RQZ+UOMRfi9AFtsAAAA=="
+ },
+ "16": {
+  "n": 16,
+  "name": "16-stone-arcade-with-lanterns-at-dusk",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 74,
+   "webp": 93
+  },
+  "ssim": {
+   "avif": 0.9659,
+   "webp": 0.9811
+  },
+  "kb": {
+   "avif-640": 40,
+   "avif-1024": 97,
+   "avif-1440": 181,
+   "avif-1872": 293,
+   "webp-640": 71,
+   "webp-1024": 176,
+   "webp-1440": 325,
+   "webp-1872": 530
+  },
+  "color": "#564231",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYABAAPt1apkyopSOiMAgBEBuJYgCdIIjCdQywnySR3K4AAP6q95nxkvilPRcWs+sa7dir3sR1VPphlgrqKwj6AjrvWGDblzQ/iF402sYlSjJmTPN+XCPClJeXBPOLmjk+utcAAAA="
+ },
+ "17": {
+  "n": 17,
+  "name": "17-electric-car-waiting-at-the-gate",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 84
+  },
+  "ssim": {
+   "avif": 0.9676,
+   "webp": 0.9658
+  },
+  "kb": {
+   "avif-640": 40,
+   "avif-1024": 84,
+   "avif-1440": 138,
+   "avif-1872": 206,
+   "webp-640": 54,
+   "webp-1024": 113,
+   "webp-1440": 180,
+   "webp-1872": 267
+  },
+  "color": "#454547",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoYABAAPt1cpkyopSOiMAgBEBuJZQCdMlWsDM/gK6fBo4/os3TT+QAA/jMkTczjDLz1rygBvMTgjViLe8Oxgw0iI472V1QxGR/+hMH3Y3bwEXXZj+svvAEbOUHQDYA5Y0KyBu086aiS+wc54pHoAA=="
+ },
+ "18": {
+  "n": 18,
+  "name": "18-small-theatre-lit-at-dusk",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 84
+  },
+  "ssim": {
+   "avif": 0.9675,
+   "webp": 0.971
+  },
+  "kb": {
+   "avif-480": 51,
+   "avif-800": 127,
+   "avif-1200": 252,
+   "avif-1363": 314,
+   "webp-480": 72,
+   "webp-800": 183,
+   "webp-1200": 343,
+   "webp-1363": 425
+  },
+  "color": "#5f5040",
+  "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoYAB4APt1iqk8opSQiKAqpEBuJQBYj20g0Zuu9cTDPREtJNBmhtEEU+SHSkAD+pEcksLvEgWS1jNf7kSQPwhrWUfDymWgYejmBhK4UtbF8gGTv4lDwvp8pFLQcWCbjMd/G42p0qUQgAmr3irCNaQ9XKddJwGggNJaHGhoLQxwd3/Kw4S6JKeQbazPtF1pba51lY7ZzxHzFkT7yOqmAj7tsOzNBoAAA"
+ },
+ "19": {
+  "n": 19,
+  "name": "19-old-limes-over-moss-and-a-stone-basin",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9668,
+   "webp": 0.9718
+  },
+  "kb": {
+   "avif-640": 61,
+   "avif-1024": 150,
+   "avif-1440": 274,
+   "avif-1872": 424,
+   "webp-640": 78,
+   "webp-1024": 189,
+   "webp-1440": 339,
+   "webp-1872": 520
+  },
+  "color": "#494b2d",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYABAAPt1cpkyopSOiMAgBEBuJYwC7ACFrdMMjIX4N1UyBwAD+zmsj71RY5O6bILkiOeh1U0RtEX5hLseOcqMxGL/7DKZ3X41j+w8sTSxdWHCiqWPi1g3bDgELMjvoUoMn7XUTw/yoAAAA"
+ },
+ "20": {
+  "n": 20,
+  "name": "20-reader-on-a-bench-under-the-limes",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 58,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9685,
+   "webp": 0.972
+  },
+  "kb": {
+   "avif-480": 51,
+   "avif-800": 126,
+   "avif-1200": 230,
+   "avif-1363": 277,
+   "webp-480": 78,
+   "webp-800": 189,
+   "webp-1200": 339,
+   "webp-1363": 398
+  },
+  "color": "#645e41",
+  "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBQCdASoYAB4APt1YqU8opKOiMBgIARAbiUABYAAyfkPl7yHHYYnMW+LlHn83MHnSWTEAAP7uiadCj+JmbkY/y+oUzxb9XZ1e1nWKwvv7i7XAUKnPoaL0Khb6kX8AY+8hzQqiYwBzZrsRbddqhyxMLSLW4MDfHTJ9OBhpJsIMgogpzSY7Ej7YcE6EPn3bKAE6CZYgc0RMcrBbYC7JcGvjd7NT8VErWYx0a5oQ4uj0oGdjaGBRmCp2GXtKAAAA"
+ },
+ "21": {
+  "n": 21,
+  "name": "21-lunch-table-under-the-lime-trees",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 58,
+   "webp": 81
+  },
+  "ssim": {
+   "avif": 0.965,
+   "webp": 0.9687
+  },
+  "kb": {
+   "avif-640": 38,
+   "avif-1024": 82,
+   "avif-1440": 135,
+   "avif-1872": 197,
+   "webp-640": 65,
+   "webp-1024": 136,
+   "webp-1440": 214,
+   "webp-1872": 310
+  },
+  "color": "#756b56",
+  "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoYABAAPt1apkyopSOiMAgBEBuJYwCdMoADSD9uiKJBCzBMAAD+2tFRhe/jwPlVLt8XpehnUNkX+hMMbJ+4K2eG9iyCWRmD7UCD8abF+A81e7wMi27qOJa+NVxs7u2SS3DhwrIgZoXtR93tAkwmp2/w1Wlh8hk2OZ983Obr38VfnTEAAAA="
+ },
+ "22": {
+  "n": 22,
+  "name": "22-kitchen-garden-raised-beds",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9712,
+   "webp": 0.9782
+  },
+  "kb": {
+   "avif-640": 64,
+   "avif-1024": 153,
+   "avif-1440": 270,
+   "avif-1872": 414,
+   "webp-640": 86,
+   "webp-1024": 208,
+   "webp-1440": 366,
+   "webp-1872": 551
+  },
+  "color": "#706b4d",
+  "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABAAPt1apkyopSOiMAgBEBuJQBOgAsD1gkCSwXeXkaL9gADiK4TwVjOmmQ1NDS040oqwKgQotNnoAEtu9B3VAg3/uGtYRRMezFKNWLs3RnKyM+yFK/kFx9ZBpn/BBZdMKhZjMnkfwuyljM779eC2UOSbseofUPRmacGhqIECAAAA"
+ },
+ "23": {
+  "n": 23,
+  "name": "23-hands-picking-tomatoes",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 58,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9682,
+   "webp": 0.9662
+  },
+  "kb": {
+   "avif-480": 40,
+   "avif-800": 89,
+   "avif-1200": 160,
+   "avif-1363": 192,
+   "webp-480": 60,
+   "webp-800": 124,
+   "webp-1200": 212,
+   "webp-1363": 254
+  },
+  "color": "#67623d",
+  "lqip": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADQBQCdASoYAB4APt1kq0+opaOiKAqpEBuJYgC/auN7LtTIiXq3uZn27cjO1RivjGNGGKxhRJ1AAPeBS2zI6tnbgt5hVM8WCvwHmHopHKUKx7mh6z2lYDiRfaxDHpC5K+3t3qgFNgOkIS3OrgTEV8ui2ePXLv0lrTA05ikaFH8aOXbdRkSnIVMncv9OAoMpLGm7Xc2nh9f20ZnUXFvJJn0u7A35nc4BRF728a+T9VwZdzwP0yqjeLgDU1vjXyMaQAA="
+ },
+ "24": {
+  "n": 24,
+  "name": "24-gardener-pruning-roses-at-dawn",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 58,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9682,
+   "webp": 0.9764
+  },
+  "kb": {
+   "avif-480": 54,
+   "avif-800": 132,
+   "avif-1200": 243,
+   "avif-1363": 294,
+   "webp-480": 86,
+   "webp-800": 206,
+   "webp-1200": 375,
+   "webp-1363": 443
+  },
+  "color": "#766d53",
+  "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBQCdASoYAB4APt1kqU+opaOiKAqpEBuJYwBWwAKXHko78kNEOdC7jSYvWPf6m0tPbyBE/IAA/i9wlRYQ9lQu1KP17tXdObpbf3Z4KoG4CymHiUhnlE/6Gi9Um0jF2AonkVZF6I21fPCxubvJ45U9ffujHnn+s7lFC2yjJxgg1mM4JhJD9747ebmDTnHtVC7wpA5SOKsWdrRUHCqEvcnhAhvrQg7kTJb64oo6s5Y3NOI1LiUopxDc60Bf/LYn+eAAAA=="
+ },
+ "25": {
+  "n": 25,
+  "name": "25-wildflower-roof-among-chimneys",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 81
+  },
+  "ssim": {
+   "avif": 0.9657,
+   "webp": 0.9657
+  },
+  "kb": {
+   "avif-640": 54,
+   "avif-1024": 124,
+   "avif-1440": 217,
+   "avif-1872": 338,
+   "webp-640": 67,
+   "webp-1024": 153,
+   "webp-1440": 266,
+   "webp-1872": 410
+  },
+  "color": "#766d57",
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoYABAAPt1apkyopSOiMAgBEBuJQBYdhDz0r7LgEQO7oAD+tfzuB+R6FGZNuOC234+cXvXJra+X2ye7hjz65sW9jeFfixap53N/jaB+yLVhCKiiBbbT8+3XDWtWqrl7xsqfX5UkncAAAA=="
+ },
+ "26": {
+  "n": 26,
+  "name": "26-beekeeper-at-rooftop-hives",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 81
+  },
+  "ssim": {
+   "avif": 0.9699,
+   "webp": 0.9694
+  },
+  "kb": {
+   "avif-480": 45,
+   "avif-800": 108,
+   "avif-1200": 201,
+   "avif-1363": 246,
+   "webp-480": 62,
+   "webp-800": 145,
+   "webp-1200": 265,
+   "webp-1363": 318
+  },
+  "color": "#807869",
+  "lqip": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAACwBQCdASoYAB4APt1epkyopSOiMAgBEBuJYwCzhbYBnQe2lSF1ALQxsmG0WyyQmst0gC4hZkAA/u2tCMbeHjfJZniqFXCv2JygD3kaZSC1yEvbgqSl7VdJTNHKtKvmPNWXN7W0OumBUwiaDTy7dQA5aOMrPpJGGKqCRutG2GDGYzJMY0L0ln51nL0LMzoRvjRAIoKif3c/QrkHYXoFxab0/EtKILJBdKf7O+ia6It/6jW5nZOcS7XPFX5oNkeYoe3+xgwpFNOKpu3mC3PjjXVs1GnGWhAAAAA="
+ },
+ "27": {
+  "n": 27,
+  "name": "27-birch-garden-on-a-penthouse-roof",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9713,
+   "webp": 0.9748
+  },
+  "kb": {
+   "avif-640": 56,
+   "avif-1024": 134,
+   "avif-1440": 239,
+   "avif-1872": 369,
+   "webp-640": 72,
+   "webp-1024": 172,
+   "webp-1440": 307,
+   "webp-1872": 469
+  },
+  "color": "#837a63",
+  "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJQBUeg8TYkArRUgGUNiYAAP7heyftJW6Kro+K1un3fe3M7vFR8OFlZI7cnS1/pT7tLmibkoixXgIROaOloI+pXY12Z5oOzay2Zs9p+/8VsYTmkhclI2CsgAXFEuKpHjkBw0+begAAAA=="
+ },
+ "28": {
+  "n": 28,
+  "name": "28-glass-pavilion-set-for-dinner",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 70,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.9695,
+   "webp": 0.9679
+  },
+  "kb": {
+   "avif-640": 41,
+   "avif-1024": 87,
+   "avif-1440": 148,
+   "avif-1872": 230,
+   "webp-640": 54,
+   "webp-1024": 114,
+   "webp-1440": 193,
+   "webp-1872": 291
+  },
+  "color": "#5b5a58",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoYABAAPt1ep00opSOiMAgBEBuJYwC/OB6IiW4OKOBBcS1zTIAA/pdqKIw4U45uJlmf9/OErCfcet9Q2t5HJlf/kPdrxSLWMG1hS5Zxvq53XUHDGtiGHkXO47eFc4ZuxVRcqHkk2qJadlqNkAA="
+ },
+ "29": {
+  "n": 29,
+  "name": "29-citrus-trees-and-cafe-tables-in-the-orangerie",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 81
+  },
+  "ssim": {
+   "avif": 0.9657,
+   "webp": 0.9663
+  },
+  "kb": {
+   "avif-640": 43,
+   "avif-1024": 93,
+   "avif-1440": 161,
+   "avif-1872": 245,
+   "webp-640": 61,
+   "webp-1024": 129,
+   "webp-1440": 216,
+   "webp-1872": 317
+  },
+  "color": "#7c725b",
+  "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoYABAAPt1cpkyopSOiMAgBEBuJQBOmUAnAA+ZNCLCw/qwq0+QA/uX1Lv83Ope3acrKH/qbnlcvyADQNsHKnKO+RuAvMx81IBffsKzykzUbuKDAMs/ak7CcapY0fQpdES58y9IE+nApsmpZLifqE6houYEldk56hcEIzxxl0lgHfypOl3OUBl1ApTU4AA=="
+ },
+ "30": {
+  "n": 30,
+  "name": "30-winter-garden-with-palms-and-reading-chairs",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9694,
+   "webp": 0.9675
+  },
+  "kb": {
+   "avif-480": 51,
+   "avif-800": 125,
+   "avif-1200": 238,
+   "avif-1363": 291,
+   "webp-480": 68,
+   "webp-800": 165,
+   "webp-1200": 298,
+   "webp-1363": 357
+  },
+  "color": "#807e6d",
+  "lqip": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBQCdASoYAB4APtVaoUyoJSMiMAwBABqJYwDA3CK1vzo/NypxqWah31Mk7vvUW5qPE7gAAP617vKp9cCOcz6ysteWNJF5NS/u/KLwZpQ6hJV0zMSZ7JTZSYqYoPvHmLn90Ldp+2bQta4g76ZZ4dVNZvNHioq2bRGDdItEv7wWOkKPdGt+ZsSniZYQuEm8OTdaFJUTfp6zal8skEKBATZYYykH0pU1ISfFSLF81vhQaT+rZ/ixvA40zGL06uxCAzeUUrXCcEGQ/Zsobl0NAAnAAAA="
+ },
+ "31": {
+  "n": 31,
+  "name": "31-haussmann-grand-salon-with-tall-windows",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.965,
+   "webp": 0.9691
+  },
+  "kb": {
+   "avif-640": 30,
+   "avif-1024": 72,
+   "avif-1440": 131,
+   "avif-1872": 210,
+   "webp-640": 48,
+   "webp-1024": 112,
+   "webp-1440": 206,
+   "webp-1872": 326
+  },
+  "color": "#95846f",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCw7BA/fGihoze8MBVgAPnMxVOZpDl1geGFb4HQCRc3rUBlNhqqO183VfQfFq4TX6gwExr42M57SoBIaqvHSQQrcqNEoRVgEYDFPk4zWsO0A0yxrQCSfAAAAA=="
+ },
+ "32": {
+  "n": 32,
+  "name": "32-dining-room-with-a-view-of-the-yard",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.967,
+   "webp": 0.9668
+  },
+  "kb": {
+   "avif-640": 26,
+   "avif-1024": 54,
+   "avif-1440": 95,
+   "avif-1872": 147,
+   "webp-640": 42,
+   "webp-1024": 91,
+   "webp-1440": 152,
+   "webp-1872": 232
+  },
+  "color": "#887762",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoYABAAPt1apkyopSOiMAgBEBuJQBOl4AAqrgzdUn1Ix/O4KNCQAPjtu0FlaFozQnN8vbsRkVyMgIVRJ3MyurXUM5hS0WvZm1yzoOLvmi4tyh5H7O6GRcE17wlhFHHHNrVy5AksRISXN7QA"
+ },
+ "33": {
+  "n": 33,
+  "name": "33-long-stone-balcony-over-the-yard",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9699,
+   "webp": 0.9657
+  },
+  "kb": {
+   "avif-480": 49,
+   "avif-800": 117,
+   "avif-1200": 221,
+   "avif-1363": 270,
+   "webp-480": 62,
+   "webp-800": 147,
+   "webp-1200": 268,
+   "webp-1363": 325
+  },
+  "color": "#6c634f",
+  "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBQCdASoYAB4APtlYoEyoJSMiMAwBABsJYwDImCG0knnuuRNLy0lUZH7kAMPmNm1Ry3IAAP6YX1cFRniDyJBZPr0dv+rlQYp1vDXaCwOSzX2JzWAzu206L64/ZQtCV+RsoNAKTE63vVqh89Yxssf00c+HztgcnUZRAn4ZH9Kr74dILDIjFKr3iOmytTHgP2bkX9gHiulWAG6V6yyLatnoXVMfoQLyimKlCR+wF7vbm7RXWYAAAA=="
+ },
+ "34": {
+  "n": 34,
+  "name": "34-bedroom-in-morning-light",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.9674,
+   "webp": 0.9697
+  },
+  "kb": {
+   "avif-480": 28,
+   "avif-800": 67,
+   "avif-1200": 133,
+   "avif-1363": 165,
+   "webp-480": 45,
+   "webp-800": 108,
+   "webp-1200": 207,
+   "webp-1363": 259
+  },
+  "color": "#907f6d",
+  "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBQCdASoYAB4APtlYpEyoJSOiN/VYAQAbCWMAuwA9tw9Nocw7gfDB8K6+FbPd5jS9gbsAAKDaBK6UaTBiQhCFlo7M4J/Bqw0+Ju5EeloB3vMEYoeHLTl7slPHf3vbZwifdUUWghZi+bUBxp/gcMj8B7qQaLfAG3bA0j/NKrqBPZn4/yHB98x4YXYjcGTr967dcUoU5Gl3sebL0a+0cGNoIAA="
+ },
+ "35": {
+  "n": 35,
+  "name": "35-small-salon-with-balcony-doors-open",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.9651,
+   "webp": 0.9683
+  },
+  "kb": {
+   "avif-640": 27,
+   "avif-1024": 61,
+   "avif-1440": 109,
+   "avif-1872": 173,
+   "webp-640": 44,
+   "webp-1024": 102,
+   "webp-1440": 179,
+   "webp-1872": 279
+  },
+  "color": "#807461",
+  "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoYABAAPt1cpkyopSOiMAgBEBuJQBOgBAtgPZahmdjOys2CIiAA/SonOtnfMaIl5Wsxkd0NUZoci13m438sXLiGOqK6cCjEYXx3hsb5pFEYEWgvFrbcTh/0ya4hXnPqygMpHZNNF+mZazi62Ok9ChldI4AAAA=="
+ },
+ "36": {
+  "n": 36,
+  "name": "36-marble-bathroom-and-folded-towels",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.9658,
+   "webp": 0.9665
+  },
+  "kb": {
+   "avif-640": 18,
+   "avif-1024": 36,
+   "avif-1440": 60,
+   "avif-1872": 88,
+   "webp-640": 27,
+   "webp-1024": 58,
+   "webp-1440": 96,
+   "webp-1872": 142
+  },
+  "color": "#8b8880",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoYABAAPt1iqUyopiQiMAgBEBuJZQAAQqNt+1ACYWpNExkAAMvmQG15M8ft5PrbsgasktBIvoEitzq3fzAeaOidL/EI0Y/1m8vOpEzwjyhc8x+U9F1/jwBNb8vA80MyBh6mytgKlFRZjIUAAAA="
+ },
+ "37": {
+  "n": 37,
+  "name": "37-duplex-under-the-oak-trusses",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 74,
+   "webp": 90
+  },
+  "ssim": {
+   "avif": 0.9672,
+   "webp": 0.969
+  },
+  "kb": {
+   "avif-640": 34,
+   "avif-1024": 76,
+   "avif-1440": 136,
+   "avif-1872": 223,
+   "webp-640": 50,
+   "webp-1024": 109,
+   "webp-1440": 199,
+   "webp-1872": 334
+  },
+  "color": "#847668",
+  "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBACdASoYABAAPt1cpkyopSOiMAgBEBuJZQCdMoAC2+RZ9IvdZzTq4qyOfsAA4DMyJeq1NvpsDzhTkAARQIldJ40K7+Nak6pNCenaeT/g379/gU7U4gb0r+mHzXM0nril3XfMDa164PEuNV/JfkjV7Rb2o7oOK0wDHE0G/4AAAA=="
+ },
+ "38": {
+  "n": 38,
+  "name": "38-painter-in-a-north-light-atelier",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 84
+  },
+  "ssim": {
+   "avif": 0.966,
+   "webp": 0.9661
+  },
+  "kb": {
+   "avif-640": 42,
+   "avif-1024": 96,
+   "avif-1440": 170,
+   "avif-1872": 265,
+   "webp-640": 62,
+   "webp-1024": 136,
+   "webp-1440": 236,
+   "webp-1872": 360
+  },
+  "color": "#897e72",
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJYwCdAB0kf19qc+Ll7+6AAP6BWkLkIx5api28a7B5hF6v5krE7jANJrLVqLZBijKLEIvcxFWrB149luj8ZJc4kJ2yv/w2kTfHnKUGUAFKI2qV3eqVsyQp8tRImRvkRvrZfcK7mgA="
+ },
+ "39": {
+  "n": 39,
+  "name": "39-oval-stair-seen-from-below",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 82,
+   "webp": 90
+  },
+  "ssim": {
+   "avif": 0.9703,
+   "webp": 0.9673
+  },
+  "kb": {
+   "avif-480": 49,
+   "avif-800": 133,
+   "avif-1200": 304,
+   "avif-1363": 415,
+   "webp-480": 56,
+   "webp-800": 144,
+   "webp-1200": 333,
+   "webp-1363": 456
+  },
+  "color": "#6a5845",
+  "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwBQCdASoYAB4APt1gp04opaOiMBgIARAbiWMAuwA0NgshSD5/lvbr8F5MbLaTPQyEm0IjBV1AAAD+9Cn1wOYpJPXDK2GVo3TRwejhVSTwUKFA0iuA+Q5SSctIhBflovDklh1O0mlnMcG1gs3DcuazjBH+B6PQMh/jBe/l7Qlr6p8+oqn8uRlMGANLSkekuNJKPnN1/qzm2BrAkj3T2Pa0mIelh26IAAA="
+ },
+ "40": {
+  "n": 40,
+  "name": "40-concierge-desk-in-the-stone-hall",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 78,
+   "webp": 90
+  },
+  "ssim": {
+   "avif": 0.9668,
+   "webp": 0.9654
+  },
+  "kb": {
+   "avif-640": 37,
+   "avif-1024": 87,
+   "avif-1440": 178,
+   "avif-1872": 330,
+   "webp-640": 51,
+   "webp-1024": 118,
+   "webp-1440": 228,
+   "webp-1872": 412
+  },
+  "color": "#73614f",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwBACdASoYABAAPt1apkyopSOiMAgBEBuJYgCdLwAB3ovzUaLu0n9w9MRmIAD94xPsHn0q7YyK4uiMUUg+uVuvgXLHTTVU8d4qXAZfhvK2mAZDVssC+OWwVFNGXs2dDN4n8RDBOI8WtakEjQh4AAAA"
+ },
+ "41": {
+  "n": 41,
+  "name": "41-brass-key-hooks-and-parcel-shelves",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.9664,
+   "webp": 0.969
+  },
+  "kb": {
+   "avif-480": 30,
+   "avif-800": 73,
+   "avif-1200": 138,
+   "avif-1363": 170,
+   "webp-480": 49,
+   "webp-800": 114,
+   "webp-1200": 204,
+   "webp-1363": 249
+  },
+  "color": "#776552",
+  "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAACQBQCdASoYAB4APt1kqk+opaOiKAqpEBuJZQCuHmwAReE99cYT4ZW/BEaMkmVYBd6+NrWhYAD9k2tOGFen791Jlu66LJ3ytZaAChlD9JVFI/RHf7PnwHLpB8XKmA7lSB0WpkJuXlMDgmvNYpTUzYdoX4d1T9ICxLJRXxE8B5RMUw5T9f1q0eyIJSkTcroft5cRfwecaexw5gP66PUMLxxkdHMZAZL12jvy5un7VkLpfMgahpfiJJxYgUR1wMjmFFafyK5H+DYi+WAoNS0dyXAy0AAAAA=="
+ },
+ "42": {
+  "n": 42,
+  "name": "42-library-with-a-ladder-and-a-fire",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 84
+  },
+  "ssim": {
+   "avif": 0.9665,
+   "webp": 0.9663
+  },
+  "kb": {
+   "avif-640": 34,
+   "avif-1024": 77,
+   "avif-1440": 139,
+   "avif-1872": 222,
+   "webp-640": 51,
+   "webp-1024": 112,
+   "webp-1440": 196,
+   "webp-1872": 304
+  },
+  "color": "#574131",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoYABAALqVut1ujKKioiICkSxgFh2Ib++h+PnqEoDLPxIAA/vhUm1Do4DBi4nmR3BokN+mco1jbMkpmzFSEIw1uar9yf3tX6vOB8iitIY9LeQ2tRThxNXO/goj/yPNW0gDNJVrFFxxDvYAA"
+ },
+ "43": {
+  "n": 43,
+  "name": "43-residents-salon-with-a-piano",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.9663,
+   "webp": 0.9687
+  },
+  "kb": {
+   "avif-640": 30,
+   "avif-1024": 68,
+   "avif-1440": 118,
+   "avif-1872": 187,
+   "webp-640": 48,
+   "webp-1024": 107,
+   "webp-1440": 184,
+   "webp-1872": 288
+  },
+  "color": "#847664",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYABAAPt1cpkyopSOiMAgBEBuJZQCdMoACaJY41NYtuSs0EAD+W7S/5+VE8ThZryY5hp5Ud8wtsfMmx6fyDtVvwfXpMQc7HjWNbYtVcp2vleHDH8ABsyNK002i+8DHi+h/CbdoGsgxHC4xDAA="
+ },
+ "44": {
+  "n": 44,
+  "name": "44-small-cinema-with-velvet-seats",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 82,
+   "webp": 93
+  },
+  "ssim": {
+   "avif": 0.9702,
+   "webp": 0.9765
+  },
+  "kb": {
+   "avif-640": 36,
+   "avif-1024": 93,
+   "avif-1440": 201,
+   "avif-1872": 376,
+   "webp-640": 51,
+   "webp-1024": 123,
+   "webp-1440": 264,
+   "webp-1872": 492
+  },
+  "color": "#272421",
+  "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJQBOgA3SL62SBcUg2KtKaAP7mCPTrgcJj61mqBClvG6aplxv5xFpL4SVKF+KHKwBlM2yVXH+g72HaBqrizJM5vA7++esuRlrAeUBx6R8AAA=="
+ },
+ "45": {
+  "n": 45,
+  "name": "45-brick-wine-vault-by-candlelight",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 70,
+   "webp": 84
+  },
+  "ssim": {
+   "avif": 0.9726,
+   "webp": 0.9675
+  },
+  "kb": {
+   "avif-640": 57,
+   "avif-1024": 134,
+   "avif-1440": 234,
+   "avif-1872": 363,
+   "webp-640": 65,
+   "webp-1024": 147,
+   "webp-1440": 256,
+   "webp-1872": 390
+  },
+  "color": "#503522",
+  "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPt1apkyopSOiMAgBEBuJQBOmUABTu8bACFzLmV/Y2wAA/tA2EG1ttNh8Vbtg0Ge5Fz7aBB45fu8juXw+laCsg18ZTQ4CrPXiN3m4djp6sz0M33pED0xQi4WHkFXrgNPZyLkd2Gu7EeIsDYBgAAA="
+ },
+ "46": {
+  "n": 46,
+  "name": "46-playroom-opening-onto-the-lawn",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 70,
+   "webp": 87
+  },
+  "ssim": {
+   "avif": 0.9668,
+   "webp": 0.9664
+  },
+  "kb": {
+   "avif-640": 45,
+   "avif-1024": 108,
+   "avif-1440": 192,
+   "avif-1872": 304,
+   "webp-640": 60,
+   "webp-1024": 143,
+   "webp-1440": 250,
+   "webp-1872": 390
+  },
+  "color": "#75674f",
+  "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoYABAAPt1cpkyopSOiMAgBEBuJYwCdACGKc7BtnYKTt0k2AAD+2mtUtiKvsF7jhg9O3FyLFppzofjDNHSL6j2xfLqFBspaH7z5yfo6on2BDRYx7pE6gADToG4OT6+fy16MFOv1tq8EOo+xQRpfpCU0kQqMaAAA"
+ },
+ "47": {
+  "n": 47,
+  "name": "47-swimmer-in-the-vaulted-pool",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 78,
+   "webp": 90
+  },
+  "ssim": {
+   "avif": 0.9665,
+   "webp": 0.9703
+  },
+  "kb": {
+   "avif-640": 47,
+   "avif-1024": 120,
+   "avif-1440": 235,
+   "avif-1872": 414,
+   "webp-640": 55,
+   "webp-1024": 135,
+   "webp-1440": 271,
+   "webp-1872": 487
+  },
+  "color": "#5e6453",
+  "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZACw7BI1S6e1WvSRKv7AAP7dnI5BkV+wAGiQpvfib4cHZlwmxtTb2NmPbfgJXtGeJxEsTdXGdli0QeIPvYYD/2fF895RetBKTh+y0sZd4npWCKAy4jBlMUdOwJacVeLfzBOoyCcAAA=="
+ },
+ "48": {
+  "n": 48,
+  "name": "48-yoga-on-the-lawn-in-morning-mist",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.969,
+   "webp": 0.9652
+  },
+  "kb": {
+   "avif-640": 49,
+   "avif-1024": 120,
+   "avif-1440": 212,
+   "avif-1872": 320,
+   "webp-640": 58,
+   "webp-1024": 142,
+   "webp-1440": 253,
+   "webp-1872": 371
+  },
+  "color": "#7b7d5a",
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoYABAAPt1apkyopSOiMAgBEBuJYgC/OBstlSp2IfoIjrkpgAD+wEor77zsQlu0YUL4HHpwxZf961R3x8N8I64IA3WpfEYsz6CXDmg4bJ8s4BJjNJnarbqUDFXr887/mSZcvVRPB6AAAA=="
+ },
+ "49": {
+  "n": 49,
+  "name": "49-market-under-the-plane-trees",
+  "w": 1872,
+  "h": 1248,
+  "widths": [
+   640,
+   1024,
+   1440,
+   1872
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 66,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9695,
+   "webp": 0.9674
+  },
+  "kb": {
+   "avif-640": 60,
+   "avif-1024": 141,
+   "avif-1440": 252,
+   "avif-1872": 391,
+   "webp-640": 72,
+   "webp-1024": 169,
+   "webp-1440": 302,
+   "webp-1872": 461
+  },
+  "color": "#706a4e",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJQBOgAhIythnhc/zxGnoAAPtNF5IuIqp/NqFRVcPAx3lYdYTTKJIYKhfoJlcC7wXo5asjEIjO87Nb91uaJz2iHa9ZJ1Okt+BBxTuJ0RdySZtqbnSWG5k9lmAAAA=="
+ },
+ "50": {
+  "n": 50,
+  "name": "50-path-into-the-bois-de-boulogne",
+  "w": 1363,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1363
+  ],
+  "alpha": false,
+  "q": {
+   "avif": 62,
+   "webp": 78
+  },
+  "ssim": {
+   "avif": 0.9727,
+   "webp": 0.9803
+  },
+  "kb": {
+   "avif-480": 71,
+   "avif-800": 192,
+   "avif-1200": 364,
+   "avif-1363": 448,
+   "webp-480": 93,
+   "webp-800": 255,
+   "webp-1200": 501,
+   "webp-1363": 607
+  },
+  "color": "#6c6242",
+  "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADwBQCdASoYAB4APt1kp1AopSMiqAqpEBuJYwCpJt8BxGZ9WtxoJxkv7wiORotd9Y9ctdd1yJa8AAD+JqBHKp4gPXN06kMZ7kiF+9MuGhI3V6KtNqyguJvb1pKBkYvVhzVLDeNJhPB1GUzHDHxOmrmB2OMHsqdzJ/Yb+8cR15NL1W1mVhuGdOcodyFCAFDbO/6dNDlfnOCOfAagAAA="
+ }
+}

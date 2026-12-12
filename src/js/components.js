@@ -1,5 +1,5 @@
 // Section components. Each init function is safe to call on any page.
-import { gsap, ScrollTrigger, $, $$, reduced, finePointer, EASE, revealLines, cursor, lenis, debounce } from './core.js';
+import { gsap, ScrollTrigger, $, $$, reduced, finePointer, EASE, revealLines, cursor, lenis, debounce, onVisible } from './core.js';
 
 // ------------------------------------------------------------ home hero: four depths + pointer tilt
 export function heroIntro() {
@@ -276,10 +276,13 @@ export function initRails() {
     rail.addEventListener('dragstart', (e) => e.preventDefault());
     // vertical scroll nudges the rail too
     ScrollTrigger.create({ trigger: rail, start: 'top bottom', end: 'bottom top', onUpdate: (s) => { if (!down) target = clamp(target - s.getVelocity() * 0.012); } });
+    let live = false;
+    onVisible(rail, (v) => (live = v), '0px');
     gsap.ticker.add(() => {
+      if (!live || Math.abs(target - x) < 0.05) return;
       x += (target - x) * 0.09;
       const skew = Math.max(-4, Math.min(4, (target - x) * 0.01));
-      track.style.transform = `translate3d(${x}px,0,0) skewX(${skew}deg)`;
+      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${skew.toFixed(2)}deg)`;
     });
     if (!reduced) gsap.fromTo($$('.story-card', track), { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 1.4, ease: EASE, stagger: 0.07, scrollTrigger: { trigger: rail, start: 'top 85%', once: true } });
   });

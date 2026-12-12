@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as D from './data.mjs';
 import { buildingSVG, estateMapSVG, quartierMapSVG, planSVG } from './svg.mjs';
-import { IMAGES, SPOTS, photoOf } from './images.mjs';
+import { IMAGES, SPOTS, BATCHES, photoOf } from './images.mjs';
 import { writeImageDocs } from './image-docs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -886,5 +886,5 @@ write('404.html', notFound());
 // Every spot must be used somewhere, and the site must not invent new ones.
 const unusedSpots = Object.keys(SPOTS).filter((k) => !imageLog.has(k) && k !== 'hero-sky');
 if (unusedSpots.length) console.warn('Spots not placed on any page:', unusedSpots.join(', '));
-writeImageDocs({ ROOT, IMAGES, SPOTS, fileName, fileForPhoto });
+writeImageDocs({ ROOT, IMAGES, SPOTS, BATCHES, fileName, fileForPhoto });
 console.log(`Generated pages. ${Object.keys(SPOTS).length} photo spots, ${IMAGES.length} photos.`);

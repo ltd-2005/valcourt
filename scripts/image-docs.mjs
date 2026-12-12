@@ -42,7 +42,8 @@ const NOPEOPLE = 'No people in the frame.';
 const EDGE = 'EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.';
 const AVOID = 'AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.';
 
-export function writeImageDocs({ ROOT, IMAGES, SPOTS, fileName, fileForPhoto }) {
+export function writeImageDocs({ ROOT, IMAGES, SPOTS, BATCHES, fileName, fileForPhoto }) {
+  const pillN = SPOTS['statement-film'][0], footN = SPOTS['footer-photo'][0], ex = IMAGES.find((i) => i.n === footN);
   const spotsFor = (n) => Object.entries(SPOTS).filter(([, v]) => v[0] === n);
   const people = IMAGES.filter((i) => i.people);
 
@@ -61,7 +62,9 @@ export function writeImageDocs({ ROOT, IMAGES, SPOTS, fileName, fileForPhoto }) 
       p.png ? 'TRANSPARENCY: the background is fully transparent; edges of the cut-out are clean and natural, with no halo, fringe or leftover sky pixels.' : EDGE,
       AVOID,
     ].filter(Boolean).join('\n\n');
-    return `## ${p.n}. ${p.title}\n\n**Save as:** \`public/images/${fileName(p)}\`  \n**Shape:** ${p.master}${p.people ? '  \n**People:** yes, never facing the camera' : ''}  \n**Used in:** ${where}\n\n\`\`\`text\n${prompt}\n\`\`\`\n`;
+    const bi = BATCHES.findIndex((b) => b.ids[0] === p.n);
+    const head = bi >= 0 ? `# Batch ${bi + 1}: ${BATCHES[bi].name} (photos ${BATCHES[bi].ids[0]} to ${BATCHES[bi].ids[BATCHES[bi].ids.length - 1]})\n\n${BATCHES[bi].note}\n\n` : '';
+    return `${head}## ${p.n}. ${p.title}\n\n**Save as:** \`public/images/${fileName(p)}\`  \n**Shape:** ${p.master}${p.people ? '  \n**People:** yes, never facing the camera' : ''}  \n**Used in:** ${where}\n\n\`\`\`text\n${prompt}\n\`\`\`\n`;
   }).join('\n');
 
   const md = `# Domaine Valcourt: image prompts
@@ -70,9 +73,15 @@ These are the 50 photos the site uses. Each prompt below is complete on its own:
 
 Nothing has been generated yet. These are prompts only.
 
+## Batches
+
+The photos are numbered in batches. Photos in the same batch share a setting, light or season, so generate each batch in one sitting with the same tool and settings, and they will look like one shoot.
+
+${BATCHES.map((b, i) => `${i + 1}. **${b.name}** (photos ${b.ids[0]} to ${b.ids[b.ids.length - 1]}): ${b.note}`).join('\n')}
+
 ## How to name and add the files
 
-Every file name starts with its prompt number, then a short name from the caption, for example \`3-la-grande-cour-from-the-roof.jpg\`. Numbers run from 1 to 50 with no gaps, so it is easy to see which ones are done. Put the file in \`public/images/\`, push, and the photo replaces its placeholder everywhere it is used. The site ignores the leading number when it matches files, so \`la-grande-cour-from-the-roof.jpg\` works too. JPG, PNG, WebP and AVIF are all fine. Photo 1 must be a transparent PNG.
+Every file name starts with its prompt number, then a short name from the caption, for example \`${fileName(ex)}\`. Numbers run from 1 to 50 with no gaps, so it is easy to see which ones are done. Put the file in \`public/images/\`, push, and the photo replaces its placeholder everywhere it is used. The site ignores the leading number when it matches files, so \`${ex.slug}.jpg\` works too. JPG, PNG, WebP and AVIF are all fine. Photo 1 must be a transparent PNG.
 
 ## How the pictures are cropped
 
@@ -82,8 +91,8 @@ The site cuts the same photo to different shapes in different places, so each pr
 - Cards and tiles are 4:5, 3:4 or square.
 - The day panels on the home page are tall slivers (about 1:3) until you hover them, then open to about 3:4.
 - The story cards on the home page come in 4:3, 2:3, square, 16:10, 3:4, 4:5 and 3:2.
-- Photo 7 is also shown as a small 2.3:1 pill inside the opening headline, so it needs a bold, simple shape in the middle band and no people.
-- Photo 3 also sits behind the footer as a wide 21:9 strip that slowly drifts.
+- Photo ${pillN} is also shown as a small 2.3:1 pill inside the opening headline, so it needs a bold, simple shape in the middle band and no people.
+- Photo ${footN} also sits behind the footer as a wide 21:9 strip that slowly drifts.
 
 Each prompt names the tightest crop it gets and how much of the frame that crop keeps.
 

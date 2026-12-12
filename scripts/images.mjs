@@ -283,3 +283,29 @@ export const SPOTS = {
 };
 
 export const photoOf = (spot) => IMAGES.find((i) => i.n === SPOTS[spot][0]);
+
+// ------------------------------------------------------------------ batches
+// Photos that share a setting, light or season sit next to each other and are numbered in this order,
+// so each batch can be generated in one session with the same look.
+export const BATCHES = [
+  { name: 'Hero', note: 'The cut-out building and the sky behind it. Generate the building first, then a sky with light coming from the same side.', ids: [1, 2] },
+  { name: 'The great yard by day', note: 'Le Grand Valcourt and La Grande Cour in summer. Same limestone, same lime trees and gravel in every shot.', ids: [7, 3, 4, 6, 8] },
+  { name: 'The yard through the seasons', note: 'One corner of the same formal garden in spring, autumn and winter. Keep the stone wall, box hedges and gravel identical; change only the season.', ids: [30, 31, 32] },
+  { name: 'The other buildings', note: 'The two new wings, the orangery and the carriage houses, all in the same pale Paris limestone as the main house.', ids: [12, 14, 15, 18] },
+  { name: 'Dusk and night outside', note: 'Blue hour with warm lamp light. Generate together so the sky colour and lantern warmth match.', ids: [5, 13, 48, 29] },
+  { name: 'Gardens and courts', note: 'Lime court, kitchen garden and roses: soft natural daylight, the same old stone walls.', ids: [20, 21, 22, 23, 24, 25] },
+  { name: 'Rooftops', note: 'Zinc roofs, chimneys and roof gardens over western Paris, warm low sun.', ids: [26, 27, 28, 41] },
+  { name: 'Glass houses', note: 'The orangery and the winter garden, both under tall steel-framed glass.', ids: [16, 17] },
+  { name: 'Inside the homes', note: 'Haussmann apartments, the attic duplex and an atelier: oak parquet, plaster mouldings, linen, the same morning light.', ids: [33, 34, 35, 37, 38, 39, 40, 19] },
+  { name: 'Shared rooms', note: 'Stone hall, stair, library, salon, cinema, cellar, playroom and pool: one family of materials across the estate.', ids: [9, 10, 11, 36, 43, 44, 45, 46, 42] },
+  { name: 'Morning life and the neighbourhood', note: 'Early light on the lawn, the market and the woods nearby.', ids: [47, 49, 50] },
+];
+{
+  const order = BATCHES.flatMap((b) => b.ids);
+  if (order.length !== IMAGES.length || new Set(order).size !== IMAGES.length) throw new Error('Batches must list every photo once');
+  const map = new Map(order.map((oldN, i) => [oldN, i + 1]));
+  BATCHES.forEach((b) => { b.ids = b.ids.map((x) => map.get(x)); });
+  IMAGES.forEach((img) => { img.n = map.get(img.n); img.batch = BATCHES.find((b) => b.ids.includes(img.n)).name; });
+  IMAGES.sort((a, b) => a.n - b.n);
+  Object.values(SPOTS).forEach((v) => { v[0] = map.get(v[0]); });
+}

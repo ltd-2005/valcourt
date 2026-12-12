@@ -4,9 +4,25 @@ These are the 50 photos the site uses. Each prompt below is complete on its own:
 
 Nothing has been generated yet. These are prompts only.
 
+## Batches
+
+The photos are numbered in batches. Photos in the same batch share a setting, light or season, so generate each batch in one sitting with the same tool and settings, and they will look like one shoot.
+
+1. **Hero** (photos 1 to 2): The cut-out building and the sky behind it. Generate the building first, then a sky with light coming from the same side.
+2. **The great yard by day** (photos 3 to 7): Le Grand Valcourt and La Grande Cour in summer. Same limestone, same lime trees and gravel in every shot.
+3. **The yard through the seasons** (photos 8 to 10): One corner of the same formal garden in spring, autumn and winter. Keep the stone wall, box hedges and gravel identical; change only the season.
+4. **The other buildings** (photos 11 to 14): The two new wings, the orangery and the carriage houses, all in the same pale Paris limestone as the main house.
+5. **Dusk and night outside** (photos 15 to 18): Blue hour with warm lamp light. Generate together so the sky colour and lantern warmth match.
+6. **Gardens and courts** (photos 19 to 24): Lime court, kitchen garden and roses: soft natural daylight, the same old stone walls.
+7. **Rooftops** (photos 25 to 28): Zinc roofs, chimneys and roof gardens over western Paris, warm low sun.
+8. **Glass houses** (photos 29 to 30): The orangery and the winter garden, both under tall steel-framed glass.
+9. **Inside the homes** (photos 31 to 38): Haussmann apartments, the attic duplex and an atelier: oak parquet, plaster mouldings, linen, the same morning light.
+10. **Shared rooms** (photos 39 to 47): Stone hall, stair, library, salon, cinema, cellar, playroom and pool: one family of materials across the estate.
+11. **Morning life and the neighbourhood** (photos 48 to 50): Early light on the lawn, the market and the woods nearby.
+
 ## How to name and add the files
 
-Every file name starts with its prompt number, then a short name from the caption, for example `3-la-grande-cour-from-the-roof.jpg`. Numbers run from 1 to 50 with no gaps, so it is easy to see which ones are done. Put the file in `public/images/`, push, and the photo replaces its placeholder everywhere it is used. The site ignores the leading number when it matches files, so `la-grande-cour-from-the-roof.jpg` works too. JPG, PNG, WebP and AVIF are all fine. Photo 1 must be a transparent PNG.
+Every file name starts with its prompt number, then a short name from the caption, for example `4-la-grande-cour-from-the-roof.jpg`. Numbers run from 1 to 50 with no gaps, so it is easy to see which ones are done. Put the file in `public/images/`, push, and the photo replaces its placeholder everywhere it is used. The site ignores the leading number when it matches files, so `la-grande-cour-from-the-roof.jpg` works too. JPG, PNG, WebP and AVIF are all fine. Photo 1 must be a transparent PNG.
 
 ## How the pictures are cropped
 
@@ -16,8 +32,8 @@ The site cuts the same photo to different shapes in different places, so each pr
 - Cards and tiles are 4:5, 3:4 or square.
 - The day panels on the home page are tall slivers (about 1:3) until you hover them, then open to about 3:4.
 - The story cards on the home page come in 4:3, 2:3, square, 16:10, 3:4, 4:5 and 3:2.
-- Photo 7 is also shown as a small 2.3:1 pill inside the opening headline, so it needs a bold, simple shape in the middle band and no people.
-- Photo 3 also sits behind the footer as a wide 21:9 strip that slowly drifts.
+- Photo 3 is also shown as a small 2.3:1 pill inside the opening headline, so it needs a bold, simple shape in the middle band and no people.
+- Photo 4 also sits behind the footer as a wide 21:9 strip that slowly drifts.
 
 Each prompt names the tightest crop it gets and how much of the frame that crop keeps.
 
@@ -27,13 +43,17 @@ Every photo must fill its canvas to all four edges: no white or coloured border,
 
 ## Rules for people
 
-9 of the 50 photos include people (10, 19, 21, 24, 25, 27, 42, 47, 49). Nobody faces the camera and no face is visible: people are seen from behind, from the side at a distance, or only as hands. There are no portraits anywhere on the site. The people pages use photos of each person's corner of the estate instead.
+9 of the 50 photos include people (20, 23, 24, 26, 38, 40, 47, 48, 49). Nobody faces the camera and no face is visible: people are seen from behind, from the side at a distance, or only as hands. There are no portraits anywhere on the site. The people pages use photos of each person's corner of the estate instead.
 
 ## Style shared by every prompt
 
 Natural light, true colour, a muted palette of Paris limestone, zinc, lime-leaf green and oak, real lens depth of field and fine grain. Every composition is off-axis and a little uneven: no mirrored halves, centred subjects, matching pairs or tidy rows, plus small real-life imperfections. These rules are already written into every prompt below.
 
 ---
+
+# Batch 1: Hero (photos 1 to 2)
+
+The cut-out building and the sky behind it. Generate the building first, then a sky with light coming from the same side.
 
 ## 1. Le Grand Valcourt cut out on a transparent background
 
@@ -83,9 +103,35 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 3. La Grande Cour from the roof, summer evening
+# Batch 2: The great yard by day (photos 3 to 7)
 
-**Save as:** `public/images/3-la-grande-cour-from-the-roof.jpg`  
+Le Grand Valcourt and La Grande Cour in summer. Same limestone, same lime trees and gravel in every shot.
+
+## 3. Le Grand Valcourt façade from the yard
+
+**Save as:** `public/images/3-le-grand-valcourt-facade-from-the-yard.jpg`  
+**Shape:** 3:2  
+**Used in:** Home, small pill inside the opening headline; Le Grand Valcourt: header, building index and menu
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: the limestone façade of a grand Paris Haussmann building seen from its courtyard: wrought-iron balconies, tall French windows, a steep zinc mansard with dormers, lime trees and a gravel yard in front.
+
+COMPOSITION: Three-quarter view from the left corner of the yard so the façade recedes to the right; a lime branch crosses the upper left corner; the main entrance sits right of centre. The building mass must read as one bold, simple shape in the middle band of the frame, because this photo is also cut into a small 2.3:1 pill inside the home-page headline that reads "Domaine Valcourt is ... five stone buildings around one great yard". Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (pill 2.3:1, full screen 16:9, phone full screen 9:19.5, tile 3:4, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the pill 2.3:1 crop keeps only the middle 65% of the height.
+
+LIGHT: Clear morning light from the left, warm stone, crisp but soft shadows under the balconies.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 4. La Grande Cour from the roof, summer evening
+
+**Save as:** `public/images/4-la-grande-cour-from-the-roof.jpg`  
 **Shape:** 3:2  
 **Used in:** Home, full-screen photo that shrinks into a card; Footer, slow moving photo behind the closing words
 
@@ -105,9 +151,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 4. Lime-tree alley in summer shade
+## 5. Lime-tree alley in summer shade
 
-**Save as:** `public/images/4-lime-tree-alley-in-summer-shade.jpg`  
+**Save as:** `public/images/5-lime-tree-alley-in-summer-shade.jpg`  
 **Shape:** 4:5  
 **Used in:** La Grande Cour: header, garden cards and menu
 
@@ -119,28 +165,6 @@ COMPOSITION: Standing just off the path so it curves away to the right; the trun
 LIGHT: Dappled midday light through dense leaves, bright patches on the gravel, cool green shade.
 
 STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 5. The courtyard fountain lit at night
-
-**Save as:** `public/images/5-fountain-lit-at-night.jpg`  
-**Shape:** 3:2  
-**Used in:** Home, A day at Valcourt: Nuit; Story, The fountain that was buried twice
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a round nineteenth-century stone fountain basin with a single low jet, lit softly from within the water, in a gravel courtyard with lime trees and a few warmly lit windows of the limestone building behind.
-
-COMPOSITION: Low viewpoint from the side of the basin so the rim cuts diagonally across the lower left; the jet sits right of centre; only three windows lit, scattered unevenly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tall sliver 1:3, open panel 3:4, wide 16:9, story card 4:3, story card 2:3, story card 1:1, story card 16:10, story card 3:4, story card 4:5, story card 3:2, phone full screen 9:19.5); the tall sliver 1:3 crop keeps only the middle 22% of the width, and the wide 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Blue hour just after sunset, deep blue sky, warm amber window light, soft lit water.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
 
 No people in the frame.
 
@@ -171,31 +195,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 7. Le Grand Valcourt façade from the yard
+## 7. Carved keystone and zinc mansard
 
-**Save as:** `public/images/7-le-grand-valcourt-facade-from-the-yard.jpg`  
-**Shape:** 3:2  
-**Used in:** Home, small pill inside the opening headline; Le Grand Valcourt: header, building index and menu
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: the limestone façade of a grand Paris Haussmann building seen from its courtyard: wrought-iron balconies, tall French windows, a steep zinc mansard with dormers, lime trees and a gravel yard in front.
-
-COMPOSITION: Three-quarter view from the left corner of the yard so the façade recedes to the right; a lime branch crosses the upper left corner; the main entrance sits right of centre. The building mass must read as one bold, simple shape in the middle band of the frame, because this photo is also cut into a small 2.3:1 pill inside the home-page headline that reads "Domaine Valcourt is ... five stone buildings around one great yard". Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (pill 2.3:1, full screen 16:9, phone full screen 9:19.5, tile 3:4, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the pill 2.3:1 crop keeps only the middle 65% of the height.
-
-LIGHT: Clear morning light from the left, warm stone, crisp but soft shadows under the balconies.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 8. Carved keystone and zinc mansard
-
-**Save as:** `public/images/8-carved-keystone-and-zinc-mansard.jpg`  
+**Save as:** `public/images/7-carved-keystone-and-zinc-mansard.jpg`  
 **Shape:** 4:5  
 **Used in:** Story, The stone and where it came from
 
@@ -215,20 +217,24 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 9. Oval stair seen from below
+# Batch 3: The yard through the seasons (photos 8 to 10)
 
-**Save as:** `public/images/9-oval-stair-seen-from-below.jpg`  
-**Shape:** 4:5  
-**Used in:** Le Grand Valcourt: gallery and building index; Story, Restoring the oval stair
+One corner of the same formal garden in spring, autumn and winter. Keep the stone wall, box hedges and gravel identical; change only the season.
+
+## 8. Estate garden in spring
+
+**Save as:** `public/images/8-estate-garden-in-spring-blossom.jpg`  
+**Shape:** 3:4  
+**Used in:** Every garden page: spring tile
 
 ```text
-A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a nineteenth-century oval stone staircase with a delicate wrought-iron balustrade and a polished oak handrail, spiralling up five floors to an oval skylight.
+A photorealistic photograph, aspect ratio 3:4, at least 4500 x 6000 pixels: a corner of a formal Paris courtyard garden in early spring: a flowering cherry and a magnolia in bloom, fresh green on clipped box, white tulips in a bed, pale limestone wall behind.
 
-COMPOSITION: Looking straight up from the ground floor but offset to one side, so the oval spiral is off centre and squeezed to the left, the skylight near the top right; one baluster slightly darker where it was repaired. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 4:5, square 1:1, wide 16:9, story card 4:3, story card 2:3, story card 1:1, story card 16:10, story card 3:4, story card 4:5, story card 3:2, phone full screen 9:19.5); the phone full screen 9:19.5 crop keeps only the middle 58% of the width, and the wide 16:9 crop keeps only the middle 45% of the height.
+COMPOSITION: Close and oblique; the blossoming branch enters from the upper left; tulips grouped unevenly; petals on the gravel. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 3:4).
 
-LIGHT: Soft daylight falling from the skylight, brighter at the top, gentle falloff into warm shadow below.
+LIGHT: Fresh soft morning sun after a shower, a little wet sheen.
 
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4500 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
 
 No people in the frame.
 
@@ -237,43 +243,20 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 10. Concierge at the desk in the stone hall
+## 9. Estate garden in autumn
 
-**Save as:** `public/images/10-concierge-desk-in-the-stone-hall.jpg`  
-**Shape:** 3:2  
-**People:** yes, never facing the camera  
-**Used in:** La Conciergerie: header, menu, people pages
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a grand Paris entrance hall in pale stone and oak panelling with a black-and-white marble floor, an oak concierge desk with a brass lamp, a vase of white flowers and a small stack of parcels; a concierge in a dark navy suit stands behind the desk seen from behind and slightly to the side, sorting letters.
-
-COMPOSITION: Angled from the doorway at the left, the desk running away diagonally to the right; the concierge stands right of centre, back to the camera, head turned away towards a pigeon-hole wall; the flowers slightly off-kilter. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, portrait 3:4); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Morning daylight through a tall glazed door on the left, mixed with the warm glow of the brass lamp.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-PEOPLE: nobody faces the camera and no face is visible at all, not even partly or blurred; people are seen from behind, from the side at a distance, or cropped so only hands and body show. They look absorbed in what they are doing, unposed, wearing simple natural fabrics.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 11. Brass key hooks and oak parcel shelves
-
-**Save as:** `public/images/11-brass-key-hooks-and-parcel-shelves.jpg`  
-**Shape:** 4:5  
-**Used in:** Le Ménage: header; Story, Twenty-four hours at the desk
+**Save as:** `public/images/9-estate-garden-in-autumn-gold.jpg`  
+**Shape:** 3:4  
+**Used in:** Every garden page: autumn tile
 
 ```text
-A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a wall of small numbered brass hooks with a few old-fashioned keys hanging on them, beside oak pigeon-hole shelves holding wrapped parcels, letters and a coiled length of string.
+A photorealistic photograph, aspect ratio 3:4, at least 4500 x 6000 pixels: a formal Paris courtyard garden in autumn: lime trees turned gold, fallen leaves drifting over gravel and a lawn, a stone bench and a wheelbarrow half full of leaves.
 
-COMPOSITION: Close and oblique from the right so the rows of hooks run away at an angle; some hooks empty, one key swinging slightly, parcels stacked unevenly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, wide 16:9, story card 4:3, story card 2:3, story card 1:1, story card 16:10, story card 3:4, story card 4:5, story card 3:2); the phone full screen 9:19.5 crop keeps only the middle 58% of the width, and the full screen 16:9 crop keeps only the middle 45% of the height.
+COMPOSITION: Low and oblique from the side of the path; the wheelbarrow stands left of centre tilted; leaves piled unevenly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 3:4).
 
-LIGHT: Soft daylight from a side window, warm reflections on the brass.
+LIGHT: Low warm October sun with long shadows and a light haze.
 
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4500 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
 
 No people in the frame.
 
@@ -282,9 +265,35 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 12. Pavillon Est with planted balconies
+## 10. Estate garden in winter frost
 
-**Save as:** `public/images/12-pavillon-est-with-planted-balconies.jpg`  
+**Save as:** `public/images/10-estate-garden-in-winter-frost.jpg`  
+**Shape:** 3:4  
+**Used in:** Every garden page: winter tile
+
+```text
+A photorealistic photograph, aspect ratio 3:4, at least 4500 x 6000 pixels: a formal Paris courtyard garden on a frosty winter morning: bare pleached limes, frost on clipped box and lawn, the stone fountain basin with a skin of ice, pale limestone façade beyond with a few lit windows.
+
+COMPOSITION: Angled view across the lawn; the fountain sits low right partly cut by the frame; footprints across the frosty grass. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 3:4).
+
+LIGHT: Cold clear sunrise, pink-gold light on the frost, pale blue shadows.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4500 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+# Batch 4: The other buildings (photos 11 to 14)
+
+The two new wings, the orangery and the carriage houses, all in the same pale Paris limestone as the main house.
+
+## 11. Pavillon Est with planted balconies
+
+**Save as:** `public/images/11-pavillon-est-with-planted-balconies.jpg`  
 **Shape:** 4:5  
 **Used in:** Pavillon Est: header and building index
 
@@ -304,31 +313,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 13. Stone arcade with lanterns at dusk
+## 12. Pavillon Ouest in evening light
 
-**Save as:** `public/images/13-stone-arcade-with-lanterns-at-dusk.jpg`  
-**Shape:** 3:2  
-**Used in:** Pavillon Est: gallery and building index; Le Gardiennage: header
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a vaulted limestone arcade along a courtyard with black iron lanterns glowing, a tall wrought-iron gate at its end, and a few bicycles leaning against one pillar.
-
-COMPOSITION: Looking down the arcade at an angle from one side so the arches recede to the right; lanterns hang at slightly different heights; the gate is half open. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 4:5, square 1:1, wide 16:9, full screen 16:9, phone full screen 9:19.5, card 4:5); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the wide 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Dusk, deep blue sky beyond the arches, warm lantern light pooling on the stone floor.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 14. Pavillon Ouest in evening light
-
-**Save as:** `public/images/14-pavillon-ouest-in-evening-light.jpg`  
+**Save as:** `public/images/12-pavillon-ouest-in-evening-light.jpg`  
 **Shape:** 3:2  
 **Used in:** Home, A day at Valcourt: Soir; Pavillon Ouest: header and building index
 
@@ -348,9 +335,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 15. L’Orangerie steel windows from the garden
+## 13. L’Orangerie steel windows from the garden
 
-**Save as:** `public/images/15-orangerie-steel-windows-from-the-garden.jpg`  
+**Save as:** `public/images/13-orangerie-steel-windows-from-the-garden.jpg`  
 **Shape:** 4:5  
 **Used in:** L’Orangerie: header and building index; Story, The first winter in L’Orangerie
 
@@ -370,53 +357,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 16. Citrus trees and café tables in L’Orangerie
+## 14. Carriage doors of Les Ateliers
 
-**Save as:** `public/images/16-citrus-trees-and-cafe-tables-in-the-orangerie.jpg`  
-**Shape:** 3:2  
-**Used in:** L’Orangerie: gallery and building index; Le Jardin d’Hiver: gallery and garden rows
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: inside a bright orangery: lemon and bitter-orange trees in large square white wooden planters on a terracotta tile floor, a few small round marble café tables with bentwood chairs, a coffee cup and folded newspaper on one table.
-
-COMPOSITION: Angled view down the length of the room from one corner; the trees stand at irregular intervals; one chair pulled out and turned; a few fallen leaves on the tiles. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 4:5, square 1:1, wide 16:9, card 4:5); the tile 4:5 crop keeps only the middle 53% of the width, and the wide 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Soft daylight pouring through tall arched windows on the right, gentle shadows of the glazing bars on the floor.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 17. Winter garden with palms and reading chairs
-
-**Save as:** `public/images/17-winter-garden-with-palms-and-reading-chairs.jpg`  
-**Shape:** 4:5  
-**Used in:** Le Jardin d’Hiver: header, garden cards, summer tile
-
-```text
-A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a glass winter garden full of palms, tree ferns and potted citrus, two worn linen armchairs and a small side table with a teapot and an open book, condensation misting the lower panes of glass, frosty garden visible outside.
-
-COMPOSITION: From low behind a fern frond on the left that softly frames the view; the chairs sit right of centre at different angles; a throw blanket half fallen off one chair. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 3:4, card 4:5); the phone full screen 9:19.5 crop keeps only the middle 58% of the width, and the full screen 16:9 crop keeps only the middle 45% of the height.
-
-LIGHT: Cold bright winter daylight outside, soft and diffused through the glass, warm lamp light inside.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 18. Carriage doors of Les Ateliers
-
-**Save as:** `public/images/18-carriage-doors-of-les-ateliers.jpg`  
+**Save as:** `public/images/14-carriage-doors-of-les-ateliers.jpg`  
 **Shape:** 3:2  
 **Used in:** L’Atelier: gallery and cards; Les Ateliers: header and building index; Story, From horses to painters
 
@@ -436,32 +379,105 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 19. Painter in a north-light atelier
+# Batch 5: Dusk and night outside (photos 15 to 18)
 
-**Save as:** `public/images/19-painter-in-a-north-light-atelier.jpg`  
+Blue hour with warm lamp light. Generate together so the sky colour and lantern warmth match.
+
+## 15. The courtyard fountain lit at night
+
+**Save as:** `public/images/15-fountain-lit-at-night.jpg`  
 **Shape:** 3:2  
-**People:** yes, never facing the camera  
-**Used in:** L’Atelier: header and cards; Les Ateliers: gallery and building index
+**Used in:** Home, A day at Valcourt: Nuit; Story, The fountain that was buried twice
 
 ```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a double-height artist studio under a sloping north-light roof window, whitewashed brick, an oak mezzanine with a steel stair, a large work table with paper and brushes; a painter in a canvas apron stands at an easel seen from behind, working on a large pale canvas.
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a round nineteenth-century stone fountain basin with a single low jet, lit softly from within the water, in a gravel courtyard with lime trees and a few warmly lit windows of the limestone building behind.
 
-COMPOSITION: Wide view from a corner, the roof glazing slanting across the top; the painter stands left of centre, back to the camera, head bowed towards the canvas; stools and jars scattered unevenly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1, tile 4:5, wide 16:9); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+COMPOSITION: Low viewpoint from the side of the basin so the rim cuts diagonally across the lower left; the jet sits right of centre; only three windows lit, scattered unevenly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tall sliver 1:3, open panel 3:4, wide 16:9, story card 4:3, story card 2:3, story card 1:1, story card 16:10, story card 3:4, story card 4:5, story card 3:2, phone full screen 9:19.5); the tall sliver 1:3 crop keeps only the middle 22% of the width, and the wide 16:9 crop keeps only the middle 84% of the height.
 
-LIGHT: Even cool north light from above, soft shadows, a little warm light from a lamp on the table.
+LIGHT: Blue hour just after sunset, deep blue sky, warm amber window light, soft lit water.
 
 STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
 
-PEOPLE: nobody faces the camera and no face is visible at all, not even partly or blurred; people are seen from behind, from the side at a distance, or cropped so only hands and body show. They look absorbed in what they are doing, unposed, wearing simple natural fabrics.
+No people in the frame.
 
 EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
 
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 20. Old limes over moss and a stone basin
+## 16. Stone arcade with lanterns at dusk
 
-**Save as:** `public/images/20-old-limes-over-moss-and-a-stone-basin.jpg`  
+**Save as:** `public/images/16-stone-arcade-with-lanterns-at-dusk.jpg`  
+**Shape:** 3:2  
+**Used in:** Pavillon Est: gallery and building index; Le Gardiennage: header
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a vaulted limestone arcade along a courtyard with black iron lanterns glowing, a tall wrought-iron gate at its end, and a few bicycles leaning against one pillar.
+
+COMPOSITION: Looking down the arcade at an angle from one side so the arches recede to the right; lanterns hang at slightly different heights; the gate is half open. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 4:5, square 1:1, wide 16:9, full screen 16:9, phone full screen 9:19.5, card 4:5); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the wide 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Dusk, deep blue sky beyond the arches, warm lantern light pooling on the stone floor.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 17. Electric car waiting at the estate gate
+
+**Save as:** `public/images/17-electric-car-waiting-at-the-gate.jpg`  
+**Shape:** 3:2  
+**Used in:** Le Chauffeur: header
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a dark, unbadged modern electric saloon car waiting in a cobbled forecourt beside a tall black wrought-iron gate in a limestone wall, the rear door open, a gloved hand resting on the door frame, city lights beyond.
+
+COMPOSITION: Three-quarter view from the rear at an angle; the car sits right of centre; only a hand and sleeve of the driver are visible at the edge; no number plate or brand visible. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Evening blue hour, warm lantern light on the cobbles, soft reflections on the paintwork.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 18. Small neighbourhood theatre lit at dusk
+
+**Save as:** `public/images/18-small-theatre-lit-at-dusk.jpg`  
+**Shape:** 4:5  
+**Used in:** Le Quartier: Théâtre du Ranelagh
+
+```text
+A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: the front of a small old Paris neighbourhood theatre with a painted wooden façade, glazed doors and a glowing canopy of bulbs, nobody about, a bicycle locked to a lamp post, plane trees along the pavement.
+
+COMPOSITION: From across the street at an oblique angle so the façade recedes to the left; one door propped open; a poster case beside the door with no readable text. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (card 4:5).
+
+LIGHT: Blue dusk, warm light spilling from the doors and canopy onto the wet pavement.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+# Batch 6: Gardens and courts (photos 19 to 24)
+
+Lime court, kitchen garden and roses: soft natural daylight, the same old stone walls.
+
+## 19. Old limes over moss and a stone basin
+
+**Save as:** `public/images/19-old-limes-over-moss-and-a-stone-basin.jpg`  
 **Shape:** 3:2  
 **Used in:** La Cour des Tilleuls: header, garden cards, summer tile; Story, Nine trees older than the house
 
@@ -481,9 +497,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 21. Reader on a bench under the limes
+## 20. Reader on a bench under the limes
 
-**Save as:** `public/images/21-reader-on-a-bench-under-the-limes.jpg`  
+**Save as:** `public/images/20-reader-on-a-bench-under-the-limes.jpg`  
 **Shape:** 4:5  
 **People:** yes, never facing the camera  
 **Used in:** La Cour des Tilleuls: gallery and garden rows
@@ -504,9 +520,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 22. Lunch table under the lime trees
+## 21. Lunch table under the lime trees
 
-**Save as:** `public/images/22-lunch-table-under-the-lime-trees.jpg`  
+**Save as:** `public/images/21-lunch-table-under-the-lime-trees.jpg`  
 **Shape:** 3:2  
 **Used in:** Home, A day at Valcourt: Midi; Le Salon des Résidents: gallery
 
@@ -526,9 +542,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 23. Kitchen garden raised beds
+## 22. Kitchen garden raised beds
 
-**Save as:** `public/images/23-kitchen-garden-raised-beds.jpg`  
+**Save as:** `public/images/22-kitchen-garden-raised-beds.jpg`  
 **Shape:** 3:2  
 **Used in:** Le Potager: header, garden cards, summer tile
 
@@ -548,9 +564,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 24. Hands picking tomatoes in the kitchen garden
+## 23. Hands picking tomatoes in the kitchen garden
 
-**Save as:** `public/images/24-hands-picking-tomatoes.jpg`  
+**Save as:** `public/images/23-hands-picking-tomatoes.jpg`  
 **Shape:** 4:5  
 **People:** yes, never facing the camera  
 **Used in:** Home, A day at Valcourt: Dimanche
@@ -571,9 +587,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 25. Gardener pruning roses at dawn
+## 24. Gardener pruning roses at dawn
 
-**Save as:** `public/images/25-gardener-pruning-roses-at-dawn.jpg`  
+**Save as:** `public/images/24-gardener-pruning-roses-at-dawn.jpg`  
 **Shape:** 4:5  
 **People:** yes, never facing the camera  
 **Used in:** Le Potager: gallery, garden rows, people pages
@@ -594,9 +610,13 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 26. Wildflower roof among Paris chimneys
+# Batch 7: Rooftops (photos 25 to 28)
 
-**Save as:** `public/images/26-wildflower-roof-among-chimneys.jpg`  
+Zinc roofs, chimneys and roof gardens over western Paris, warm low sun.
+
+## 25. Wildflower roof among Paris chimneys
+
+**Save as:** `public/images/25-wildflower-roof-among-chimneys.jpg`  
 **Shape:** 3:2  
 **Used in:** Le Duplex sous les Toits: gallery and cards; Les Toits Verts: header, garden cards, summer tile
 
@@ -616,9 +636,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 27. Beekeeper at the rooftop hives
+## 26. Beekeeper at the rooftop hives
 
-**Save as:** `public/images/27-beekeeper-at-rooftop-hives.jpg`  
+**Save as:** `public/images/26-beekeeper-at-rooftop-hives.jpg`  
 **Shape:** 4:5  
 **People:** yes, never facing the camera  
 **Used in:** Les Toits Verts: gallery and garden rows; Story, Honey from the rooftops
@@ -639,9 +659,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 28. Birch garden on a penthouse roof
+## 27. Birch garden on a penthouse roof
 
-**Save as:** `public/images/28-birch-garden-on-a-penthouse-roof.jpg`  
+**Save as:** `public/images/27-birch-garden-on-a-penthouse-roof.jpg`  
 **Shape:** 3:2  
 **Used in:** Le Penthouse Jardin: header and cards
 
@@ -661,273 +681,9 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 29. Small neighbourhood theatre lit at dusk
+## 28. Glass pavilion set for dinner on the roof
 
-**Save as:** `public/images/29-small-theatre-lit-at-dusk.jpg`  
-**Shape:** 4:5  
-**Used in:** Le Quartier: Théâtre du Ranelagh
-
-```text
-A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: the front of a small old Paris neighbourhood theatre with a painted wooden façade, glazed doors and a glowing canopy of bulbs, nobody about, a bicycle locked to a lamp post, plane trees along the pavement.
-
-COMPOSITION: From across the street at an oblique angle so the façade recedes to the left; one door propped open; a poster case beside the door with no readable text. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (card 4:5).
-
-LIGHT: Blue dusk, warm light spilling from the doors and canopy onto the wet pavement.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 30. Estate garden in spring
-
-**Save as:** `public/images/30-estate-garden-in-spring-blossom.jpg`  
-**Shape:** 3:4  
-**Used in:** Every garden page: spring tile
-
-```text
-A photorealistic photograph, aspect ratio 3:4, at least 4500 x 6000 pixels: a corner of a formal Paris courtyard garden in early spring: a flowering cherry and a magnolia in bloom, fresh green on clipped box, white tulips in a bed, pale limestone wall behind.
-
-COMPOSITION: Close and oblique; the blossoming branch enters from the upper left; tulips grouped unevenly; petals on the gravel. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 3:4).
-
-LIGHT: Fresh soft morning sun after a shower, a little wet sheen.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4500 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 31. Estate garden in autumn
-
-**Save as:** `public/images/31-estate-garden-in-autumn-gold.jpg`  
-**Shape:** 3:4  
-**Used in:** Every garden page: autumn tile
-
-```text
-A photorealistic photograph, aspect ratio 3:4, at least 4500 x 6000 pixels: a formal Paris courtyard garden in autumn: lime trees turned gold, fallen leaves drifting over gravel and a lawn, a stone bench and a wheelbarrow half full of leaves.
-
-COMPOSITION: Low and oblique from the side of the path; the wheelbarrow stands left of centre tilted; leaves piled unevenly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 3:4).
-
-LIGHT: Low warm October sun with long shadows and a light haze.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4500 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 32. Estate garden in winter frost
-
-**Save as:** `public/images/32-estate-garden-in-winter-frost.jpg`  
-**Shape:** 3:4  
-**Used in:** Every garden page: winter tile
-
-```text
-A photorealistic photograph, aspect ratio 3:4, at least 4500 x 6000 pixels: a formal Paris courtyard garden on a frosty winter morning: bare pleached limes, frost on clipped box and lawn, the stone fountain basin with a skin of ice, pale limestone façade beyond with a few lit windows.
-
-COMPOSITION: Angled view across the lawn; the fountain sits low right partly cut by the frame; footprints across the frosty grass. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 3:4).
-
-LIGHT: Cold clear sunrise, pink-gold light on the frost, pale blue shadows.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4500 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 33. Haussmann grand salon with tall windows
-
-**Save as:** `public/images/33-haussmann-grand-salon-with-tall-windows.jpg`  
-**Shape:** 3:2  
-**Used in:** L’Appartement Haussmann: header, cards and menu
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a grand Haussmann salon: oak chevron parquet, carved plaster mouldings and a ceiling rose, a marble fireplace with a tall mirror, three tall French windows open to a balcony and lime trees, a low linen sofa, a vintage rug and stacks of books; an enfilade of open double doors leading to further rooms.
-
-COMPOSITION: From a corner at an angle, so the windows recede to the right and the enfilade opens on the left; a throw left on the sofa, a book open face down, a vase of branches a little lopsided. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Bright morning sun pouring through the windows, light patches on the parquet.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 34. Dining room with a view of the yard
-
-**Save as:** `public/images/34-dining-room-with-a-view-of-the-yard.jpg`  
-**Shape:** 3:2  
-**Used in:** L’Appartement: header and cards
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a Paris apartment dining room with an oval oak table, mismatched vintage chairs, wall-to-wall built-in oak cabinets in a gallery hall beyond, and tall windows looking onto lime trees in the yard.
-
-COMPOSITION: Angled from a doorway; the table runs off to the right; chairs pulled out unevenly; a bowl of lemons and a folded newspaper on the table. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Soft daylight from the windows on the right.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 35. Long stone balcony over the yard
-
-**Save as:** `public/images/35-long-stone-balcony-over-the-yard.jpg`  
-**Shape:** 4:5  
-**Used in:** L’Appartement Haussmann: gallery and cards
-
-```text
-A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a long Haussmann stone balcony with a black wrought-iron railing, potted geraniums and a small bistro table with two chairs, looking out over lime tree canopies and the courtyard below.
-
-COMPOSITION: Looking along the balcony at a sharp angle from one end so the railing runs off diagonally; one chair turned outwards; a coffee cup left on the table. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (card 4:5, square 1:1, wide 16:9); the wide 16:9 crop keeps only the middle 45% of the height.
-
-LIGHT: Warm afternoon sun, railing shadows across the stone.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 36. Library with a ladder and a fire
-
-**Save as:** `public/images/36-library-with-a-ladder-and-a-fire.jpg`  
-**Shape:** 3:2  
-**Used in:** La Bibliothèque: header, accordion and menu
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a residents’ library with floor-to-ceiling oak shelves full of books, a brass rolling ladder, a stone fireplace with a lit fire, two worn leather armchairs and a reading lamp on an oak table, a window seat looking onto the yard.
-
-COMPOSITION: Angled from the side so the shelves recede; the ladder leans at the left third; books stacked unevenly on the table; one armchair turned towards the fire. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Late afternoon window light mixed with warm firelight and lamplight.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 37. Bedroom in morning light
-
-**Save as:** `public/images/37-bedroom-in-morning-light.jpg`  
-**Shape:** 4:5  
-**Used in:** L’Appartement: gallery and cards
-
-```text
-A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a calm Paris bedroom with tall windows and sheer linen curtains, a bed with rumpled white and oat linen and a folded wool blanket, oak floor, a walnut dressing-room door ajar, a carafe of water on a bedside table.
-
-COMPOSITION: From the foot of the bed at an angle so the bed runs diagonally; the duvet turned back on one side only; curtains moving slightly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (card 4:5, square 1:1, wide 16:9); the wide 16:9 crop keeps only the middle 45% of the height.
-
-LIGHT: Soft early morning sun through the linen curtains, warm glow.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 38. Small salon with balcony doors open
-
-**Save as:** `public/images/38-small-salon-with-balcony-doors-open.jpg`  
-**Shape:** 3:2  
-**Used in:** Le Pied-à-terre: header and cards
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a compact elegant Paris salon with a pale oak floor, a deep sofa, a fluted oak kitchen wall closed flush, and two French windows open onto a balcony and the green tops of lime trees.
-
-COMPOSITION: From the corner of the room at an angle; one window wide open, the other ajar; a coat on the sofa arm, a plant leaning towards the light. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Early evening light turning warm, a soft breeze in the curtains.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 39. Marble bathroom and folded towels
-
-**Save as:** `public/images/39-marble-bathroom-and-folded-towels.jpg`  
-**Shape:** 3:2  
-**Used in:** Le Pied-à-terre: gallery and cards; La Piscine: gallery
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a quiet bathroom in honed pale Carrara marble with a deep basin, brass taps, a stack of folded thick white towels on an oak bench and a sprig of eucalyptus.
-
-COMPOSITION: Close and oblique from the side; towels stacked slightly unevenly at the right third; a drop of water on the brass. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (card 4:5, square 1:1, wide 16:9); the card 4:5 crop keeps only the middle 53% of the width, and the wide 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Soft daylight from a frosted window, gentle reflections.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 40. Duplex living room under the oak trusses
-
-**Save as:** `public/images/40-duplex-under-the-oak-trusses.jpg`  
-**Shape:** 3:2  
-**Used in:** Le Duplex sous les Toits: header and cards
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a double-height attic living room under exposed old oak roof trusses, a round oculus window with a view of Paris rooftops, white plaster walls, a long linen sofa and a steel and oak stair to a mezzanine.
-
-COMPOSITION: From low in a corner looking up so the trusses cross the frame diagonally; the oculus sits right of centre; a guitar leaning on the wall. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Soft daylight from the oculus and roof windows, a warm lamp on.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 41. Glass pavilion set for dinner on the roof
-
-**Save as:** `public/images/41-glass-pavilion-set-for-dinner.jpg`  
+**Save as:** `public/images/28-glass-pavilion-set-for-dinner.jpg`  
 **Shape:** 3:2  
 **Used in:** Le Penthouse Jardin: gallery and cards
 
@@ -947,23 +703,322 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 42. Swimmer in the vaulted stone pool
+# Batch 8: Glass houses (photos 29 to 30)
 
-**Save as:** `public/images/42-swimmer-in-the-vaulted-pool.jpg`  
+The orangery and the winter garden, both under tall steel-framed glass.
+
+## 29. Citrus trees and café tables in L’Orangerie
+
+**Save as:** `public/images/29-citrus-trees-and-cafe-tables-in-the-orangerie.jpg`  
 **Shape:** 3:2  
-**People:** yes, never facing the camera  
-**Used in:** Home, A day at Valcourt: Après-midi; La Piscine: header and accordion
+**Used in:** L’Orangerie: gallery and building index; Le Jardin d’Hiver: gallery and garden rows
 
 ```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: an indoor swimming pool under pale stone vaults, a light well above letting daylight fall onto the water; one swimmer doing slow lengths, seen from above and behind, head down in the water; a marble hammam doorway and a stack of towels at the side.
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: inside a bright orangery: lemon and bitter-orange trees in large square white wooden planters on a terracotta tile floor, a few small round marble café tables with bentwood chairs, a coffee cup and folded newspaper on one table.
 
-COMPOSITION: From a gallery above one corner looking down at an angle; the swimmer is off centre at the left third moving away; light patterns on the water uneven. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tall sliver 1:3, open panel 3:4, full screen 16:9, phone full screen 9:19.5, card 4:5); the tall sliver 1:3 crop keeps only the middle 22% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+COMPOSITION: Angled view down the length of the room from one corner; the trees stand at irregular intervals; one chair pulled out and turned; a few fallen leaves on the tiles. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 4:5, square 1:1, wide 16:9, card 4:5); the tile 4:5 crop keeps only the middle 53% of the width, and the wide 16:9 crop keeps only the middle 84% of the height.
 
-LIGHT: A shaft of soft daylight from the light well, cool turquoise water, warm stone.
+LIGHT: Soft daylight pouring through tall arched windows on the right, gentle shadows of the glazing bars on the floor.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 30. Winter garden with palms and reading chairs
+
+**Save as:** `public/images/30-winter-garden-with-palms-and-reading-chairs.jpg`  
+**Shape:** 4:5  
+**Used in:** Le Jardin d’Hiver: header, garden cards, summer tile
+
+```text
+A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a glass winter garden full of palms, tree ferns and potted citrus, two worn linen armchairs and a small side table with a teapot and an open book, condensation misting the lower panes of glass, frosty garden visible outside.
+
+COMPOSITION: From low behind a fern frond on the left that softly frames the view; the chairs sit right of centre at different angles; a throw blanket half fallen off one chair. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 3:4, card 4:5); the phone full screen 9:19.5 crop keeps only the middle 58% of the width, and the full screen 16:9 crop keeps only the middle 45% of the height.
+
+LIGHT: Cold bright winter daylight outside, soft and diffused through the glass, warm lamp light inside.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+# Batch 9: Inside the homes (photos 31 to 38)
+
+Haussmann apartments, the attic duplex and an atelier: oak parquet, plaster mouldings, linen, the same morning light.
+
+## 31. Haussmann grand salon with tall windows
+
+**Save as:** `public/images/31-haussmann-grand-salon-with-tall-windows.jpg`  
+**Shape:** 3:2  
+**Used in:** L’Appartement Haussmann: header, cards and menu
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a grand Haussmann salon: oak chevron parquet, carved plaster mouldings and a ceiling rose, a marble fireplace with a tall mirror, three tall French windows open to a balcony and lime trees, a low linen sofa, a vintage rug and stacks of books; an enfilade of open double doors leading to further rooms.
+
+COMPOSITION: From a corner at an angle, so the windows recede to the right and the enfilade opens on the left; a throw left on the sofa, a book open face down, a vase of branches a little lopsided. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Bright morning sun pouring through the windows, light patches on the parquet.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 32. Dining room with a view of the yard
+
+**Save as:** `public/images/32-dining-room-with-a-view-of-the-yard.jpg`  
+**Shape:** 3:2  
+**Used in:** L’Appartement: header and cards
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a Paris apartment dining room with an oval oak table, mismatched vintage chairs, wall-to-wall built-in oak cabinets in a gallery hall beyond, and tall windows looking onto lime trees in the yard.
+
+COMPOSITION: Angled from a doorway; the table runs off to the right; chairs pulled out unevenly; a bowl of lemons and a folded newspaper on the table. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Soft daylight from the windows on the right.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 33. Long stone balcony over the yard
+
+**Save as:** `public/images/33-long-stone-balcony-over-the-yard.jpg`  
+**Shape:** 4:5  
+**Used in:** L’Appartement Haussmann: gallery and cards
+
+```text
+A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a long Haussmann stone balcony with a black wrought-iron railing, potted geraniums and a small bistro table with two chairs, looking out over lime tree canopies and the courtyard below.
+
+COMPOSITION: Looking along the balcony at a sharp angle from one end so the railing runs off diagonally; one chair turned outwards; a coffee cup left on the table. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (card 4:5, square 1:1, wide 16:9); the wide 16:9 crop keeps only the middle 45% of the height.
+
+LIGHT: Warm afternoon sun, railing shadows across the stone.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 34. Bedroom in morning light
+
+**Save as:** `public/images/34-bedroom-in-morning-light.jpg`  
+**Shape:** 4:5  
+**Used in:** L’Appartement: gallery and cards
+
+```text
+A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a calm Paris bedroom with tall windows and sheer linen curtains, a bed with rumpled white and oat linen and a folded wool blanket, oak floor, a walnut dressing-room door ajar, a carafe of water on a bedside table.
+
+COMPOSITION: From the foot of the bed at an angle so the bed runs diagonally; the duvet turned back on one side only; curtains moving slightly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (card 4:5, square 1:1, wide 16:9); the wide 16:9 crop keeps only the middle 45% of the height.
+
+LIGHT: Soft early morning sun through the linen curtains, warm glow.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 35. Small salon with balcony doors open
+
+**Save as:** `public/images/35-small-salon-with-balcony-doors-open.jpg`  
+**Shape:** 3:2  
+**Used in:** Le Pied-à-terre: header and cards
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a compact elegant Paris salon with a pale oak floor, a deep sofa, a fluted oak kitchen wall closed flush, and two French windows open onto a balcony and the green tops of lime trees.
+
+COMPOSITION: From the corner of the room at an angle; one window wide open, the other ajar; a coat on the sofa arm, a plant leaning towards the light. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Early evening light turning warm, a soft breeze in the curtains.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 36. Marble bathroom and folded towels
+
+**Save as:** `public/images/36-marble-bathroom-and-folded-towels.jpg`  
+**Shape:** 3:2  
+**Used in:** Le Pied-à-terre: gallery and cards; La Piscine: gallery
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a quiet bathroom in honed pale Carrara marble with a deep basin, brass taps, a stack of folded thick white towels on an oak bench and a sprig of eucalyptus.
+
+COMPOSITION: Close and oblique from the side; towels stacked slightly unevenly at the right third; a drop of water on the brass. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (card 4:5, square 1:1, wide 16:9); the card 4:5 crop keeps only the middle 53% of the width, and the wide 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Soft daylight from a frosted window, gentle reflections.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 37. Duplex living room under the oak trusses
+
+**Save as:** `public/images/37-duplex-under-the-oak-trusses.jpg`  
+**Shape:** 3:2  
+**Used in:** Le Duplex sous les Toits: header and cards
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a double-height attic living room under exposed old oak roof trusses, a round oculus window with a view of Paris rooftops, white plaster walls, a long linen sofa and a steel and oak stair to a mezzanine.
+
+COMPOSITION: From low in a corner looking up so the trusses cross the frame diagonally; the oculus sits right of centre; a guitar leaning on the wall. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Soft daylight from the oculus and roof windows, a warm lamp on.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 38. Painter in a north-light atelier
+
+**Save as:** `public/images/38-painter-in-a-north-light-atelier.jpg`  
+**Shape:** 3:2  
+**People:** yes, never facing the camera  
+**Used in:** L’Atelier: header and cards; Les Ateliers: gallery and building index
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a double-height artist studio under a sloping north-light roof window, whitewashed brick, an oak mezzanine with a steel stair, a large work table with paper and brushes; a painter in a canvas apron stands at an easel seen from behind, working on a large pale canvas.
+
+COMPOSITION: Wide view from a corner, the roof glazing slanting across the top; the painter stands left of centre, back to the camera, head bowed towards the canvas; stools and jars scattered unevenly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, square 1:1, tile 4:5, wide 16:9); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Even cool north light from above, soft shadows, a little warm light from a lamp on the table.
 
 STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
 
 PEOPLE: nobody faces the camera and no face is visible at all, not even partly or blurred; people are seen from behind, from the side at a distance, or cropped so only hands and body show. They look absorbed in what they are doing, unposed, wearing simple natural fabrics.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+# Batch 10: Shared rooms (photos 39 to 47)
+
+Stone hall, stair, library, salon, cinema, cellar, playroom and pool: one family of materials across the estate.
+
+## 39. Oval stair seen from below
+
+**Save as:** `public/images/39-oval-stair-seen-from-below.jpg`  
+**Shape:** 4:5  
+**Used in:** Le Grand Valcourt: gallery and building index; Story, Restoring the oval stair
+
+```text
+A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a nineteenth-century oval stone staircase with a delicate wrought-iron balustrade and a polished oak handrail, spiralling up five floors to an oval skylight.
+
+COMPOSITION: Looking straight up from the ground floor but offset to one side, so the oval spiral is off centre and squeezed to the left, the skylight near the top right; one baluster slightly darker where it was repaired. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tile 4:5, square 1:1, wide 16:9, story card 4:3, story card 2:3, story card 1:1, story card 16:10, story card 3:4, story card 4:5, story card 3:2, phone full screen 9:19.5); the phone full screen 9:19.5 crop keeps only the middle 58% of the width, and the wide 16:9 crop keeps only the middle 45% of the height.
+
+LIGHT: Soft daylight falling from the skylight, brighter at the top, gentle falloff into warm shadow below.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 40. Concierge at the desk in the stone hall
+
+**Save as:** `public/images/40-concierge-desk-in-the-stone-hall.jpg`  
+**Shape:** 3:2  
+**People:** yes, never facing the camera  
+**Used in:** La Conciergerie: header, menu, people pages
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a grand Paris entrance hall in pale stone and oak panelling with a black-and-white marble floor, an oak concierge desk with a brass lamp, a vase of white flowers and a small stack of parcels; a concierge in a dark navy suit stands behind the desk seen from behind and slightly to the side, sorting letters.
+
+COMPOSITION: Angled from the doorway at the left, the desk running away diagonally to the right; the concierge stands right of centre, back to the camera, head turned away towards a pigeon-hole wall; the flowers slightly off-kilter. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, portrait 3:4); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Morning daylight through a tall glazed door on the left, mixed with the warm glow of the brass lamp.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+PEOPLE: nobody faces the camera and no face is visible at all, not even partly or blurred; people are seen from behind, from the side at a distance, or cropped so only hands and body show. They look absorbed in what they are doing, unposed, wearing simple natural fabrics.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 41. Brass key hooks and oak parcel shelves
+
+**Save as:** `public/images/41-brass-key-hooks-and-parcel-shelves.jpg`  
+**Shape:** 4:5  
+**Used in:** Le Ménage: header; Story, Twenty-four hours at the desk
+
+```text
+A photorealistic photograph, aspect ratio 4:5, at least 4800 x 6000 pixels: a wall of small numbered brass hooks with a few old-fashioned keys hanging on them, beside oak pigeon-hole shelves holding wrapped parcels, letters and a coiled length of string.
+
+COMPOSITION: Close and oblique from the right so the rows of hooks run away at an angle; some hooks empty, one key swinging slightly, parcels stacked unevenly. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5, wide 16:9, story card 4:3, story card 2:3, story card 1:1, story card 16:10, story card 3:4, story card 4:5, story card 3:2); the phone full screen 9:19.5 crop keeps only the middle 58% of the width, and the full screen 16:9 crop keeps only the middle 45% of the height.
+
+LIGHT: Soft daylight from a side window, warm reflections on the brass.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 4800 x 6000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+## 42. Library with a ladder and a fire
+
+**Save as:** `public/images/42-library-with-a-ladder-and-a-fire.jpg`  
+**Shape:** 3:2  
+**Used in:** La Bibliothèque: header, accordion and menu
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a residents’ library with floor-to-ceiling oak shelves full of books, a brass rolling ladder, a stone fireplace with a lit fire, two worn leather armchairs and a reading lamp on an oak table, a window seat looking onto the yard.
+
+COMPOSITION: Angled from the side so the shelves recede; the ladder leans at the left third; books stacked unevenly on the table; one armchair turned towards the fire. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: Late afternoon window light mixed with warm firelight and lamplight.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+No people in the frame.
 
 EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
 
@@ -1058,9 +1113,36 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
 
-## 47. Yoga on the lawn in morning mist
+## 47. Swimmer in the vaulted stone pool
 
-**Save as:** `public/images/47-yoga-on-the-lawn-in-morning-mist.jpg`  
+**Save as:** `public/images/47-swimmer-in-the-vaulted-pool.jpg`  
+**Shape:** 3:2  
+**People:** yes, never facing the camera  
+**Used in:** Home, A day at Valcourt: Après-midi; La Piscine: header and accordion
+
+```text
+A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: an indoor swimming pool under pale stone vaults, a light well above letting daylight fall onto the water; one swimmer doing slow lengths, seen from above and behind, head down in the water; a marble hammam doorway and a stack of towels at the side.
+
+COMPOSITION: From a gallery above one corner looking down at an angle; the swimmer is off centre at the left third moving away; light patterns on the water uneven. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (tall sliver 1:3, open panel 3:4, full screen 16:9, phone full screen 9:19.5, card 4:5); the tall sliver 1:3 crop keeps only the middle 22% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
+
+LIGHT: A shaft of soft daylight from the light well, cool turquoise water, warm stone.
+
+STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
+
+PEOPLE: nobody faces the camera and no face is visible at all, not even partly or blurred; people are seen from behind, from the side at a distance, or cropped so only hands and body show. They look absorbed in what they are doing, unposed, wearing simple natural fabrics.
+
+EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
+```
+
+# Batch 11: Morning life and the neighbourhood (photos 48 to 50)
+
+Early light on the lawn, the market and the woods nearby.
+
+## 48. Yoga on the lawn in morning mist
+
+**Save as:** `public/images/48-yoga-on-the-lawn-in-morning-mist.jpg`  
 **Shape:** 3:2  
 **People:** yes, never facing the camera  
 **Used in:** Home, A day at Valcourt: Matin; Le Bien-être: header
@@ -1075,28 +1157,6 @@ LIGHT: Early morning, soft diffused sun through mist.
 STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
 
 PEOPLE: nobody faces the camera and no face is visible at all, not even partly or blurred; people are seen from behind, from the side at a distance, or cropped so only hands and body show. They look absorbed in what they are doing, unposed, wearing simple natural fabrics.
-
-EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
-
-AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
-```
-
-## 48. Electric car waiting at the estate gate
-
-**Save as:** `public/images/48-electric-car-waiting-at-the-gate.jpg`  
-**Shape:** 3:2  
-**Used in:** Le Chauffeur: header
-
-```text
-A photorealistic photograph, aspect ratio 3:2, at least 6000 x 4000 pixels: a dark, unbadged modern electric saloon car waiting in a cobbled forecourt beside a tall black wrought-iron gate in a limestone wall, the rear door open, a gloved hand resting on the door frame, city lights beyond.
-
-COMPOSITION: Three-quarter view from the rear at an angle; the car sits right of centre; only a hand and sleeve of the driver are visible at the edge; no number plate or brand visible. Keep the main subject inside the middle half of the frame and slightly off centre, so it survives every crop the site makes (full screen 16:9, phone full screen 9:19.5, card 4:5); the phone full screen 9:19.5 crop keeps only the middle 31% of the width, and the full screen 16:9 crop keeps only the middle 84% of the height.
-
-LIGHT: Evening blue hour, warm lantern light on the cobbles, soft reflections on the paintwork.
-
-STYLE: a real, unretouched editorial photograph for a luxury residential estate in western Paris, the kind printed in an architecture and interiors magazine. Shot on a full-frame camera (Sony A7R V or Leica SL2) with a 35 mm or 50 mm prime lens at f/4 to f/5.6, ISO 100 to 400, on a tripod for interiors. Natural light only, true-to-life colour with a restrained, slightly muted palette of Paris limestone cream, warm grey, zinc blue-grey, deep lime-leaf green and oak brown, soft natural contrast, gentle highlight roll-off, real depth of field, fine organic film-like grain, crisp detail in stone, wood, linen and leaves. Materials look worn and lived in: chipped paint, uneven stone joints, creased linen, scuffed parquet, moss in cracks. Highest resolution the tool allows, ideally 6000 x 4000 pixels, sharp from corner to corner, no upscaling artifacts, no noise smearing.
-
-No people in the frame.
 
 EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no border, frame, mat, rounded corners, drop shadow, letterbox bars, vignette box, watermark, logo, signature, sparkle or text in any corner, and it is never a photo of a printed or framed picture.
 

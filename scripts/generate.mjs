@@ -243,13 +243,23 @@ function spacesAccordion({ full = false } = {}) {
 }
 
 function lifeStack() {
+  const H = [100, 64, 82, 56, 74, 60, 88];
   return `
-<section class="life" data-theme="dark">
-  ${D.life.map((l, i) => `
-  <div class="life-card" data-life-card style="--i:${i}">
-    ${media(`life-${i + 1}`, l.shot, { ratio: '16/9', cls: 'life-media', speed: 0.1 })}
-    <div class="life-text"><span class="life-hour">${l.hour}</span><h2 class="h-xl">${l.time}</h2><p>${l.text}</p></div>
-  </div>`).join('')}
+<section class="day" data-theme="light" data-day>
+  <div class="day-row">
+    <div class="day-panel day-intro" style="--h:${H[0]}%" tabindex="0">
+      <div class="day-intro-top"><h2 class="day-intro-title">A day at Valcourt</h2><p class="day-intro-text">From the first rake of the gravel to the last lamp in the ateliers, one day on the estate in six moments.</p></div>
+      <a class="day-intro-link" href="${u('visiter/')}">Book a visit <i></i></a>
+    </div>
+    ${D.life.map((l, i) => `
+    <a class="day-panel" href="${u(l.href)}" style="--h:${H[i + 1]}%" data-day-panel>
+      <span class="day-num">${String(i + 1).padStart(2, '0')}</span>
+      <div class="day-clip">
+        ${media(`life-${i + 1}`, l.shot, { ratio: 'auto', cls: 'day-media', speed: 0 })}
+        <div class="day-info"><span class="day-hour">${l.hour}</span><h3 class="day-time">${l.time}</h3><p class="day-text">${l.text}</p><span class="day-place">${l.place}</span></div>
+      </div>
+    </a>`).join('')}
+  </div>
 </section>`;
 }
 
@@ -291,10 +301,12 @@ function servicesSection({ full = false } = {}) {
 </section>`;
 }
 
-function storyCard(s, i, big = false) {
+const RAIL_RATIOS = ['4/3', '2/3', '1/1', '16/10', '3/4', '4/5', '1/1', '3/2'];
+function storyCard(s, i, big = false, rail = false) {
+  const ratio = rail ? RAIL_RATIOS[i % 8] : big ? '16/10' : i % 2 ? '4/5' : '3/4';
   return `
-<a class="story-card${big ? ' is-big' : ''}" href="${u(`histoires/${s.slug}/`)}" data-cat="${s.cat}">
-  ${media(`story-${s.slug}-1`, `${s.title}, lead image`, { ratio: big ? '16/10' : i % 2 ? '4/5' : '3/4', speed: 0 })}
+<a class="story-card${big ? ' is-big' : ''}${rail ? ` rv-${i % 8}` : ''}" href="${u(`histoires/${s.slug}/`)}" data-cat="${s.cat}">
+  ${media(`story-${s.slug}-1`, `${s.title}, lead image`, { ratio, speed: 0 })}
   <div class="story-meta"><span class="tag">${s.cat}</span><span class="muted">${s.date}. ${s.read}</span></div>
   <h3>${s.title}</h3>
 </a>`;
@@ -304,7 +316,7 @@ function storiesRail() {
   return `
 <section class="stories-sec" data-theme="light">
   <div class="grid">${split('h2', 'Stories and tales from a house with a long memory.', 'h-lg stories-title')}${linkBtn(u('histoires/'), 'All stories', 'stories-all')}</div>
-  <div class="rail" data-rail><div class="rail-track">${D.stories.map((s, i) => storyCard(s, i)).join('')}</div></div>
+  <div class="rail" data-rail><div class="rail-track">${D.stories.map((s, i) => storyCard(s, i, false, true)).join('')}</div></div>
 </section>`;
 }
 

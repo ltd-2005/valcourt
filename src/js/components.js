@@ -1,5 +1,5 @@
 // Section components. Each init function is safe to call on any page.
-import { gsap, ScrollTrigger, $, $$, reduced, finePointer, EASE, revealLines, cursor, lenis } from './core.js';
+import { gsap, ScrollTrigger, $, $$, reduced, finePointer, EASE, revealLines, cursor, lenis, debounce } from './core.js';
 
 // ------------------------------------------------------------ home hero: four depths + pointer tilt
 export function heroIntro() {
@@ -151,14 +151,33 @@ export function initAccordion() {
 
 // ------------------------------------------------------------ stacked life cards
 export function initLife() {
-  const cards = $$('[data-life-card]');
-  if (reduced) return;
-  cards.forEach((c, i) => {
-    const next = cards[i + 1];
-    if (!next) return;
-    gsap.to(c, { scale: 0.9, filter: 'brightness(0.82)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top+=120', scrub: true } });
+  $$('[data-day]').forEach((sec) => {
+    const row = $('.day-row', sec), panels = $$('.day-panel', row), intro = $('.day-intro', row);
+    const desktop = () => window.matchMedia('(min-width: 901px) and (hover: hover)').matches;
+    const activate = (p) => {
+      panels.forEach((x) => x.classList.toggle('is-active', x === p));
+      row.classList.toggle('is-hovering', p !== intro);
+    };
+    const reset = () => { if (desktop()) activate(intro); else panels.forEach((x) => x.classList.remove('is-active')); };
+    reset();
+    panels.forEach((p) => {
+      p.addEventListener('pointerenter', () => {
+        if (!desktop()) return;
+        activate(p);
+        if (p !== intro) cursor.show('Explore'); else cursor.hide();
+      });
+      p.addEventListener('focus', () => desktop() && activate(p));
+    });
+    row.addEventListener('pointerleave', () => { if (!desktop()) return; reset(); cursor.hide(); });
+    window.addEventListener('resize', debounce(reset, 200));
+    if (reduced) return;
+    const clips = panels.map((p) => $('.day-clip', p) || p);
+    gsap.set(clips, { clipPath: 'inset(100% 0% 0% 0%)' });
+    ScrollTrigger.create({ trigger: row, start: 'top 78%', once: true, onEnter: () => {
+      gsap.to(clips, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', stagger: 0.08, clearProps: 'clipPath' });
+    } });
+    gsap.fromTo(row, { y: 60 }, { y: -40, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  cards.forEach((c) => { const t = $('.life-text', c); gsap.fromTo(t, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, scrollTrigger: { trigger: c, start: 'top 60%', once: true } }); });
 }
 
 // ------------------------------------------------------------ count-up numbers and turning circles

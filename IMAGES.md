@@ -2,7 +2,7 @@
 
 Drop each photo into `public/images/` with the file name below (jpg, png, webp or avif all work). On the next build it replaces its placeholder. The hero building must be a transparent PNG named `hero-building.png`; an optional `hero-sky.jpg` replaces the drawn sky.
 
-186 images in total.
+188 images in total.
 
 | Added | File | Shot |
 | --- | --- | --- |
@@ -80,8 +80,10 @@ Drop each photo into `public/images/` with the file name below (jpg, png, webp o
 |  | `grande-cour-hero.jpg` | La Grande Cour from the roof of Le Grand Valcourt, summer evening |
 |  | `life-1.jpg` | Morning mist over the lawn with yoga mats |
 |  | `life-2.jpg` | Lunch table under the lime trees |
-|  | `life-3.jpg` | Golden light on the west façade |
-|  | `life-4.jpg` | Fountain lit at night, windows glowing |
+|  | `life-3.jpg` | Swimmer in the vaulted pool, light from above |
+|  | `life-4.jpg` | Golden light on the west façade |
+|  | `life-5.jpg` | Fountain lit at night, windows glowing |
+|  | `life-6.jpg` | Hands picking tomatoes in the kitchen garden |
 |  | `nav-batiments.jpg` | Le Grand Valcourt façade from the yard |
 |  | `nav-espaces.jpg` | Library with oak shelves and a fire |
 |  | `nav-histoires.jpg` | Open notebook on a garden bench |

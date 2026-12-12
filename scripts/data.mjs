@@ -265,10 +265,12 @@ export const availability = [
 ];
 
 export const life = [
-  { time: 'Matin', hour: '07:00', text: 'Yoga on the lawn, coffee in Le Salon, the gravel raked smooth before anyone walks on it.', shot: 'Morning mist over the lawn with yoga mats' },
-  { time: 'Midi', hour: '12:30', text: 'Lunch under the limes, children home from École Varenne, the fountain at full height.', shot: 'Lunch table under the lime trees' },
-  { time: 'Soir', hour: '19:00', text: 'Long western light on Pavillon Ouest, a tasting in La Cave, the windows of the library glowing.', shot: 'Golden light on the west façade' },
-  { time: 'Nuit', hour: '23:00', text: 'The fountain lit, the gate watched, one lamp still burning in atelier number four.', shot: 'Fountain lit at night, windows glowing' },
+  { time: 'Matin', hour: '07:00', place: 'La Grande Cour', href: 'jardins/grande-cour/', text: 'Yoga on the lawn, coffee in Le Salon, the gravel raked smooth before anyone walks on it.', shot: 'Morning mist over the lawn with yoga mats' },
+  { time: 'Midi', hour: '12:30', place: 'La Cour des Tilleuls', href: 'jardins/cour-des-tilleuls/', text: 'Lunch under the limes, children home from École Varenne, the fountain at full height.', shot: 'Lunch table under the lime trees' },
+  { time: 'Après-midi', hour: '16:00', place: 'La Piscine', href: 'espaces/piscine/', text: 'Lengths under the stone vaults while the light well throws the yard onto the water.', shot: 'Swimmer in the vaulted pool, light from above' },
+  { time: 'Soir', hour: '19:00', place: 'La Cave', href: 'espaces/cave/', text: 'Long western light on Pavillon Ouest, a tasting in La Cave, the windows of the library glowing.', shot: 'Golden light on the west façade' },
+  { time: 'Nuit', hour: '23:00', place: 'La Fontaine', href: 'histoires/la-fontaine/', text: 'The fountain lit, the gate watched, one lamp still burning in atelier number four.', shot: 'Fountain lit at night, windows glowing' },
+  { time: 'Dimanche', hour: '10:00', place: 'Le Potager', href: 'jardins/potager/', text: 'Market baskets filled in the kitchen garden, and a long table set for whoever comes.', shot: 'Hands picking tomatoes in the kitchen garden' },
 ];
 
 export const numbers = [

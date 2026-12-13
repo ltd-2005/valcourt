@@ -5,11 +5,12 @@ import { gsap, ScrollTrigger, $, $$, reduced, finePointer, EASE, revealLines, cu
 export function heroIntro() {
   const hero = $('[data-hero]');
   if (!hero) return;
-  const letters = $$('.hero-title span', hero), building = $('.hero-building', hero), sky = $('.hero-sky', hero);
+  const letters = $$('.hero-title span', hero), building = $('.hero-building', hero), sides = $$('[data-hero-side]', hero);
   gsap.set(building, { xPercent: -50, x: 0 });
   if (reduced) return;
   gsap.timeline()
     .fromTo(letters, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, ease: EASE, stagger: 0.06 }, 0.1)
+    .fromTo(sides, { yPercent: 14 }, { yPercent: 0, duration: 2.2, ease: EASE, stagger: 0.08 }, 0.2)
     .fromTo(building, { yPercent: 18 }, { yPercent: 0, duration: 2, ease: EASE }, 0.25)
     .fromTo($$('.hero-sub, .hero-facts .fact', hero), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.07 }, 0.9);
 }
@@ -17,16 +18,19 @@ export function heroIntro() {
 export function initHero() {
   const hero = $('[data-hero]');
   if (!hero || reduced) return;
-  const title = $('.hero-title', hero), building = $('.hero-building', hero), sky = $('.hero-sky', hero), sub = $('.hero-sub', hero), facts = $('.hero-facts', hero), shade = $('.hero-shade', hero);
+  const title = $('.hero-title', hero), building = $('.hero-building', hero), left = $('.hero-side-left', hero), right = $('.hero-side-right', hero), sub = $('.hero-sub', hero), facts = $('.hero-facts', hero), shade = $('.hero-shade', hero);
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
   // the sky stays perfectly still: no zoom, scroll drift or pointer parallax
   tl.to(title, { y: () => window.innerHeight * 0.2, scale: 0.92, ease: 'none' }, 0)
     .to(building, { scale: 1.08, ease: 'none' }, 0) // grows from its base, so the hidden base never rises into view
+    // the side buildings are further away: they drift apart and sink a little, slower than the centrepiece grows
+    .to(left, { xPercent: -7, yPercent: 4, ease: 'none' }, 0)
+    .to(right, { xPercent: 7, yPercent: 4, ease: 'none' }, 0)
     .to([sub, facts], { opacity: 0, y: -40, ease: 'none', duration: 0.1 }, 0)
     .to($('.hero-dim', hero), { opacity: 0.58, ease: 'power1.in' }, 0);
   $$('.hero-scroll [data-split]', hero).forEach((p) => ScrollTrigger.create({ trigger: p, start: 'top 85%', once: true, onEnter: () => revealLines(p) }));
   if (!finePointer) return;
-  const layers = [[title, 24], [building, 46]].map(([el, d]) => ({ x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), r: gsap.quickTo(el, 'rotationY', { duration: 1.4, ease: 'power3' }), d }));
+  const layers = [[title, 14], [left, 26], [right, 26], [building, 46]].filter(([el]) => el).map(([el, d]) => ({ x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), r: gsap.quickTo(el, 'rotationY', { duration: 1.4, ease: 'power3' }), d }));
   hero.addEventListener('pointermove', (e) => {
     const nx = e.clientX / window.innerWidth - 0.5;
     layers.forEach((l) => { l.x(-nx * l.d); });

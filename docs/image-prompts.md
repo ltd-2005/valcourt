@@ -1207,3 +1207,52 @@ EDGE TO EDGE: the photograph fills the whole canvas to all four edges, with no b
 
 AVOID: any sign of AI generation, plastic or waxy surfaces, over-smooth skin, oversaturated colour, HDR halos, glowing edges, fake bokeh, warped or melting architecture, bent window frames, impossible perspective, extra or missing fingers, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, centred subjects, matching pairs, tidy rows, one-point straight-on views, a catalogue-perfect staged look, lens flare stars, dramatic fake skies, italic or any overlaid text.
 ```
+
+
+## Extra hero cut-outs (outside the 50 site photos)
+
+Two more transparent buildings stand set back on either side of Le Grand Valcourt in the home hero. Send them with the same numbering, 51 and 52, and they replace the drawn stand-ins.
+
+## 51. Pavillon Ouest cut out on a transparent background (left side of the hero)
+
+**Save as:** `51-hero-building-left.png`
+**Shape:** 5:4
+**Used in:** Home hero, set back on the left behind Le Grand Valcourt (photo 1). Its right-hand part is hidden behind the centrepiece, so the left half and the roofline matter most.
+
+```text
+A photorealistic photograph, aspect ratio 5:4, delivered as a transparent PNG, at least 5000 x 4000 pixels: Pavillon Ouest, a six-storey Paris Haussmann apartment building in the same pale Lutetian limestone as Le Grand Valcourt but plainer: a smooth ground floor with square-headed windows, simple moulded window surrounds without carved keystones, one continuous wrought-iron balcony on the fifth floor only, tall French windows with grey shutters folded back, planted window boxes on a few sills, a zinc mansard with plain dormers and three stone chimney stacks of uneven height.
+
+COMPOSITION: The façade turns a few degrees to the right, towards the centre of the hero, so its left end is the nearest and largest part; the strongest detail (a corner chimney stack, the end of the balcony) sits in the left two thirds. Seen from a raised viewpoint about two floors up, the same height as photo 1, so the three buildings line up in one street. The building fills the full width of the frame and its ground floor runs off the bottom edge, which the site hides under the edge of the hero. Uneven details: one shutter half closed, a few pots on one balcony only, one lit window, a slightly crooked dormer curtain.
+
+LIGHT: Soft bright overcast morning light with a faint warm side light from the left, exactly like photo 1, so the three cut-outs match when they stand together.
+
+STYLE: a real, unretouched editorial architecture photograph, full-frame camera, 50 mm prime at f/5.6, ISO 100, natural light, true colour with a muted palette of Paris limestone cream, warm grey and zinc blue-grey, soft natural contrast, fine grain, crisp detail in stone and ironwork. Weathered stone joints, streaks under the cornice, a little moss on a ledge.
+
+No people in the frame.
+
+TRANSPARENCY: the background is fully transparent: only the building, cut cleanly along the roofline, chimneys and dormers, with no sky, ground, street, trees or people left in, and no halo, fringe or leftover sky pixels. A small transparent margin above the chimneys; the sides and bottom run to the edges.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, oversaturated colour, HDR halos, glowing edges, warped or melting architecture, bent window frames, impossible perspective, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, a centred one-point straight-on view, a catalogue-perfect staged look, a building taller than seven storeys, dramatic fake skies, italic or any overlaid text, watermark, logo or sparkle in a corner.
+```
+
+## 52. Pavillon Est cut out on a transparent background (right side of the hero)
+
+**Save as:** `52-hero-building-right.png`
+**Shape:** 5:4
+**Used in:** Home hero, set back on the right behind Le Grand Valcourt (photo 1). Its left-hand part is hidden behind the centrepiece, so the right half and the roofline matter most.
+
+```text
+A photorealistic photograph, aspect ratio 5:4, delivered as a transparent PNG, at least 5000 x 4000 pixels: Pavillon Est, a six-storey Paris Haussmann apartment building in the same pale Lutetian limestone as Le Grand Valcourt but plainer: deep balconies planted with small shrubs and trailing ivy on the second and fourth floors, simple window surrounds, tall French windows with grey shutters, a zinc mansard with round oculus windows instead of dormers, and two tall stone chimney stacks plus one short one.
+
+COMPOSITION: The façade turns a few degrees to the left, towards the centre of the hero, so its right end is the nearest and largest part; the strongest detail (the planted balconies, a corner chimney) sits in the right two thirds. It must not mirror photo 51: different floor details, different roofline, different planting. Seen from a raised viewpoint about two floors up, the same height as photo 1, so the three buildings line up in one street. The building fills the full width of the frame and its ground floor runs off the bottom edge, which the site hides under the edge of the hero. Uneven details: one shutter half closed, a few pots on one balcony only, one lit window, a slightly crooked dormer curtain.
+
+LIGHT: Soft bright overcast morning light with a faint warm side light from the left, exactly like photo 1, so the three cut-outs match when they stand together.
+
+STYLE: a real, unretouched editorial architecture photograph, full-frame camera, 50 mm prime at f/5.6, ISO 100, natural light, true colour with a muted palette of Paris limestone cream, warm grey and zinc blue-grey, soft natural contrast, fine grain, crisp detail in stone and ironwork. Weathered stone joints, streaks under the cornice, a little moss on a ledge.
+
+No people in the frame.
+
+TRANSPARENCY: the background is fully transparent: only the building, cut cleanly along the roofline, chimneys and dormers, with no sky, ground, street, trees or people left in, and no halo, fringe or leftover sky pixels. A small transparent margin above the chimneys; the sides and bottom run to the edges.
+
+AVOID: any sign of AI generation, plastic or waxy surfaces, oversaturated colour, HDR halos, glowing edges, warped or melting architecture, bent window frames, impossible perspective, duplicated objects, gibberish lettering, readable signs or brand names, mirrored halves, a centred one-point straight-on view, a catalogue-perfect staged look, a building taller than seven storeys, dramatic fake skies, italic or any overlaid text, watermark, logo or sparkle in a corner.
+```

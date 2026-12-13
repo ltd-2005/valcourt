@@ -79,6 +79,13 @@ function picture(photo, label, { eager = false, sizes = '100vw', cls = '' } = {}
   const sz = eager ? ` sizes="${sizes}"` : '';
   return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" ${attr}="${set('avif')}"${sz}><img ${attr}="${set('webp')}"${sz} data-w="${m.widths.join(',')}" width="${m.w}" height="${m.h}" alt="${esc(label)}" decoding="async"${eager ? ' fetchpriority="high" data-eager' : ' loading="lazy"'} data-photo-img></picture>`;
 }
+/** The two buildings set back behind the centrepiece in the home hero. Transparent cut-outs built by
+ *  tools/make-photos.py as photos 51 (51-hero-building-left.png) and 52 (52-hero-building-right.png);
+ *  they sit outside the 50 site photos. A drawn facade stands in until the files are added. */
+const heroSide = (side, n, label) => {
+  const pic = picture({ n, slug: `hero-building-${side}` }, label, { eager: true, sizes: '(max-width: 900px) 120vw, min(66vw, 92vh)' });
+  return `<div class="hero-side hero-side-${side}${pic ? '' : ' is-drawn'}" data-hero-side="${side}">${pic || buildingSVG(6, `${label} (placeholder drawing until the cut-out is added)`)}</div>`;
+};
 const tint = (photo) => { const m = webPhoto(photo); return m ? `background-color:${m.color};background-image:url(${m.lqip});` : ''; };
 
 /** A media frame. Uses the real photo when present, otherwise a labelled placeholder. */
@@ -529,6 +536,7 @@ function home() {
       ${webPhoto(photoOf('hero-sky')) ? media('hero-sky', 'Cloudy blue sky', { ratio: 'auto', speed: 0, eager: true, cls: 'hero-sky-img', sizes: 'max(70vw, 105vh)' }) : '<div class="sky-gradient"></div><div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'}
     </div>
     <h1 class="hero-title hero-layer" data-depth="0.35" aria-label="Valcourt">${'VALCOURT'.split('').map((l) => `<span>${l}</span>`).join('')}</h1>
+    ${heroSide('left', 51, 'Pavillon Ouest, set back on the left')}${heroSide('right', 52, 'Pavillon Est, set back on the right')}
     <div class="hero-building hero-layer" data-depth="0.7">${(findImage('hero-building'), picture(photoOf('hero-building'), 'Le Grand Valcourt, the centrepiece building', { eager: true, sizes: '(max-width: 900px) 210vw, min(124vw, 125vh)' })) || buildingSVG()}</div>
     <div class="hero-shade"></div><div class="hero-dim"></div>
     <p class="hero-sub hero-layer" data-depth="0.9">A walled estate of gardens and stone<br>in the 16th arrondissement of Paris</p>

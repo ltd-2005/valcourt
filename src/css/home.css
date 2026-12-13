@@ -20,12 +20,22 @@
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-60vw); } }
 
 .hero-title {
-  position: absolute; left: 0; right: 0; top: 11vh; z-index: 2; margin: 0;
+  position: absolute; left: 0; right: 0; top: 11vh; z-index: 1; margin: 0;
   display: flex; justify-content: center; font-size: 19.5vw; line-height: 0.8; letter-spacing: -0.06em; color: #fbfaf7;
 }
 .hero-title span { display: block; }
 /* the cut-out's base is cropped at an angle: its lowest 15% sits below the hero's bottom edge so the building reads as standing in the street */
 .hero-building { --bh: min(86vh, 85.2vw); position: absolute; left: 50%; bottom: calc(var(--bh) * -0.18); z-index: 3; height: 86vh; width: min(124vw, calc(86vh * 1.455)); transform: translateX(-50%); transform-origin: 50% 100%; }
+/* two buildings set further back on either side, partly hidden by the centrepiece; bases tucked under the edge like it */
+.hero-side { position: absolute; bottom: -9vh; z-index: 2; height: 74vh; width: min(66vw, 92vh); pointer-events: none; }
+.hero-side-left { left: -7vw; }
+.hero-side-right { right: -7vw; }
+.hero-side img, .hero-side svg { width: 100%; height: 100%; object-fit: contain; }
+.hero-side-left img, .hero-side-left svg { object-position: left bottom; }
+.hero-side-right img, .hero-side-right svg { object-position: right bottom; }
+/* a touch of air between them and the centrepiece; the drawn stand-ins are paler still */
+.hero-side picture { display: block; width: 100%; height: 100%; filter: saturate(0.82) brightness(0.94) contrast(0.94); }
+.hero-side.is-drawn svg { filter: saturate(0.6) brightness(0.9); opacity: 0.92; }
 .hero-building svg, .hero-building img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .hero-shade { position: absolute; inset: 0; z-index: 4; background: linear-gradient(180deg, rgba(10, 14, 20, 0) 55%, rgba(10, 14, 20, 0.55) 100%); pointer-events: none; }
 .hero-sub { position: absolute; left: var(--m); bottom: 92px; z-index: 5; font-family: var(--display); font-size: clamp(18px, 1.6vw, 26px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
@@ -42,6 +52,9 @@
 @media (max-width: 900px) {
   .hero-title { top: 16vh; font-size: 19vw; }
   .hero-building { --bh: min(70vh, 144vw); height: 70vh; width: 210vw; }
+  .hero-side { height: 52vh; width: 120vw; bottom: -6vh; }
+  .hero-side-left { left: -62vw; }
+  .hero-side-right { right: -62vw; }
   .hero-facts { grid-template-columns: repeat(2, 1fr); row-gap: 10px; }
   .hero-sub { bottom: 150px; }
   .hero-scroll-a, .hero-scroll-b { grid-column: 1 / -1; }

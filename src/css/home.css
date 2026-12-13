@@ -67,13 +67,14 @@
 
 /* ------------------------------------------------------------ statement */
 .statement { padding-top: 16vh; padding-bottom: 14vh; row-gap: 8vh; }
-.statement-text { grid-column: 1 / 13; font-size: clamp(32px, 4.4vw, 80px); line-height: 1; text-indent: 16%; }
-.inline-media { display: inline-block; width: 1.9em; height: 0.82em; vertical-align: -0.05em; border-radius: 99px; overflow: hidden; position: relative; text-indent: 0; }
+.statement-text { --indent: calc((100% + var(--g)) / 6); grid-column: 1 / 13; font-size: clamp(32px, 4.4vw, 80px); line-height: 1; text-indent: var(--indent); }
+.inline-media { display: inline-block; width: 1.9em; height: 0.82em; vertical-align: -0.05em; border-radius: var(--r); overflow: hidden; position: relative; text-indent: 0; }
 .inline-media .ph, .inline-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .inline-media .ph, .inline-media img { transition: transform 1s var(--ease); }
 .inline-media:hover .ph, .inline-media:hover img { transform: scale(1.18); }
 .statement-text.is-split { text-indent: 0; }
-.statement-text.is-split .line:first-child .line-inner { padding-left: 16%; }
+/* the first line starts on the third grid column, like the columns below it; the rest run the full width */
+.statement-text.is-split .line:first-child .line-inner { padding-left: var(--indent); }
 @media (max-width: 900px) { .statement-text.is-split .line:first-child .line-inner { padding-left: 0; } }
 .statement-cols { grid-column: 8 / 12; font-size: 17px; }
 .statement-cols .link-btn { margin-top: 18px; }

@@ -19,7 +19,9 @@ export function initScroll() {
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
   window.__l = lenis;
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  // prioritised: Lenis scrolls before GSAP renders its tweens, so window.scrollTo meets clean layout and the
+  // scrubbed tweens ScrollTrigger sets from the new position render in the same frame
+  gsap.ticker.add((t) => lenis.raf(t * 1000), false, true);
   gsap.ticker.lagSmoothing(0);
 }
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -180,28 +182,36 @@ export function initHeader() {
     const p = new URL(a.href, location.href).pathname;
     if (here.startsWith(p)) { a.classList.add('is-current'); a.setAttribute('aria-current', 'page'); }
   });
-  let lastY = 0;
+  // The theme under the header, read once per frame at most, at the start of the frame while layout is still clean.
+  // It reads the boxes of the themed sections instead of hit testing the page: elementsFromPoint inside the scroll
+  // event forced a full style and layout pass every frame, and even at the start of the frame it cost ~1 ms.
+  let compact = null, dark = null, dirty = true;
+  const skip = '[data-header], [data-menu], .loader, .transition, .float-card, .filters, .portrait-follow';
+  const zones = $$('[data-theme]').filter((z) => !z.closest(skip))
+    .map((z, i) => { let d = 0; for (let p = z.parentElement; p; p = p.parentElement) if (p.dataset && p.dataset.theme) d++; return { z, d, i, foot: z.matches('footer, footer *') }; })
+    // the page sits on top of the footer curtain, the innermost section wins, and a later section slides over an
+    // earlier one (covers), so it wins too
+    .sort((x, y) => (x.foot - y.foot) || (y.d - x.d) || (y.i - x.i));
   const probe = () => {
-    const y = window.scrollY;
-    const vh = window.innerHeight;
-    header.classList.toggle('is-compact', y > 40);
-    lastY = y;
-    // theme under the header
-    header.style.pointerEvents = 'none';
-    const hits = document.elementsFromPoint(Math.max(window.innerWidth * 0.5, 10), 30);
-    header.style.pointerEvents = '';
+    if (!dirty) return;
+    dirty = false;
+    const c = window.scrollY > 40;
+    if (c !== compact) header.classList.toggle('is-compact', (compact = c));
+    const x = Math.max(window.innerWidth * 0.5, 10);
     let theme = 'light';
-    for (const h of hits) {
-      if (h.closest('[data-header], [data-menu], .loader, .transition, .float-card, .filters, .portrait-follow')) continue;
-      const t = h.closest('[data-theme]');
-      if (t) { theme = t.dataset.theme; break; }
+    for (const { z } of zones) {
+      const r = z.getBoundingClientRect();
+      if (r.top <= 30 && r.bottom > 30 && r.left <= x && r.right > x && r.height) { theme = z.dataset.theme; break; }
     }
-    header.classList.toggle('is-dark', theme === 'dark');
+    const d = theme === 'dark';
+    if (d !== dark) header.classList.toggle('is-dark', (dark = d));
   };
+  const mark = () => (dirty = true);
   probe();
-  if (lenis) lenis.on('scroll', probe); else window.addEventListener('scroll', probe, { passive: true });
-  window.addEventListener('resize', probe);
-  ScrollTrigger.addEventListener('refresh', probe);
+  if (lenis) { lenis.on('scroll', mark); gsap.ticker.add(probe, false, true); } // prioritised: runs before lenis.raf
+  else window.addEventListener('scroll', () => { if (!dirty) { dirty = true; requestAnimationFrame(probe); } }, { passive: true });
+  window.addEventListener('resize', () => { dirty = true; probe(); });
+  ScrollTrigger.addEventListener('refresh', () => { dirty = true; probe(); });
 }
 
 // ------------------------------------------------------------ menu
@@ -287,14 +297,18 @@ export function initTransitions() {
 export function initScrollbar() {
   const bar = $('[data-scrollbar] i');
   if (!bar) return;
-  let t;
+  // page height is cached (ResizeObserver), so the scroll handler never reads layout after ScrollTrigger's writes
+  let t, docH = document.documentElement.scrollHeight, vh = window.innerHeight, h = 0, on = false;
+  const measure = () => { docH = document.documentElement.scrollHeight; vh = window.innerHeight; };
+  new ResizeObserver(measure).observe(document.body);
+  window.addEventListener('resize', measure);
   const upd = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const h = Math.max(40, (window.innerHeight / document.documentElement.scrollHeight) * window.innerHeight);
-    bar.style.height = h + 'px';
-    bar.style.transform = `translateY(${(window.scrollY / Math.max(max, 1)) * (window.innerHeight - h)}px)`;
-    document.documentElement.classList.add('is-scrolling');
-    clearTimeout(t); t = setTimeout(() => document.documentElement.classList.remove('is-scrolling'), 900);
+    const max = docH - vh;
+    const nh = Math.round(Math.max(40, (vh / docH) * vh));
+    if (nh !== h) bar.style.height = (h = nh) + 'px';
+    bar.style.transform = `translate3d(0,${((window.scrollY / Math.max(max, 1)) * (vh - h)).toFixed(1)}px,0)`;
+    if (!on) { on = true; document.documentElement.classList.add('is-scrolling'); }
+    clearTimeout(t); t = setTimeout(() => { on = false; document.documentElement.classList.remove('is-scrolling'); }, 900);
   };
   if (lenis) lenis.on('scroll', upd); else window.addEventListener('scroll', upd, { passive: true });
 }

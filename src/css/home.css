@@ -467,8 +467,10 @@
 .status { display: inline-flex; align-items: center; gap: 8px; }
 .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 .status.s-reserved i { background: transparent; box-shadow: inset 0 0 0 1px var(--mid); }
-.status.s-last-one i { background: var(--ink); animation: pulse-dot 2s infinite; }
-@keyframes pulse-dot { 50% { box-shadow: 0 0 0 5px rgba(22,22,22,0.12); } }
+.status.s-last-one i { background: var(--ink); position: relative; isolation: isolate; }
+/* the pulse ring scales a pseudo-element (compositor only) instead of animating box-shadow, which repainted every frame */
+.status.s-last-one i::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: rgba(22,22,22,0.12); transform: scale(0.412); animation: pulse-dot 2s infinite; z-index: -1; }
+@keyframes pulse-dot { 50% { transform: scale(1); } }
 .avail-note { margin-top: 18px; font-size: 14px; }
 .visit-form-wrap { grid-column: 9 / 13; }
 .visit-page .visit-form-wrap { grid-column: 1 / 8; }

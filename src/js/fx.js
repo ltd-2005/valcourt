@@ -17,7 +17,9 @@ export function initKinetic() {
   $$('[data-kt]').forEach((h) => {
     const letters = $$('.kt-l', h);
     if (reduced) { gsap.set(letters, { yPercent: 0 }); return; }
-    gsap.fromTo(letters, { yPercent: 115 }, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.035, delay: 0.15, onComplete: () => h.classList.add('is-in') });
+    // y: 0 matters: GSAP otherwise reads the CSS translateY(115%) as a pixel offset, and the letters stayed below
+    // their mask until the CSS rule dropped at the end, about 1.5 s after the rest of the section had appeared
+    gsap.fromTo(letters, { y: 0, yPercent: 115 }, { y: 0, yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.035, delay: 0.15, onComplete: () => h.classList.add('is-in') });
     const head = h.closest('section') || h;
     letters.forEach((l, i) => {
       const k = (i - (letters.length - 1) / 2) / letters.length;

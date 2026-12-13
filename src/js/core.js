@@ -159,7 +159,16 @@ export function initCovers() {
     dim.className = 'is-covered-dim';
     prev.style.position = prev.style.position || 'relative';
     prev.appendChild(dim);
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top bottom', end: 'top top', scrub: true } });
+    const tl = gsap.timeline({ scrollTrigger: {
+      trigger: el,
+      // When the section already starts inside the first screen (a short page head), 'top bottom' lies before scroll 0,
+      // so the cover was part way through on arrival: the head sat pushed down, half hidden and dimmed grey.
+      // Start the cover at scroll 0 at the earliest, so every page opens with its head fully visible.
+      start: () => Math.max(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight),
+      end: 'top top',
+      scrub: true,
+      invalidateOnRefresh: true,
+    } });
     // A section with a pinned panel inside (the gardens gallery) must not be transformed itself: a transform on an
     // ancestor turns the panel's position: fixed into "fixed to that ancestor", and for a frame or two at the end of
     // the pin the panel jumped a full screen up, leaving the page blank. The panel itself is ScrollTrigger's to move,

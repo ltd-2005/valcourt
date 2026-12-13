@@ -128,7 +128,8 @@ html:not(.js) [data-clip], .no-motion [data-clip] { clip-path: none; }
 .pill:hover, .btn:hover, .pill:focus-visible, .btn:focus-visible { background: var(--btn-bg-h); color: var(--btn-fg-h); transform: translateY(-4px); box-shadow: 0 4px 0 0 var(--btn-sh); }
 .pill:active, .btn:active { transform: translate(0, 0); box-shadow: 0 0 0 0 var(--btn-sh); transition-duration: 0.12s; }
 .pill-dark { --btn-bg: var(--ink); --btn-fg: var(--bg); --btn-bg-h: #3a3936; --btn-fg-h: var(--bg); --btn-sh: #000; }
-[data-theme='dark'] .pill:not(.pill-dark), .pill-light { --btn-bg: var(--bg); --btn-fg: var(--ink); --btn-bg-h: #fbfaf7; --btn-sh: #000; }
+/* light buttons keep dark text on hover (the hover text colour used to stay light: white on white) */
+[data-theme='dark'] .pill:not(.pill-dark), .pill-light { --btn-bg: var(--bg); --btn-fg: var(--ink); --btn-bg-h: #fbfaf7; --btn-fg-h: var(--ink); --btn-sh: #000; }
 .pill-text { display: block; position: relative; transition: transform 0.45s var(--ease); }
 .pill-text::after { content: attr(data-text); position: absolute; left: 0; top: 140%; }
 .pill:hover .pill-text, .btn:hover .pill-text { transform: translateY(-140%); }

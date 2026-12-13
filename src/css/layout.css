@@ -98,7 +98,7 @@ html.lenis::-webkit-scrollbar { display: none; }
 @keyframes ft-drift { from { transform: scale(1.06) translate3d(-2%, 1%, 0); } to { transform: scale(1.16) translate3d(2%, -2%, 0); } }
 .ft-dots { position: absolute; inset: 0; pointer-events: none; --dot: 2.6px; background: radial-gradient(circle, rgba(22, 22, 22, 0.78) 0 var(--dot), transparent calc(var(--dot) + 0.5px)) 0 0 / 6px 6px; mix-blend-mode: multiply; }
 .ft-letters { position: absolute; inset: 0; pointer-events: none; }
-.ft-l { position: absolute; font-family: var(--display); font-size: clamp(90px, 15vw, 280px); line-height: 0.8; letter-spacing: -0.05em; font-variation-settings: 'wght' 420; color: var(--bg); mix-blend-mode: difference; pointer-events: auto; will-change: transform; }
+.ft-l { position: absolute; font-family: var(--display); font-size: clamp(90px, 15vw, 280px); line-height: 0.8; letter-spacing: -0.05em; font-variation-settings: 'wght' 420; color: #fff; pointer-events: auto; will-change: transform; }
 .ft-call { position: absolute; left: var(--m); bottom: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; z-index: 2; }
 .ft-line { font-family: var(--display); font-size: clamp(22px, 2vw, 34px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 400; }
 .ft-line b { font-weight: 700; }

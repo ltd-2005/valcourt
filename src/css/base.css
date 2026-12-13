@@ -118,7 +118,7 @@ html:not(.js) [data-clip], .no-motion [data-clip] { clip-path: none; }
   box-shadow: 0 0 0 0 var(--btn-sh);
   transition: background-color 0.18s ease-out, color 0.18s ease-out, transform 0.42s cubic-bezier(0.34, 1.9, 0.6, 1), box-shadow 0.42s cubic-bezier(0.34, 1.9, 0.6, 1);
 }
-.pill:hover, .btn:hover, .pill:focus-visible, .btn:focus-visible { background: var(--btn-bg-h); color: var(--btn-fg-h); transform: translate(-3px, -3px); box-shadow: 3px 3px 0 0 var(--btn-sh); }
+.pill:hover, .btn:hover, .pill:focus-visible, .btn:focus-visible { background: var(--btn-bg-h); color: var(--btn-fg-h); transform: translateY(-4px); box-shadow: 0 4px 0 0 var(--btn-sh); }
 .pill:active, .btn:active { transform: translate(0, 0); box-shadow: 0 0 0 0 var(--btn-sh); transition-duration: 0.12s; }
 .pill-dark { --btn-bg: var(--ink); --btn-fg: var(--bg); --btn-bg-h: #3a3936; --btn-fg-h: var(--bg); --btn-sh: #000; }
 [data-theme='dark'] .pill:not(.pill-dark), .pill-light { --btn-bg: var(--bg); --btn-fg: var(--ink); --btn-bg-h: #fbfaf7; --btn-sh: #000; }

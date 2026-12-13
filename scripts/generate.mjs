@@ -133,7 +133,6 @@ function header() {
 
 function menu() {
   const items = D.nav.map((n, i) => `<li><a href="${u(n.href)}" data-menu-link="${i}"><span class="menu-link-inner">${n.label}</span></a></li>`).join('');
-  const previews = D.nav.map((n, i) => `<div class="menu-preview-item" data-menu-preview="${i}">${media(n.img, n.shot, { ratio: '4/5', speed: 0 })}</div>`).join('');
   return `
 <div class="menu" data-menu aria-hidden="true">
   <div class="menu-bg"></div>
@@ -144,7 +143,6 @@ function menu() {
       <p><span class="muted">Address</span><br>${D.site.address}<br>${D.site.city}</p>
     </div>
     <ul class="menu-links">${items}</ul>
-    <div class="menu-previews">${previews}</div>
   </div>
   <div class="menu-foot"><a href="${u('visiter/')}">Book a visit</a><a href="${u('histoires/')}">Journal</a><a href="${u('mentions-legales/')}">Legal notice</a></div>
 </div>`;

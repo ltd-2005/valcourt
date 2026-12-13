@@ -203,7 +203,6 @@ export function initMenu() {
   const btn = $('[data-menu-btn]'), menu = $('[data-menu]');
   if (!btn || !menu) return;
   const bg = $('.menu-bg', menu), links = $$('.menu-link-inner', menu), foot = $('.menu-foot', menu), contact = $('.menu-contact', menu);
-  const previews = $$('[data-menu-preview]', menu);
   let open = false;
   const tl = gsap.timeline({ paused: true })
     .set(menu, { visibility: 'visible' })
@@ -216,14 +215,11 @@ export function initMenu() {
     document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
     menu.setAttribute('aria-hidden', !open);
-    if (open) { lenis?.stop(); previews[0]?.classList.add('is-active'); tl.timeScale(1).play(); }
+    if (open) { lenis?.stop(); tl.timeScale(1).play(); }
     else { lenis?.start(); tl.timeScale(1.6).reverse(); }
   };
   btn.addEventListener('click', () => toggle());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(false); });
-  $$('[data-menu-link]', menu).forEach((a) => a.addEventListener('pointerenter', () => {
-    previews.forEach((p) => p.classList.toggle('is-active', p.dataset.menuPreview === a.dataset.menuLink));
-  }));
 }
 
 // ------------------------------------------------------------ page transitions and loader

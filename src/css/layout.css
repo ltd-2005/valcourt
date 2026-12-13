@@ -60,13 +60,9 @@ html.is-loaded:not(.no-motion) .nl-line { animation: nl-line 0.9s var(--ease) ba
 .menu-link-inner { display: block; transform: translateY(105%); }
 .menu-links:hover a { opacity: 0.35; }
 .menu-links a:hover { opacity: 1; }
-.menu-previews { grid-column: 10 / 13; align-self: end; position: relative; aspect-ratio: 4 / 5; }
-.menu-preview-item { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0.8s var(--ease); }
-.menu-preview-item.is-active { clip-path: inset(0 0 0 0); z-index: 2; }
-.menu-preview-item .media { height: 100%; aspect-ratio: auto; }
 .menu-foot { position: absolute; left: var(--m); right: var(--m); bottom: 24px; display: flex; gap: 24px; font-size: 14px; opacity: 0; }
 @media (max-width: 900px) {
-  .menu-contact, .menu-previews { display: none; }
+  .menu-contact { display: none; }
   .menu-links { grid-column: 1 / -1; }
 }
 

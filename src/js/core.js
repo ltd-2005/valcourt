@@ -240,8 +240,10 @@ export function pageIntro(onReady, critical = Promise.resolve()) {
   if (reduced) { loader?.remove(); done(); return; }
   if (fromTransition) {
     loader?.remove();
-    gsap.set(panel, { yPercent: 0 });
-    critical.then(() => gsap.to(panel, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05, onStart: done }));
+    // y: 0 matters (as in the menu): GSAP otherwise reads the panel's CSS translateY(100%) as a pixel offset,
+    // which cancels the -100% and leaves the new page covered for good
+    gsap.set(panel, { y: 0, yPercent: 0 });
+    critical.then(() => gsap.to(panel, { y: 0, yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05, onStart: done }));
     return;
   }
   if (!store_.get(LKEY) && loader) {
@@ -275,9 +277,9 @@ export function initTransitions() {
     e.preventDefault();
     sessionStorage.setItem(TKEY, '1');
     lenis?.stop();
-    gsap.fromTo(panel, { yPercent: 100 }, { yPercent: 0, duration: 0.85, ease: 'expo.inOut', onComplete: () => { location.href = url.href; } });
+    gsap.fromTo(panel, { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, duration: 0.85, ease: 'expo.inOut', onComplete: () => { location.href = url.href; } });
   });
-  window.addEventListener('pageshow', (e) => { if (e.persisted) { gsap.set(panel, { yPercent: 100 }); lenis?.start(); document.body.classList.remove('menu-open'); } });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { gsap.set(panel, { y: 0, yPercent: 100 }); lenis?.start(); document.body.classList.remove('menu-open'); } });
 }
 
 // ------------------------------------------------------------ scrollbar, magnetic buttons, cursor

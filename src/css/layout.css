@@ -37,6 +37,8 @@ html.is-loaded:not(.no-motion) .nl-line { animation: nl-line 0.9s var(--ease) ba
 .site-header.is-dark .pill-cta, .menu-open .pill-cta { --btn-bg: var(--bg); --btn-fg: var(--ink); --btn-bg-h: #fbfaf7; --btn-fg-h: var(--ink); --btn-sh: #000; }
 .menu-btn { width: 48px; height: 36px; border-radius: 5px; background: rgba(22, 22, 22, 0.08); position: relative; transition: background 0.4s; }
 .site-header.is-dark .menu-btn { background: rgba(236, 234, 229, 0.16); }
+/* over the bright clouds of the hero the pale button vanished: a dark glass keeps its lines readable */
+.site-header.is-dark:not(.is-compact) .menu-btn { background: rgba(14, 18, 24, 0.34); }
 .menu-btn span { position: absolute; left: 16px; right: 16px; height: 1.5px; background: currentColor; transition: transform 0.6s var(--ease); }
 .menu-btn span:first-child { top: 14px; }
 .menu-btn span:last-child { top: 20px; }

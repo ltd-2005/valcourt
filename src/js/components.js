@@ -15,8 +15,78 @@ export function heroIntro() {
     .fromTo($$('.hero-sub, .hero-facts .fact', hero), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.07 }, 0.9);
 }
 
+// Each VALCOURT letter drops to the skyline of the buildings in front of it, so the roofs cover its foot.
+// The skyline is read from the cut-outs' own alpha (top opaque row per column), mapped to where each
+// image is drawn (object-fit: contain), and the highest roof under a letter sets how low it sits.
+function heroSkyline(hero) {
+  const title = $('.hero-title', hero);
+  const letters = $$('.hero-title span', hero);
+  const imgs = $$('.hero-building img, .hero-side img', hero);
+  if (!title || !letters.length || !imgs.length) return;
+  const COLS = 120;
+  const profiles = new Map();
+  const profile = (img) => {
+    if (profiles.has(img)) return profiles.get(img);
+    const w = COLS, h = 160, c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    let tops = null;
+    try {
+      x.drawImage(img, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h).data;
+      tops = new Float32Array(w).fill(1);
+      for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) if (d[(j * w + i) * 4 + 3] > 140) { tops[i] = j / h; break; }
+    } catch (e) { tops = null; }
+    profiles.set(img, tops);
+    return tops;
+  };
+  // drawn rect of an image inside its frame, from layout only (transforms such as the intro rise are ignored)
+  const drawn = (img) => {
+    const frame = img.closest('.hero-building, .hero-side');
+    let left = frame.offsetLeft, top = frame.offsetTop;
+    const fw = frame.offsetWidth, fh = frame.offsetHeight;
+    if (frame.classList.contains('hero-building')) left -= fw / 2; // centred with xPercent -50
+    const r = img.naturalWidth / img.naturalHeight || 1;
+    let w = fw, h = fw / r;
+    if (h > fh) { h = fh; w = fh * r; }
+    const right = frame.classList.contains('hero-side-right');
+    const sideLeft = frame.classList.contains('hero-side-left');
+    const x0 = left + (sideLeft ? 0 : right ? fw - w : (fw - w) / 2);
+    return { x0, y0: top + fh - h, w, h };
+  };
+  const place = () => {
+    const parts = imgs.filter((i) => i.complete && i.naturalWidth).map((img) => ({ p: profile(img), r: drawn(img) })).filter((o) => o.p);
+    if (!parts.length) return;
+    const sky = (x) => { let y = Infinity; parts.forEach(({ p, r }) => { if (x < r.x0 || x > r.x0 + r.w) return; const t = p[Math.min(COLS - 1, Math.floor(((x - r.x0) / r.w) * COLS))]; if (t < 1) y = Math.min(y, r.y0 + t * r.h); }); return y; };
+    const fs = parseFloat(getComputedStyle(title).fontSize);
+    const minTop = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 64) + 12;
+    letters.forEach((l) => (l.style.top = '0px'));
+    const tTop = title.offsetTop;
+    letters.forEach((l) => {
+      const x0 = l.offsetLeft + l.offsetWidth * 0.18, x1 = l.offsetLeft + l.offsetWidth * 0.82;
+      const ys = [];
+      for (let k = 0; k <= 8; k++) { const y = sky(x0 + ((x1 - x0) * k) / 8); if (isFinite(y)) ys.push(y); }
+      if (!ys.length) return;
+      ys.sort((a, b) => a - b);
+      const roof = ys[Math.floor(ys.length * 0.3)]; // ignore a lone chimney poking up
+      // glyph bottom sits about a fifth of the cap height below the roof
+      const target = roof + fs * 0.15;
+      const glyphBottom = tTop + l.offsetTop + l.offsetHeight - fs * 0.02;
+      let dy = target - glyphBottom;
+      const top = tTop + l.offsetTop + dy;
+      if (top < minTop) dy += minTop - top;
+      l.style.top = `${Math.round(dy)}px`;
+    });
+    title.classList.add('is-placed');
+  };
+  imgs.forEach((img) => { if (!(img.complete && img.naturalWidth)) img.addEventListener('load', place, { once: true }); });
+  place();
+  window.addEventListener('resize', debounce(place, 150));
+}
+
 export function initHero() {
   const hero = $('[data-hero]');
+  if (hero) heroSkyline(hero);
   if (!hero || reduced) return;
   const title = $('.hero-title', hero), building = $('.hero-building', hero), left = $('.hero-side-left', hero), right = $('.hero-side-right', hero), sub = $('.hero-sub', hero), facts = $('.hero-facts', hero), shade = $('.hero-shade', hero);
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });

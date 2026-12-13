@@ -62,6 +62,25 @@ const webPhoto = (photo) => {
   return m && m.name.replace(/^\d+-/, '') === photo.slug && m.widths.every((w) => fs.existsSync(path.join(IMG_DIR, `${m.name}-${w}.webp`))) ? m : null;
 };
 let pagePreloads = [];
+/** Runs in <head> before anything is fetched. Decides once how sharp the first screen loads: photos are sized for
+ *  2x screens at most and may be upscaled 10%; slow links (Save-Data, 2G/3G, or under 3 Mbps reported, or ?slow) start
+ *  at 1x and src/js/photos.js sharpens them once the page is in. Writes the first-screen preloads with those sizes
+ *  and defines __vrel(), which releases the held first-screen photos with the same sizes. */
+// the copy markers {{ }} and [[ ]] are replaced across the whole page, so inline scripts must never contain them
+const safeJs = (js) => js.replace(/([[\]{}])(?=[[\]{}])/g, '$1 ');
+const HEAD_SCRIPT_RAW = `(function(P){var c=navigator.connection||{},d=window.devicePixelRatio||1,
+slow=/[?&]slow\\b/.test(location.search)||!!c.saveData||/2g|3g/.test(c.effectiveType||'')||(c.downlink>0&&c.downlink<3);
+function sz(s,k){var out=[],depth=0,cur='';for(var i=0;i<s.length;i++){var ch=s[i];if(ch=='(')depth++;if(ch==')')depth--;
+if(ch==','&&!depth){out.push(cur);cur='';}else cur+=ch;}out.push(cur);
+return out.map(function(e){e=e.trim();var cond='';if(e[0]=='('){var n=0,j=0;for(;j<e.length;j++){if(e[j]=='(')n++;if(e[j]==')'&&!--n)break;}
+cond=e.slice(0,j+1)+' ';e=e.slice(j+1).trim();}
+return cond+e.replace(/([\\d.]+)(vw|vh|px)/g,function(m,n,u){return +(n*k).toFixed(2)+u;});}).join(', ');}
+var k=Math.min(d,slow?1:2)/d*0.9;window.__vslow=slow;window.__vsz=sz;window.__vk=k;
+document.write(P.map(function(p){return '<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="'+p[0]+'" imagesizes="'+sz(p[1],k)+'">';}).join(''));
+window.__vrel=function(){var a=document.querySelectorAll('img[data-eager][data-srcset]');for(var i=0;i<a.length;i++){var im=a[i],
+so=im.parentNode.querySelector('source'),z=sz(im.getAttribute('data-sizes'),k);[so,im].forEach(function(el){if(!el)return;
+el.setAttribute('sizes',z);el.setAttribute('srcset',el.getAttribute('data-srcset'));el.removeAttribute('data-srcset');});}};})`;
+const HEAD_SCRIPT = safeJs(HEAD_SCRIPT_RAW);
 // Photos shown so far in the body of the page being built (the menu and footer are rendered after, in layout()).
 let pageUsed = new Set();
 /** The first spot whose photo is not already on this page (falls back to the first). */
@@ -74,10 +93,12 @@ function picture(photo, label, { eager = false, sizes = '100vw', cls = '' } = {}
   const m = webPhoto(photo);
   if (!m) return null;
   const set = (ext) => m.widths.map((w) => `${u(`images/${m.name}-${w}.${ext}`)} ${w}w`).join(', ');
-  const attr = eager ? 'srcset' : 'data-srcset';
-  if (eager) pagePreloads.push(`<link rel="preload" as="image" type="image/avif" imagesrcset="${set('avif')}" imagesizes="${sizes}" fetchpriority="high">`);
-  const sz = eager ? ` sizes="${sizes}"` : '';
-  return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" ${attr}="${set('avif')}"${sz}><img ${attr}="${set('webp')}"${sz} data-w="${m.widths.join(',')}" width="${m.w}" height="${m.h}" alt="${esc(label)}" decoding="async"${eager ? ' fetchpriority="high" data-eager' : ' loading="lazy"'} data-photo-img></picture>`;
+  // Eager photos (the first screen) are held too, and released by the inline __vrel() call right after them with
+  // their sizes scaled for the screen: 2x at most, a 10% upscale allowed, 1x first on slow links (see HEAD_SCRIPT).
+  // Their preloads are written by the same head script, so the preload and the <img> pick the same file.
+  if (eager) pagePreloads.push([set('avif'), sizes]);
+  const sz = eager ? ` data-sizes="${sizes}"` : '';
+  return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" data-srcset="${set('avif')}"${sz}><img data-srcset="${set('webp')}"${sz} data-w="${m.widths.join(',')}" width="${m.w}" height="${m.h}" alt="${esc(label)}" decoding="async"${eager ? ' fetchpriority="high" data-eager' : ' loading="lazy"'} data-photo-img></picture>${eager ? '<script>__vrel()</script>' : ''}`;
 }
 /** The two buildings set back behind the centrepiece in the home hero. Transparent cut-outs built by
  *  tools/make-photos.py as photos 51 (51-hero-building-left.png) and 52 (52-hero-building-right.png);
@@ -185,6 +206,9 @@ function layout({ title, description, body, page = 'page', theme = 'light' }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- after the viewport (phones measure vw/vh against it) and before the stylesheet (an inline script after a
+     stylesheet waits for it, and so would the first-screen preloads) -->
+<script>${HEAD_SCRIPT}(${safeJs(JSON.stringify(pagePreloads.splice(0)))})</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
@@ -201,7 +225,7 @@ function layout({ title, description, body, page = 'page', theme = 'light' }) {
 <meta name="twitter:image" content="https://ltd-2005.github.io/valcourt/share.jpg">
 <meta name="theme-color" content="#ECEAE5">
 <link rel="icon" href="${u('favicon.svg')}" type="image/svg+xml">
-${pagePreloads.splice(0).join('\n')}${(pageUsed = new Set(), '')}
+${(pageUsed = new Set(), '')}
 <script type="module" src="/js/main.js"></script>
 </head>
 <body class="is-loading" data-page="${page}" data-base="${BASE}">

@@ -4,7 +4,8 @@
 
 const conn = navigator.connection || {};
 const saveData = !!conn.saveData || /(^|-)2g/.test(conn.effectiveType || '');
-export const slowNet = /[?&]slow\b/.test(location.search) || saveData || /3g/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 3);
+// the head script (HEAD_SCRIPT in scripts/generate.mjs) decides first, so the first-screen photos and the rest agree
+export const slowNet = typeof window.__vslow === 'boolean' ? window.__vslow : /[?&]slow\b/.test(location.search) || saveData || /3g/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 3);
 let dprCap = slowNet ? 1 : 2; // slow links get 1x first, then sharpen to 2x
 
 const HOLD = 'data-srcset';
@@ -116,6 +117,19 @@ export function initPhotos() {
   function sharpen() {
     if (sharpened || !slowNet || saveData || (devicePixelRatio || 1) <= 1) return;
     sharpened = true; dprCap = 2;
+    // the first-screen photos first: same sizes as the head script would give a fast link
+    const k2 = Math.min(devicePixelRatio || 1, 2) / (devicePixelRatio || 1) * 0.9;
+    const heads = window.__vsz ? [...document.querySelectorAll('img[data-eager][data-sizes]')] : [];
+    const stepHead = () => {
+      const i = heads.shift(); if (!i) return step();
+      const before = i.currentSrc, z = window.__vsz(i.dataset.sizes, k2), s = srcOf(i);
+      if (s) s.setAttribute('sizes', z); i.setAttribute('sizes', z);
+      // a new file fires load; the same file fires nothing, so move on after a short wait either way
+      let moved = false; const go = () => { if (!moved) { moved = true; setTimeout(stepHead, 30); } };
+      i.addEventListener('load', go, { once: true }); i.addEventListener('error', go, { once: true });
+      setTimeout(() => { if (i.currentSrc === before) go(); }, 400);
+      setTimeout(go, 6000);
+    };
     const mid = innerHeight / 2;
     const q = imgs.filter((i) => i._p).sort((a, b) => Math.abs(frameOf(a).getBoundingClientRect().top - mid) - Math.abs(frameOf(b).getBoundingClientRect().top - mid));
     const step = () => {
@@ -127,7 +141,7 @@ export function initPhotos() {
       const go = () => setTimeout(step, 30);
       i.addEventListener('load', go, { once: true }); i.addEventListener('error', go, { once: true });
     };
-    step();
+    stepHead();
   }
   // 5. a wider window may need bigger files
   let t;

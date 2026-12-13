@@ -42,17 +42,6 @@ export function initKinetic() {
       });
     });
   });
-  // big headings lean with scroll speed
-  const leaners = $$('.h-xl, .page-title, .marquee-sec');
-  if (reduced || !leaners.length) return;
-  let skew = 0;
-  gsap.ticker.add(() => {
-    const v = lenis ? lenis.velocity : 0;
-    const target = Math.max(-6, Math.min(6, v * 0.35));
-    skew += (target - skew) * 0.12;
-    if (Math.abs(skew) < 0.01 && Math.abs(target) < 0.01) return;
-    leaners.forEach((el) => { el.style.setProperty('--lean', `${skew.toFixed(2)}deg`); });
-  });
 }
 
 // Elements marked data-pointer="n" drift a few pixels away from the pointer (CSS translate, so it never fights GSAP transforms).

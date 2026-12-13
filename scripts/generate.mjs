@@ -189,6 +189,16 @@ function layout({ title, description, body, page = 'page', theme = 'light' }) {
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Domaine Valcourt">
+<meta property="og:image" content="https://ltd-2005.github.io/valcourt/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Domaine Valcourt: three Haussmann buildings under a blue sky, the word Valcourt along their rooftops">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="https://ltd-2005.github.io/valcourt/share.jpg">
 <meta name="theme-color" content="#ECEAE5">
 <link rel="icon" href="${u('favicon.svg')}" type="image/svg+xml">
 ${pagePreloads.splice(0).join('\n')}${(pageUsed = new Set(), '')}

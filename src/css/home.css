@@ -21,9 +21,9 @@
 
 .hero-title {
   position: absolute; left: 0; right: 0; top: 11vh; z-index: 1; margin: 0;
-  display: flex; justify-content: center; font-size: 19.5vw; line-height: 0.8; letter-spacing: -0.06em; color: #fbfaf7;
+  display: flex; justify-content: center; font-size: min(19.5vw, 31vh); line-height: 0.8; letter-spacing: -0.06em; color: #fbfaf7;
 }
-.hero-title span { display: block; }
+.hero-title span { display: block; position: relative; }
 /* the cut-out's base is cropped at an angle: its lowest 15% sits below the hero's bottom edge so the building reads as standing in the street */
 .hero-building { --bh: min(86vh, 85.2vw); position: absolute; left: 50%; bottom: calc(var(--bh) * -0.18); z-index: 3; height: 86vh; width: min(124vw, calc(86vh * 1.455)); transform: translateX(-50%); transform-origin: 50% 100%; }
 /* two buildings set further back on either side, partly hidden by the centrepiece; bases tucked under the edge like it */

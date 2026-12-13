@@ -83,7 +83,7 @@ function picture(photo, label, { eager = false, sizes = '100vw', cls = '' } = {}
  *  tools/make-photos.py as photos 51 (51-hero-building-left.png) and 52 (52-hero-building-right.png);
  *  they sit outside the 50 site photos. A drawn facade stands in until the files are added. */
 const heroSide = (side, n, label) => {
-  const pic = picture({ n, slug: `hero-building-${side}` }, label, { eager: true, sizes: '(max-width: 900px) 120vw, min(66vw, 92vh)' });
+  const pic = picture({ n, slug: `hero-building-${side}` }, label, { eager: true, sizes: '(max-width: 900px) 42vh, min(59vh, 46vw)' });
   return `<div class="hero-side hero-side-${side}${pic ? '' : ' is-drawn'}" data-hero-side="${side}">${pic || buildingSVG(6, `${label} (placeholder drawing until the cut-out is added)`)}</div>`;
 };
 const tint = (photo) => { const m = webPhoto(photo); return m ? `background-color:${m.color};background-image:url(${m.lqip});` : ''; };

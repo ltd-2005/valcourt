@@ -208,6 +208,9 @@ function layout({ title, description, body, page = 'page', theme = 'light' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- after the viewport (phones measure vw/vh against it) and before the stylesheet (an inline script after a
      stylesheet waits for it, and so would the first-screen preloads) -->
+<!-- arriving through the cream page wipe: keep the page covered by the wipe from the very first paint, and never show
+     the black welcome screen (main.js turns it on with html.js before it can tell that this visit came from a link) -->
+<script>try{if(sessionStorage.getItem('valcourt-transition')){var h=document.documentElement;h.className+=' from-t';setTimeout(function(){h.classList.remove('from-t')},8000)}}catch(e){}</script>
 <script>${HEAD_SCRIPT}(${safeJs(JSON.stringify(pagePreloads.splice(0)))})</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">

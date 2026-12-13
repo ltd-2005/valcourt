@@ -74,6 +74,10 @@ html.is-loaded:not(.no-motion) .nl-line { animation: nl-line 0.9s var(--ease) ba
 .loader-bar i { position: absolute; inset: 0; background: var(--bg); transform: scaleX(0); transform-origin: left; }
 html:not(.js) .loader { display: none; }
 .transition { position: fixed; inset: 0; z-index: 90; background: #f6f5f2; transform: translateY(100%); pointer-events: none; }
+/* page reached through the wipe: covered from the first paint until pageIntro lifts the panel */
+html.from-t { background: #f6f5f2; }
+html.from-t .loader { display: none; }
+html.from-t .transition { transform: translateY(0); }
 .cursor { position: fixed; left: 0; top: 0; z-index: 80; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 14px; pointer-events: none; transform: scale(0); }
 .scrollbar { position: fixed; right: 3px; top: 0; bottom: 0; width: 3px; z-index: 70; pointer-events: none; }
 .scrollbar i { position: absolute; left: 0; right: 0; top: 0; height: 60px; border-radius: 3px; background: var(--ink); opacity: 0; transition: opacity 0.4s; mix-blend-mode: difference; filter: invert(1); }

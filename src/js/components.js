@@ -84,26 +84,9 @@ function heroSkyline(hero) {
   window.addEventListener('resize', debounce(place, 150));
 }
 
-// The cloud film plays muted and looped; it stays a still (its first frame) for reduced motion and Save-Data,
-// and pauses while the hero is off screen.
-function heroSkyVideo(hero) {
-  const v = $('[data-sky-video]', hero);
-  if (!v) return;
-  const c = navigator.connection || {};
-  if (reduced || c.saveData) { v.preload = 'none'; v.classList.add('is-playing'); return; }
-  v.muted = true;
-  // half speed: the clouds drift slowly; the loop stays seamless because the whole file plays slower
-  v.defaultPlaybackRate = 0.5; v.playbackRate = 0.5;
-  v.addEventListener('play', () => { v.playbackRate = 0.5; });
-  v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
-  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : v.pause()))).observe(hero);
-  document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : play()));
-}
-
 export function initHero() {
   const hero = $('[data-hero]');
-  if (hero) { heroSkyline(hero); heroSkyVideo(hero); }
+  if (hero) heroSkyline(hero);
   if (!hero || reduced) return;
   const title = $('.hero-title', hero), building = $('.hero-building', hero), left = $('.hero-side-left', hero), right = $('.hero-side-right', hero), sub = $('.hero-sub', hero), facts = $('.hero-facts', hero), shade = $('.hero-shade', hero);
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });

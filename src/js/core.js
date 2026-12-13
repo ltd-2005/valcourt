@@ -160,7 +160,13 @@ export function initCovers() {
     prev.style.position = prev.style.position || 'relative';
     prev.appendChild(dim);
     const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top bottom', end: 'top top', scrub: true } });
-    tl.to(prev, { y: () => window.innerHeight * 0.55, ease: 'none' }, 0).to(dim, { opacity: 0.55, ease: 'none' }, 0);
+    // A section with a pinned panel inside (the gardens gallery) must not be transformed itself: a transform on an
+    // ancestor turns the panel's position: fixed into "fixed to that ancestor", and for a frame or two at the end of
+    // the pin the panel jumped a full screen up, leaving the page blank. The panel itself is ScrollTrigger's to move,
+    // so its children carry the drift instead.
+    const pin = prev.querySelector('.hg-pin');
+    const target = pin ? [...pin.children] : prev;
+    tl.to(target, { y: () => window.innerHeight * 0.55, ease: 'none' }, 0).to(dim, { opacity: 0.55, ease: 'none' }, 0);
   });
 }
 

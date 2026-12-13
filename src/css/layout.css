@@ -13,11 +13,25 @@
 .menu-open .site-header { color: var(--bg); transform: none; }
 .logo-mark { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.05em; }
 .header-nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 22px; font-size: 15px; transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
-.header-nav a { position: relative; overflow: hidden; display: block; height: 1.3em; }
-.header-nav a::before { content: attr(data-text); position: absolute; top: 100%; left: 0; }
-.header-nav a span, .header-nav a { transition: color 0.3s; }
-.header-nav:hover a { opacity: 0.45; }
-.header-nav a:hover { opacity: 1; }
+/* nav links: letters drop in one after another on load, roll on hover (a second copy rises from below
+   in a quick colour dissolve), a hairline draws in under the link, and the current section keeps its line */
+.header-nav a { position: relative; display: block; padding: 6px 1px 7px; opacity: 0.86; transition: opacity 0.3s; }
+.nl-t { display: block; overflow: hidden; height: 1.3em; line-height: 1.3em; }
+.nl-c { display: inline-block; white-space: pre; color: currentColor; text-shadow: 0 1.3em 0 var(--nl-roll, currentColor); transition: transform 0.6s var(--ease) calc(var(--i) * 16ms), color 0.25s; }
+.nl-line { position: absolute; left: 1px; right: 1px; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.55s var(--ease); }
+.header-nav:hover a { opacity: 0.42; }
+.header-nav a:hover, .header-nav a:focus-visible, .header-nav a.is-current { opacity: 1; }
+.header-nav a:hover .nl-c, .header-nav a:focus-visible .nl-c { transform: translateY(-1.3em); color: transparent; }
+.header-nav a:hover .nl-line, .header-nav a:focus-visible .nl-line, .header-nav a.is-current .nl-line { transform: scaleX(1); transform-origin: left; }
+.header-nav a.is-current .nl-line { height: 2px; bottom: 1px; }
+.header-nav a.is-current .nl-c { font-weight: 600; }
+.site-header { --nl-roll: var(--ink); }
+.site-header.is-dark, .menu-open .site-header { --nl-roll: #f6f3ec; }
+html.js:not(.is-loaded):not(.no-motion) .nl-c { transform: translateY(110%); }
+html.is-loaded:not(.no-motion) .nl-c { animation: nl-in 0.9s var(--ease) backwards; animation-delay: calc(0.2s + var(--li) * 70ms + var(--i) * 14ms); }
+html.is-loaded:not(.no-motion) .nl-line { animation: nl-line 0.9s var(--ease) backwards; animation-delay: calc(0.45s + var(--li) * 70ms); }
+@keyframes nl-in { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes nl-line { from { transform: scaleX(0); transform-origin: left; } }
 .header-actions { display: flex; gap: 8px; align-items: center; }
 .site-header .pill-cta { --btn-bg: var(--ink); --btn-fg: var(--bg); --btn-bg-h: #3a3936; --btn-fg-h: var(--bg); --btn-sh: #000; height: 36px; font-size: 14px; }
 .site-header.is-dark .pill-cta, .menu-open .pill-cta { --btn-bg: var(--bg); --btn-fg: var(--ink); --btn-bg-h: #fbfaf7; --btn-fg-h: var(--ink); --btn-sh: #000; }

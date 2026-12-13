@@ -50,6 +50,13 @@ blockquote, figure { margin: 0; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); padding-inline: var(--m); }
+/* emphasis in copy: bold key words, or bold in the brass accent. Never italic. */
+:root { --accent: #8c5a2b; }
+[data-theme='dark'] { --accent: #d9a86a; }
+b.em { font-weight: 600; font-style: normal; color: var(--ink); }
+[data-theme='dark'] b.em { color: var(--bg); }
+b.em.em-c, [data-theme='dark'] b.em.em-c { color: var(--accent); }
+h1 b.em, h2 b.em, h3 b.em, .h-xl b.em, .h-lg b.em, .h-md b.em, blockquote b.em { font-weight: 760; }
 .muted { color: var(--mid); }
 [data-theme='dark'] .muted { color: rgba(236, 234, 229, 0.55); }
 

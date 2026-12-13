@@ -40,19 +40,32 @@ export function splitLines(el) {
   if (!store.has(el)) store.set(el, el.innerHTML);
   else el.innerHTML = store.get(el);
   const units = [];
+  // a word that touches the unit before it (no space between), like the full stop after an emphasised word
+  const glued = (n) => { const p = n.previousSibling; return !!p && p.nodeType === 1 && p.tagName !== 'BR'; };
   const walk = (node) => {
     [...node.childNodes].forEach((n) => {
       if (n.nodeType === 3) {
         const parts = n.textContent.split(/(\s+)/);
         const frag = document.createDocumentFragment();
+        let first = glued(n);
         parts.forEach((p) => {
           if (!p) return;
-          if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(' '));
-          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = p; s.style.display = 'inline-block'; frag.appendChild(s); units.push(s); }
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); first = false; }
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = p; s.style.display = 'inline-block'; if (first) s.dataset.glue = '1'; first = false; frag.appendChild(s); units.push(s); }
         });
         n.replaceWith(frag);
       } else if (n.nodeType === 1 && n.tagName === 'BR') {
         units.push(n);
+      } else if (n.nodeType === 1 && n.classList.contains('em')) {
+        // emphasised phrases are split word by word too, so they wrap and reveal with their own line
+        const frag = document.createDocumentFragment();
+        let first = glued(n);
+        n.textContent.split(/(\s+)/).forEach((p) => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); first = false; }
+          else { const s = n.cloneNode(false); s.classList.add('w'); s.textContent = p; s.style.display = 'inline-block'; if (first) s.dataset.glue = '1'; first = false; frag.appendChild(s); units.push(s); }
+        });
+        n.replaceWith(frag);
       } else if (n.nodeType === 1) {
         units.push(n);
       }
@@ -74,7 +87,7 @@ export function splitLines(el) {
   lines.forEach((line) => {
     const l = document.createElement('span'); l.className = 'line';
     const inner = document.createElement('span'); inner.className = 'line-inner';
-    line.forEach((u, i) => { inner.appendChild(u); if (i < line.length - 1) inner.appendChild(document.createTextNode(' ')); });
+    line.forEach((u, i) => { if (i > 0 && !(u.dataset && u.dataset.glue)) inner.appendChild(document.createTextNode(' ')); inner.appendChild(u); });
     l.appendChild(inner); el.appendChild(l);
   });
   el.classList.add('is-split');
@@ -155,6 +168,12 @@ export function initCovers() {
 export function initHeader() {
   const header = $('[data-header]');
   if (!header) return;
+  // the section you are in keeps its underline
+  const here = location.pathname;
+  $$('[data-nav-link]', header).forEach((a) => {
+    const p = new URL(a.href, location.href).pathname;
+    if (here.startsWith(p)) { a.classList.add('is-current'); a.setAttribute('aria-current', 'page'); }
+  });
   let lastY = 0;
   const probe = () => {
     const y = window.scrollY;

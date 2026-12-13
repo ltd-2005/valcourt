@@ -1,5 +1,7 @@
 import '@fontsource-variable/inter-tight';
 import '@fontsource-variable/instrument-sans';
+// static Inter Tight Bold for outlined words: its outlines have no overlapping contours, unlike the variable font's
+import '@fontsource/inter-tight/700.css';
 import '../css/base.css';
 import '../css/layout.css';
 import '../css/home.css';
@@ -12,7 +14,7 @@ import {
 } from './core.js';
 import {
   heroIntro, initHero, initShrink, initBuildingIndex, initResidences, initHGallery, initAccordion, initLife,
-  initNumbers, initEstateMap, initFloatCards, initTilt, initRails, initPeople, initTestimonials, initQuartier, initMisc,
+  initNumbers, initEstateMap, initServices, initFloatCards, initTilt, initRails, initPeople, initTestimonials, initQuartier, initMisc,
 } from './components.js';
 import { initHalftone, initKinetic, initPointerParallax, initGhosts } from './fx.js';
 import { initPhotos, criticalPhotos, registerPhotoCache } from './photos.js';
@@ -54,6 +56,7 @@ async function start() {
   initPeople();
   initTestimonials();
   initQuartier();
+  initServices();
   initMarquees();
   initMagnetic();
   initPointerParallax();

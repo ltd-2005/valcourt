@@ -3,7 +3,7 @@ import { gsap, ScrollTrigger, $, $$, reduced, finePointer, lenis, onVisible } fr
 
 // Photos start as a coarse halftone screen and develop as they come into view.
 export function initHalftone() {
-  const frames = $$('.media').filter((m) => !m.closest('.hero, .mq-pill, .inline-media, .ft-window'));
+  const frames = $$('.media').filter((m) => !m.closest('.hero, .mq-pill, .inline-media, .ft-window, .hgallery, .svc-stage'));
   frames.forEach((m) => m.classList.add('has-dots'));
   if (reduced) { frames.forEach((m) => m.classList.add('is-dev')); return; }
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -64,6 +64,15 @@ export function initPointerParallax() {
 
 // Huge outlined words behind sections, moving slower than the page.
 export function initGhosts() {
+  // the words sit behind the content, so the host section watches the pointer and fills the letter under it
+  if (finePointer) $$('[data-ghost]').forEach((g) => {
+    const host = g.parentElement, letters = $$('.gl', g);
+    letters.forEach((l) => l.addEventListener('animationend', () => l.classList.toggle('is-fill', false)));
+    host.addEventListener('pointermove', (e) => {
+      const hit = letters.find((l) => { const r = l.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+      if (hit && !hit.classList.contains('is-fill')) hit.classList.add('is-fill');
+    }, { passive: true });
+  });
   if (reduced) return;
   $$('[data-ghost]').forEach((g) => {
     const host = g.parentElement;

@@ -159,9 +159,7 @@ export function initHeader() {
   const probe = () => {
     const y = window.scrollY;
     const vh = window.innerHeight;
-    header.classList.toggle('is-compact', y > vh * 0.5);
-    if (!document.body.classList.contains('menu-open')) header.classList.toggle('is-hidden', y > vh * 1.2 && y > lastY + 2);
-    if (y < lastY - 2) header.classList.remove('is-hidden');
+    header.classList.toggle('is-compact', y > 40);
     lastY = y;
     // theme under the header
     header.style.pointerEvents = 'none';
@@ -190,8 +188,9 @@ export function initMenu() {
   let open = false;
   const tl = gsap.timeline({ paused: true })
     .set(menu, { visibility: 'visible' })
-    .fromTo(bg, { yPercent: -101 }, { yPercent: 0, duration: 0.9, ease: 'expo.inOut' })
-    .fromTo(links, { yPercent: 105, filter: 'blur(6px)' }, { yPercent: 0, filter: 'blur(0px)', duration: 1, ease: EASE, stagger: 0.05 }, '-=0.35')
+    // y: 0 matters: GSAP otherwise reads the CSS translateY(-101%) as a pixel offset and the panel never arrives
+    .fromTo(bg, { y: 0, yPercent: -101 }, { y: 0, yPercent: 0, duration: 0.9, ease: 'expo.inOut' })
+    .fromTo(links, { y: 0, yPercent: 105 }, { y: 0, yPercent: 0, duration: 1, ease: EASE, stagger: 0.05 }, '-=0.35')
     .fromTo([contact, foot], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: EASE }, '-=0.8');
   const toggle = (state = !open) => {
     open = state;

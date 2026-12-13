@@ -5,7 +5,7 @@ usage: python3 tools/make-photos.py <folder with cleaned originals> [photo numbe
 Each original <n>-<slug>.png becomes public/images/<n>-<slug>-<width>.avif and .webp
 at several widths (never wider than the original). Quality is chosen per photo:
 the lowest quality whose SSIM against a Lanczos resize of the original is >= 0.965
-(AVIF q58..90 step 4, WebP q78..95 step 3; photos 1 and 2 start at q70 / q86), measured at the largest width.
+(AVIF q58..90 step 4, WebP q78..95 step 3; the hero cut-outs 1, 51, 52 and the sky 2 start at q70 / q86), measured at the largest width.
 Writes scripts/photos.json with the widths, size, average colour and a tiny
 blurred preview for each photo, which scripts/generate.mjs reads.
 
@@ -79,7 +79,7 @@ def build(path):
     ws = widths_for(W, H)
     out = {'n': n, 'name': name, 'w': W, 'h': H, 'widths': ws, 'alpha': im.mode == 'RGBA', 'q': {}, 'ssim': {}, 'kb': {}}
     for ext in ('avif', 'webp'):
-        q, s = pick_quality(im, ext, hero=n in (1, 2))
+        q, s = pick_quality(im, ext, hero=n in (1, 2, 51, 52))
         out['q'][ext], out['ssim'][ext] = q, round(s, 4)
         for w in ws:
             r = im if w == W else im.resize((w, round(H * w / W)), Image.LANCZOS)

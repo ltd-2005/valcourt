@@ -229,7 +229,7 @@ export function initMenu() {
 }
 
 // ------------------------------------------------------------ page transitions and loader
-const TKEY = 'valcourt-transition', LKEY = 'valcourt-seen';
+const TKEY = 'valcourt-transition';
 const store_ = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* blocked */ } }, del: (k) => { try { sessionStorage.removeItem(k); } catch (e) { /* blocked */ } } };
 export function pageIntro(onReady, critical = Promise.resolve()) {
   const panel = $('[data-transition]');
@@ -246,16 +246,17 @@ export function pageIntro(onReady, critical = Promise.resolve()) {
     critical.then(() => gsap.to(panel, { y: 0, yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05, onStart: done }));
     return;
   }
-  if (!store_.get(LKEY) && loader) {
-    store_.set(LKEY, '1');
+  // the welcome screen plays on every fresh load and reload (links inside the site use the panel above instead)
+  if (loader) {
     const letters = $$('.loader-word span', loader), bar = $('.loader-bar i', loader);
-    // letters rise and the bar fills while the first-screen photos load; it leaves once they are in (2.6 s at most)
+    // the word rises into place letter by letter and the bar fills while the first-screen photos load;
+    // once both are done (2.6 s at most for the photos) the word lifts away and the screen opens upward
     const out = gsap.timeline({ paused: true, onComplete: () => loader.remove() })
-      .to(letters, { yPercent: -210, duration: 0.8, ease: 'expo.in', stagger: 0.03 })
-      .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut', onStart: done }, '-=0.35');
+      .to(letters, { y: 0, yPercent: -110, duration: 0.7, ease: 'expo.in', stagger: 0.03 }, 0.35)
+      .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut', onStart: done }, '-=0.3');
     const intro = gsap.timeline()
-      .to(letters, { yPercent: -105, y: 0, duration: 1.1, ease: EASE, stagger: 0.05, startAt: { yPercent: 105 } })
-      .to(bar, { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, 0.1);
+      .fromTo(letters, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 1.2, ease: EASE, stagger: 0.06 })
+      .to(bar, { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0.1);
     Promise.all([critical, new Promise((r) => intro.eventCallback('onComplete', r))]).then(() => out.play());
     return;
   }

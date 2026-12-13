@@ -92,6 +92,9 @@ function heroSkyVideo(hero) {
   const c = navigator.connection || {};
   if (reduced || c.saveData) { v.preload = 'none'; v.classList.add('is-playing'); return; }
   v.muted = true;
+  // half speed: the clouds drift slowly; the loop stays seamless because the whole file plays slower
+  v.defaultPlaybackRate = 0.5; v.playbackRate = 0.5;
+  v.addEventListener('play', () => { v.playbackRate = 0.5; });
   v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
   const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : v.pause()))).observe(hero);

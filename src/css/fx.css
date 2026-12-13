@@ -44,10 +44,14 @@ body::after {
 a:hover > .media.has-dots.is-dev::before, a:hover .rcard-media .media.has-dots.is-dev::before, .love:hover .media.has-dots::before { --dot: 0.9px; opacity: 0.5; visibility: visible; transition: --dot 0.5s, opacity 0.5s, visibility 0s; }
 
 /* ------------------------------------------------------------ ghost words behind sections */
-.ghost { position: absolute; left: -2vw; top: 4vh; z-index: -1; pointer-events: none; font-family: var(--display); font-size: clamp(120px, 26vw, 460px); line-height: 0.8; letter-spacing: -0.06em; font-variation-settings: 'wght' 700; color: transparent; -webkit-text-stroke: 1px rgba(22, 22, 22, 0.13); white-space: nowrap; }
+.ghost { position: absolute; left: -2vw; top: 4vh; z-index: -1; pointer-events: none; font-family: 'Inter Tight', var(--display); font-weight: 700; font-size: clamp(120px, 26vw, 460px); line-height: 0.8; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px rgba(22, 22, 22, 0.13); --ghost-fill: rgba(22, 22, 22, 0.88); white-space: nowrap; }
 .ghost > span { display: block; }
 .ghost-right { left: auto; right: -2vw; }
-[data-theme='dark'] .ghost { -webkit-text-stroke-color: rgba(236, 234, 229, 0.12); }
+[data-theme='dark'] .ghost { -webkit-text-stroke-color: rgba(236, 234, 229, 0.12); --ghost-fill: rgba(236, 234, 229, 0.9); }
+/* pointing at a letter fills it for a moment, then it fades back to outline */
+.ghost .gl { display: inline-block; }
+.ghost .gl.is-fill { animation: ghost-fill 1.2s cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes ghost-fill { 0% { color: transparent; } 14% { color: var(--ghost-fill); } 100% { color: transparent; } }
 .page-head, .numbers, .estate-map, .stories-sec, .visit-sec { position: relative; isolation: isolate; overflow: clip; }
 .page-head .ghost { top: auto; bottom: -4vh; left: auto; right: -3vw; }
 

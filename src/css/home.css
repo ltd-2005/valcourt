@@ -83,10 +83,14 @@
 .bi-label { position: absolute; inset: 0; display: grid; grid-template-columns: 4fr 2fr 4fr 2fr; align-items: end; gap: var(--g); opacity: 0; transform: translateY(12px); transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); pointer-events: none; }
 .bi-label.is-active { opacity: 1; transform: none; pointer-events: auto; }
 .bi-name { font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
-.bi-label .tag { justify-self: start; }
+.bi-label .tag { justify-self: start; background: var(--bg-2); }
 .bi-count { grid-column: 4; justify-self: end; font-size: 15px; }
+/* the labels sit on solid chips so a photo passing under the rule never makes them unreadable */
+.bi-name, .bi-count { justify-self: start; background: var(--bg); padding: 3px 8px 4px; margin-left: -8px; border-radius: 4px; }
+.bi-count { justify-self: end; margin: 0 -8px 0 0; }
+.bi-line { z-index: -1; }
 .bi-items { position: relative; }
-.bi-item { position: relative; height: 120vh; }
+.bi-item { position: relative; height: 105vh; }
 .bi-img { position: absolute; display: block; transition: filter 0.6s var(--ease); }
 .bi-img .media { transition: transform 1s var(--ease); }
 .bi-img:hover .media { transform: scale(0.97); }
@@ -301,17 +305,41 @@
 
 /* ------------------------------------------------------------ services + floating card */
 .services-sec { padding-block: 14vh 18vh; position: relative; }
+.svc-wrap { align-items: start; }
 .svc-title { grid-column: 1 / 10; margin-bottom: 8vh; }
-.scards { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--g); perspective: 1200px; }
-.scard { position: relative; display: flex; flex-direction: column; min-height: 400px; padding: 22px; background: var(--bg-2); border-radius: 6px; transform-style: preserve-3d; transition: background 0.5s var(--ease); will-change: transform; }
-.scard:hover { background: var(--ink); color: var(--bg); }
-.scard-stat { font-family: var(--display); font-weight: 500; font-size: clamp(54px, 5vw, 86px); letter-spacing: -0.05em; line-height: 0.9; }
-.scard-statlabel { font-size: 14px; margin-top: 8px; }
-.scard:hover .scard-statlabel { color: rgba(236, 234, 229, 0.6); }
-.scard h3 { margin-top: auto; font-size: 24px; font-weight: 600; }
-.scard p { font-size: 15px; margin: 12px 0 0; }
-.scard-go { position: absolute; right: 20px; top: 22px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; opacity: 0.4; transition: opacity 0.4s, transform 0.6s var(--ease); }
-.scard:hover .scard-go { opacity: 1; transform: rotate(45deg); }
+/* photo window: the active service's photo wipes up over the last, its figure rises out of a mask */
+.svc-stage { grid-column: 1 / 6; position: sticky; top: calc(var(--header) + 4vh); aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: var(--bg-2); }
+.svc-shot { position: absolute; inset: 0; clip-path: inset(100% 0% 0% 0%); transition: clip-path 0.9s var(--ease); }
+.svc-shot.is-active { clip-path: inset(0% 0% 0% 0%); z-index: 2; }
+.svc-shot .media { height: 100%; aspect-ratio: auto; }
+.svc-shot .media.has-dots::before { display: none; }
+.svc-bigs { position: absolute; left: 22px; right: 22px; bottom: 18px; z-index: 3; height: clamp(70px, 8vw, 132px); color: #fff; pointer-events: none; }
+.svc-big { position: absolute; inset: 0; overflow: hidden; font-family: var(--display); font-weight: 500; font-size: clamp(64px, 7.4vw, 124px); line-height: 1; letter-spacing: -0.05em; }
+.svc-big span { display: block; transform: translateY(105%); transition: transform 0.8s var(--ease); }
+.svc-big.is-active span { transform: none; transition-delay: 0.12s; }
+/* the list */
+.svc-list { grid-column: 7 / 13; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.svc-list li { border-bottom: 1px solid var(--line); }
+.svc-row { position: relative; isolation: isolate; display: grid; grid-template-columns: 44px 1fr auto; column-gap: 18px; row-gap: 12px; padding: 28px 18px 26px; color: var(--ink); transition: color 0.3s var(--ease); }
+.svc-row::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 5px; background: var(--ink); clip-path: inset(100% 0% 0% 0% round 5px); transition: clip-path 0.55s var(--ease); }
+.svc-row.is-active { color: var(--bg); }
+.svc-row.is-active::before { clip-path: inset(0% 0% 0% 0% round 5px); }
+.svc-n { font-size: 14px; padding-top: 0.55em; opacity: 0.55; font-variant-numeric: tabular-nums; }
+.svc-name { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.1vw, 52px); line-height: 1; letter-spacing: -0.035em; }
+.svc-stat { justify-self: end; text-align: right; font-size: 14px; line-height: 1.35; padding-top: 0.2em; opacity: 0.7; }
+.svc-stat b { display: block; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
+.svc-lead { grid-column: 2 / 3; max-width: 46ch; font-size: 16px; line-height: 1.45; opacity: 0.55; transition: opacity 0.3s; }
+.svc-row.is-active .svc-lead, .svc-row.is-active .svc-stat { opacity: 0.85; }
+.svc-go { grid-column: 3; grid-row: 2; justify-self: end; align-self: end; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 5px; border: 1px solid currentColor; opacity: 0; transform: translateY(6px); transition: opacity 0.3s, transform 0.5s var(--ease); }
+.svc-row.is-active .svc-go { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+  .svc-stage { grid-column: 1 / -1; position: sticky; top: calc(var(--header) + 8px); aspect-ratio: 16 / 10; margin-bottom: 18px; z-index: 2; }
+  .svc-list { grid-column: 1 / -1; }
+  .svc-row { grid-template-columns: 30px 1fr; }
+  .svc-stat { grid-column: 2; justify-self: start; text-align: left; }
+  .svc-lead { grid-column: 2; }
+  .svc-go { display: none; }
+}
 
 .float-card { position: fixed; right: calc(var(--m) + 8px); bottom: 18px; z-index: 35; width: 220px; background: #f6f5f2; border: 1px solid var(--ink); border-radius: 6px; padding: 6px; color: var(--ink); box-shadow: 4px 4px 0 0 var(--ink); transform: translateY(150%); transition: transform 0.8s var(--ease); }
 .float-card.is-shown { transform: none; }

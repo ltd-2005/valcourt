@@ -9,7 +9,6 @@ export function heroIntro() {
   gsap.set(building, { xPercent: -50, x: 0 });
   if (reduced) return;
   gsap.timeline()
-    .fromTo(sky, { scale: 1.18 }, { scale: 1, duration: 2.4, ease: EASE }, 0)
     .fromTo(letters, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, ease: EASE, stagger: 0.06 }, 0.1)
     .fromTo(building, { yPercent: 18 }, { yPercent: 0, duration: 2, ease: EASE }, 0.25)
     .fromTo($$('.hero-sub, .hero-facts .fact', hero), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.07 }, 0.9);
@@ -20,14 +19,14 @@ export function initHero() {
   if (!hero || reduced) return;
   const title = $('.hero-title', hero), building = $('.hero-building', hero), sky = $('.hero-sky', hero), sub = $('.hero-sub', hero), facts = $('.hero-facts', hero), shade = $('.hero-shade', hero);
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
-  tl.to(sky, { yPercent: 10, ease: 'none' }, 0)
-    .to(title, { y: () => window.innerHeight * 0.2, scale: 0.92, ease: 'none' }, 0)
+  // the sky stays perfectly still: no zoom, scroll drift or pointer parallax
+  tl.to(title, { y: () => window.innerHeight * 0.2, scale: 0.92, ease: 'none' }, 0)
     .to(building, { scale: 1.08, ease: 'none' }, 0) // grows from its base, so the hidden base never rises into view
     .to([sub, facts], { opacity: 0, y: -40, ease: 'none', duration: 0.1 }, 0)
     .to($('.hero-dim', hero), { opacity: 0.58, ease: 'power1.in' }, 0);
   $$('.hero-scroll [data-split]', hero).forEach((p) => ScrollTrigger.create({ trigger: p, start: 'top 85%', once: true, onEnter: () => revealLines(p) }));
   if (!finePointer) return;
-  const layers = [[sky, 12], [title, 24], [building, 46]].map(([el, d]) => ({ x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), r: gsap.quickTo(el, 'rotationY', { duration: 1.4, ease: 'power3' }), d }));
+  const layers = [[title, 24], [building, 46]].map(([el, d]) => ({ x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), r: gsap.quickTo(el, 'rotationY', { duration: 1.4, ease: 'power3' }), d }));
   hero.addEventListener('pointermove', (e) => {
     const nx = e.clientX / window.innerWidth - 0.5;
     layers.forEach((l) => { l.x(-nx * l.d); });
@@ -59,8 +58,11 @@ export function initBuildingIndex() {
     gsap.to(fill, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: $('.bi-items', sec), start: 'top 50%', end: 'bottom 50%', scrub: true } });
     $$('.bi-img', sec).forEach((img, k) => {
       const speed = [-120, 80, -40, 140, -90, 50][k % 6];
-      gsap.fromTo(img, { y: speed * -0.5, clipPath: 'inset(100% 0 0 0)' }, { y: speed * 0.5, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
-      ScrollTrigger.create({ trigger: img, start: 'top 92%', once: true, onEnter: () => gsap.to(img, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }) });
+      // the scrubbed drift moves y only; the clip reveal is its own one-off tween (the two used to fight over clip-path,
+      // which left some photos, Les Ateliers' among them, clipped shut)
+      gsap.set(img, { clipPath: 'inset(100% 0% 0% 0%)' });
+      gsap.fromTo(img, { y: speed * -0.5 }, { y: speed * 0.5, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
+      ScrollTrigger.create({ trigger: img, start: 'top 92%', once: true, onEnter: () => gsap.to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }) });
     });
   });
 }
@@ -122,10 +124,11 @@ export function initHGallery() {
     if (reduced || window.innerWidth < 700) { track.style.overflowX = 'auto'; track.style.width = 'auto'; return; }
     const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
     const tween = gsap.to(track, { x: () => -dist(), ease: 'none' });
-    ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + dist(), pin, scrub: 1, animation: tween, invalidateOnRefresh: true, onUpdate: (s) => gsap.set(fill, { scaleX: s.progress }) });
+    ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + dist(), pin, scrub: 0.6, anticipatePin: 1, animation: tween, invalidateOnRefresh: true, onUpdate: (s) => gsap.set(fill, { scaleX: s.progress }) });
     // scroll-linked entrance: as the section climbs into view the cards rise and unveil one after another,
     // finishing as the section pins, so nothing pops in at a fixed moment
-    const intro = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top top', scrub: 0.8 } });
+    // it ends well before the pin engages and follows the scroll closely, so nothing is still moving when the section locks
+    const intro = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 100%', end: 'top 25%', scrub: 0.4 } });
     intro.fromTo(cards, { yPercent: 28, clipPath: 'inset(100% 0% 0% 0% round 6px)' }, { yPercent: 0, clipPath: 'inset(0% 0% 0% 0% round 6px)', ease: 'power2.out', stagger: 0.12, duration: 1 }, 0)
       .fromTo($('.hg-head p', sec), { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.8 }, 0.1)
       .fromTo($('.hg-progress', sec), { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, ease: 'power2.out', duration: 1 }, 0.3);
@@ -382,4 +385,20 @@ export function initMisc() {
 export function introReveal() {
   const first = $$('[data-split]').filter((el) => el.getBoundingClientRect().top < window.innerHeight && !el.closest('.hero-scroll'));
   first.forEach((el, i) => revealLines(el, 0.15 + i * 0.12));
+}
+
+// ------------------------------------------------------------ services index: the row under the pointer (or, on touch, at mid-screen) takes the photo window
+export function initServices() {
+  $$('[data-services]').forEach((sec) => {
+    const rows = $$('[data-svc-row]', sec), shots = $$('[data-svc-shot]', sec), bigs = $$('[data-svc-big]', sec);
+    let cur = 0;
+    const set = (i) => {
+      if (i === cur) return; cur = i;
+      rows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+      shots.forEach((r, k) => r.classList.toggle('is-active', k === i));
+      bigs.forEach((r, k) => r.classList.toggle('is-active', k === i));
+    };
+    rows.forEach((r, i) => { r.addEventListener('pointerenter', () => set(i)); r.addEventListener('focus', () => set(i)); });
+    if (!finePointer) rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 60%', end: 'bottom 60%', onToggle: (st) => st.isActive && set(i) }));
+  });
 }

@@ -44,7 +44,7 @@ const ALIAS = {
 };
 function spotOf(id) {
   const m = id.match(/^garden-(.+)-season-(\d)$/);
-  if (m) return ['season-spring', `garden-${m[1]}-1`, 'season-autumn', 'season-winter'][+m[2] - 1];
+  if (m) return ['season-spring', `garden-${m[1]}-2`, 'season-autumn', 'season-winter'][+m[2] - 1];
   const s = ALIAS[id] || id;
   if (!SPOTS[s]) throw new Error(`Unknown photo spot: ${id}`);
   return s;
@@ -62,6 +62,11 @@ const webPhoto = (photo) => {
   return m && m.name.replace(/^\d+-/, '') === photo.slug && m.widths.every((w) => fs.existsSync(path.join(IMG_DIR, `${m.name}-${w}.webp`))) ? m : null;
 };
 let pagePreloads = [];
+// Photos shown so far in the body of the page being built (the menu and footer are rendered after, in layout()).
+let pageUsed = new Set();
+/** The first spot whose photo is not already on this page (falls back to the first). */
+const known = (id) => { try { return !!spotOf(id); } catch (e) { return false; } };
+const fresh = (ids, also = []) => ids.find((id) => id && known(id) && !pageUsed.has(photoN(id)) && !also.includes(photoN(id))) || ids[0];
 
 /** <picture> for one photo. Below-the-fold photos ship their srcset held in data-srcset;
  *  src/js/photos.js starts them in order (first screen first) with measured sizes. */
@@ -80,6 +85,7 @@ const tint = (photo) => { const m = webPhoto(photo); return m ? `background-colo
 function media(id, label, { ratio = '4/5', cls = '', speed = 0.12, attrs = '', eager = false, sizes } = {}) {
   const spot = spotOf(id), photo = photoOf(spot);
   findImage(id);
+  pageUsed.add(photo.n);
   const m = webPhoto(photo);
   const cover = m ? `max(100vw, ${Math.round((100 * m.w) / m.h)}vh)` : '100vw';
   const inner = picture(photo, label, { eager, sizes: sizes || cover })
@@ -106,7 +112,7 @@ const pill = (href, label, cls = '') => `<a class="pill ${cls}" href="${href}"><
 
 // ------------------------------------------------------------------ layout
 function header() {
-  const links = D.nav.slice(0, 6).map((n) => `<a href="${u(n.href)}" data-text="${esc(n.label)}">${n.label}</a>`).join('');
+  const links = D.nav.slice(0, 6).map((n, li) => `<a href="${u(n.href)}" data-nav-link style="--li:${li}" aria-label="${esc(n.label)}"><span class="nl-t" aria-hidden="true">${[...n.label].map((c, i) => `<span class="nl-c" style="--i:${i}">${c}</span>`).join('')}</span><i class="nl-line"></i></a>`).join('');
   return `
 <header class="site-header" data-header>
   <a class="logo" href="${u()}" aria-label="Domaine Valcourt home"><span class="logo-mark">Valcourt</span></a>
@@ -180,7 +186,7 @@ function layout({ title, description, body, page = 'page', theme = 'light' }) {
 <meta property="og:description" content="${esc(description)}">
 <meta name="theme-color" content="#ECEAE5">
 <link rel="icon" href="${u('favicon.svg')}" type="image/svg+xml">
-${pagePreloads.splice(0).join('\n')}
+${pagePreloads.splice(0).join('\n')}${(pageUsed = new Set(), '')}
 <script type="module" src="/js/main.js"></script>
 </head>
 <body class="is-loading" data-page="${page}" data-base="${BASE}">
@@ -206,7 +212,7 @@ function factsBar(list, cls = '') {
   return `<dl class="facts ${cls}">${list.map((f) => `<div class="fact"><dt>${f.k}</dt><dd>${f.v}</dd></div>`).join('')}</dl>`;
 }
 
-const ghost = (word, cls = '') => `<span class="ghost ${cls}" data-ghost aria-hidden="true"><span data-pointer="36">${word}</span></span>`;
+const ghost = (word, cls = '') => `<span class="ghost ${cls}" data-ghost aria-hidden="true"><span data-pointer="36">${[...word].map((c) => `<span class="gl">${c}</span>`).join('')}</span></span>`;
 function pageHead(title, intro, { theme = 'light' } = {}) {
   const letters = title.split(' ').map((w) => `<span class="kt-w">${[...w].map((c) => `<span class="kt-l">${c}</span>`).join('')}</span>`).join(' ');
   return `
@@ -236,8 +242,8 @@ function residenceCard(r, i) {
 </a>`;
 }
 
-function residenceRow(r) {
-  const thumbs = r.shots.slice(0, 4).map((s, k) => `<div class="thumb t${k}">${media(`residence-${r.slug}-${k + 1}`, s, { ratio: k % 2 ? '3/4' : '4/3', speed: 0 })}</div>`).join('');
+function residenceRow(r, withThumbs = true) {
+  const thumbs = !withThumbs ? '' : r.shots.slice(0, 4).map((s, k) => `<div class="thumb t${k}">${media(`residence-${r.slug}-${k + 1}`, s, { ratio: k % 2 ? '3/4' : '4/3', speed: 0 })}</div>`).join('');
   return `
 <a class="rrow" href="${u(`residences/${r.slug}/`)}" data-beds="${r.beds}" data-building="${r.building}">
   <span class="rrow-name">${r.name}</span><span class="rrow-kind">${r.kind}</span><span class="rrow-surface">${r.surface}</span><span class="tag">${byslug(D.buildings, r.building).name}</span>
@@ -270,7 +276,9 @@ function buildingIndex() {
     const layout = [
       ['l-a', '3/4'], ['l-b', '4/5'], ['l-c', '1/1'],
     ];
-    const third = { 'grand-valcourt': 'garden-grande-cour-1', 'pavillon-est': 'residence-appartement-1', 'pavillon-ouest': 'space-bibliotheque-1', orangerie: 'garden-jardin-d-hiver-1', ateliers: 'residence-atelier-1' }[b.slug];
+    const candidates = { 'grand-valcourt': ['garden-grande-cour-1'], 'pavillon-est': ['residence-appartement-1'], 'pavillon-ouest': ['space-bibliotheque-1'], orangerie: ['garden-jardin-d-hiver-1'], ateliers: ['residence-atelier-1', 'residence-atelier-2', 'service-chauffeur-1', 'quartier-3'] }[b.slug];
+    const own = b.shots.map((_, k) => photoN(`building-${b.slug}-${k + 1}`));
+    const third = fresh(candidates, own);
     const list = [...b.shots.map((s, k) => ({ id: `building-${b.slug}-${k + 1}`, s })), { id: third, s: b.name }];
     const imgs = list.map(({ id, s }, k) => `<a href="${u(`batiments/${b.slug}/`)}" class="bi-img ${layout[(k + i) % 3][0]}-${k}" tabindex="-1">${media(id, s, { ratio: layout[(k + i) % 3][1], speed: 0.08 })}</a>`).join('');
     return `<div class="bi-item" data-bi-item="${i}">${imgs}</div>`;
@@ -292,7 +300,7 @@ function gardensGallery() {
   return `
 <section class="hgallery" data-hgallery data-theme="light">
   <div class="hg-pin">
-    <div class="hg-head grid">${split('h2', 'Gardens that change the house with every season.', 'h-xl')}<p>Over a hectare of yard, alleys, roofs and kitchen garden, all looked after by three full-time gardeners.</p></div>
+    <div class="hg-head grid">${split('h2', 'Gardens that [[change the house]] with every season.', 'h-xl')}<p>Over a hectare of yard, alleys, roofs and kitchen garden, all looked after by {{three full-time gardeners}}.</p></div>
     <div class="hg-track">${cards}<a class="hcard hcard-end" href="${u('jardins/')}"><span>All the gardens</span>${arrow}</a></div>
     <div class="hg-progress"><i data-hg-fill></i></div>
   </div>
@@ -309,7 +317,7 @@ function spacesAccordion({ full = false } = {}) {
   return `
 <section class="accordion-sec" data-theme="dark" data-accordion data-cover>
   <div class="grid">
-    ${full ? '' : split('h2', 'Rooms the whole estate shares, from a library with a fire to a pool under stone vaults.', 'acc-title h-lg')}
+    ${full ? '' : split('h2', 'Rooms the whole estate shares, from [[a library with a fire]] to [[a pool under stone vaults]].', 'acc-title h-lg')}
     <div class="acc-imgs">${imgs}</div>
     <div class="acc-list">${items}</div>
   </div>
@@ -322,7 +330,7 @@ function lifeStack() {
 <section class="day tx-grass" data-theme="light" data-day>
   <div class="day-row">
     <div class="day-panel day-intro" style="--h:${H[0]}%" tabindex="0">
-      <div class="day-intro-top"><h2 class="day-intro-title">A day at Valcourt</h2><p class="day-intro-text">From the first rake of the gravel to the last lamp in the ateliers, one day on the estate in six moments.</p></div>
+      <div class="day-intro-top"><h2 class="day-intro-title">A day at Valcourt</h2><p class="day-intro-text">From the first rake of the gravel to the last lamp in the ateliers, one day on the estate in {{six moments}}.</p></div>
       <a class="day-intro-link" href="${u('visiter/')}">Book a visit <i></i></a>
     </div>
     ${D.life.map((l, i) => `
@@ -354,7 +362,7 @@ function estateMap() {
 <section class="estate-map tx-grid" data-theme="light" data-estate>
   ${ghost('Plan')}
   <div class="grid">
-    ${split('h2', 'The plan of the estate, behind one gate on the rue des Tilleuls-Hauts.', 'em-title h-lg')}
+    ${split('h2', 'The plan of the estate, behind [[one gate]] on the rue des Tilleuls-Hauts.', 'em-title h-lg')}
     <ul class="em-list">${list.map((l) => `<li><a href="${u(l.href)}" data-map-link="${l.id}"><span>${l.name}</span><span class="muted">${l.kind}</span></a></li>`).join('')}</ul>
     <div class="em-svg">${estateMapSVG()}<div class="em-card" data-map-card><span class="em-card-name"></span><span class="em-card-kind muted"></span></div></div>
   </div>
@@ -362,18 +370,25 @@ function estateMap() {
 }
 
 function servicesSection({ full = false } = {}) {
-  const cards = D.services.map((s) => `
-  <a class="scard" href="${u(`services/${s.slug}/`)}" data-tilt>
-    <span class="scard-stat">${s.stat}</span><span class="scard-statlabel muted">${s.statLabel}</span>
-    <h3>${s.name}</h3><p>${s.lead}</p><span class="scard-go">${arrow}</span>
-  </a>`).join('');
+  // An index: one sticky photo window on the left, the five services as a ruled list on the right.
+  // Hovering or focusing a row (or scrolling past it on a phone) fills it with ink and swaps the photo and the big figure.
+  const shots = D.services.map((s, i) => `<div class="svc-shot${i === 0 ? ' is-active' : ''}" data-svc-shot="${i}">${media(`service-${s.slug}-1`, s.shots[0], { ratio: '4/5', speed: 0 })}</div>`).join('');
+  const stats = D.services.map((s, i) => `<span class="svc-big${i === 0 ? ' is-active' : ''}" data-svc-big="${i}"><span>${s.stat}</span></span>`).join('');
+  const rows = D.services.map((s, i) => `
+    <li><a class="svc-row${i === 0 ? ' is-active' : ''}" href="${u(`services/${s.slug}/`)}" data-svc-row="${i}">
+      <span class="svc-n">0${i + 1}</span>
+      <span class="svc-name">${s.name}</span>
+      <span class="svc-stat"><b>${s.stat}</b>${s.statLabel}</span>
+      <span class="svc-lead">${s.lead}</span>
+      <span class="svc-go" aria-hidden="true">${arrow}</span>
+    </a></li>`).join('');
   return `
-<section class="services-sec tx-hatch" data-theme="light">
-  <div class="grid">
-    ${full ? '' : split('h2', 'Service that feels like a good hotel, in a home that is entirely yours.', 'svc-title h-lg')}
-    <div class="scards">${cards}</div>
+<section class="services-sec tx-hatch" data-theme="light" data-services>
+  <div class="grid svc-wrap">
+    ${full ? '' : split('h2', 'Service that feels like a good hotel, in a home that is [[entirely yours]].', 'svc-title h-lg')}
+    <div class="svc-stage" aria-hidden="true">${shots}<div class="svc-bigs">${stats}</div></div>
+    <ol class="svc-list">${rows}</ol>
   </div>
-  ${floatingCard(D.services.map((s) => ({ k: s.name, v: `${s.stat} ${s.statLabel}` })))}
 </section>`;
 }
 
@@ -392,8 +407,8 @@ function storiesRail() {
   return `
 <section class="stories-sec tx-hatch" data-theme="light">
   ${ghost('Histoires', 'ghost-right')}
-  <div class="grid">${split('h2', 'Stories and tales from a house with a long memory.', 'h-lg stories-title')}${linkBtn(u('histoires/'), 'All stories', 'stories-all')}</div>
-  <div class="rail" data-rail><div class="rail-track">${D.stories.map((s, i) => storyCard(s, i, false, true)).join('')}</div></div>
+  <div class="grid">${split('h2', 'Stories and tales from a house with [[a long memory]].', 'h-lg stories-title')}${linkBtn(u('histoires/'), 'All stories', 'stories-all')}</div>
+  <div class="rail" data-rail><div class="rail-track">${[...D.stories].sort((a, b) => pageUsed.has(photoN(`story-${a.slug}-1`)) - pageUsed.has(photoN(`story-${b.slug}-1`))).map((s, i) => storyCard(s, i, false, true)).join('')}</div></div>
 </section>`;
 }
 
@@ -403,7 +418,7 @@ function peopleList() {
   return `
 <section class="people-sec tx-hatch" data-theme="light" data-people>
   <div class="grid">
-    ${split('h2', 'The people who keep the house, and the people who make it home.', 'h-lg people-title')}
+    ${split('h2', 'The people who [[keep the house]], and the people who [[make it home]].', 'h-lg people-title')}
     <ul class="people-list">${items}</ul>
   </div>
   <div class="portrait-follow" data-portrait-follow aria-hidden="true">${portraits}</div>
@@ -426,7 +441,7 @@ function quartierSection({ full = false } = {}) {
   return `
 <section class="quartier-sec tx-dots" data-theme="light" data-quartier>
   <div class="grid">
-    ${full ? '' : split('h2', 'Le Quartier: a village of markets and cafés, nine minutes from the Bois de Boulogne.', 'h-lg q-title')}
+    ${full ? '' : split('h2', 'Le Quartier: a village of markets and cafés, [[nine minutes from the Bois de Boulogne]].', 'h-lg q-title')}
     <div class="q-map" data-pointer="10">${quartierMapSVG(D.places)}</div>
     <ul class="q-list">${D.places.map((p, i) => `<li data-place="${i}"><span class="q-name">${p.name}</span><span class="muted">${p.type}</span><span class="q-walk"><b>${p.walk}</b> min walk</span></li>`).join('')}</ul>
   </div>
@@ -441,7 +456,7 @@ function availabilityTable(rows = D.availability) {
     const r = byslug(D.residences, a.res);
     return `<a class="avail-row" href="${u(`residences/${r.slug}/`)}"><span>${r.name}</span><span>${a.ref}</span><span>${byslug(D.buildings, a.building).name}</span><span>${a.floor}</span><span>${a.surface}</span><span>${a.beds}</span><span class="status s-${a.status.toLowerCase().replace(/\s/g, '-')}"><i></i>${a.status}</span></a>`;
   }).join('')}
-  <p class="avail-note muted">Prices on request. Every home is shown in person by appointment.</p>
+  <p class="avail-note muted">Prices on request. {{Every home is shown in person}} by appointment.</p>
 </div>`;
 }
 
@@ -464,7 +479,7 @@ function visitSection() {
 <section class="visit-sec tx-check" data-theme="light">
   ${ghost('Visite')}
   <div class="grid">
-    ${split('h2', 'Come and see it. Visits run every day except Sunday.', 'h-lg visit-title')}
+    ${split('h2', '[[Come and see it.]] Visits run every day except Sunday.', 'h-lg visit-title')}
     <div class="visit-avail">${availabilityTable(D.availability.slice(0, 6))}${linkBtn(u('visiter/'), 'Every available home')}</div>
     <div class="visit-form-wrap">${visitForm()}</div>
   </div>
@@ -506,11 +521,11 @@ function imageRows(rows) {
 
 // ------------------------------------------------------------------ home
 function home() {
-  const statement = `Domaine Valcourt is <span class="inline-media" data-inline-media>${inlineMedia('statement-film', 'Short film of the yard at dawn')}</span> five stone buildings around one great yard, in a quiet corner of the 16th arrondissement. Gardens on the ground, gardens on the roofs, and 212 homes that open onto them.`;
+  const statement = `Domaine Valcourt is <span class="inline-media" data-inline-media>${inlineMedia('statement-film', 'Short film of the yard at dawn')}</span> [[five stone buildings around one great yard]], in a quiet corner of the 16th arrondissement. Gardens on the ground, gardens on the roofs, and {{212 homes}} that open onto them.`;
   const body = `
 <section class="hero" data-hero data-theme="dark">
   <div class="hero-sticky">
-    <div class="hero-sky hero-layer" data-depth="0.15">
+    <div class="hero-sky">
       ${webPhoto(photoOf('hero-sky')) ? media('hero-sky', 'Cloudy blue sky', { ratio: 'auto', speed: 0, eager: true, cls: 'hero-sky-img', sizes: 'max(70vw, 105vh)' }) : '<div class="sky-gradient"></div><div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'}
     </div>
     <h1 class="hero-title hero-layer" data-depth="0.35" aria-label="Valcourt">${'VALCOURT'.split('').map((l) => `<span>${l}</span>`).join('')}</h1>
@@ -520,15 +535,15 @@ function home() {
     ${factsBar(D.facts, 'hero-facts')}
   </div>
   <div class="hero-scroll">
-    <p class="hero-scroll-a" data-split>Behind one iron gate: a yard of 1.2 hectares, sixty-four lime trees and a fountain that has been found twice.</p>
-    <p class="hero-scroll-b" data-split>Around it stand five buildings in Paris limestone, and on their roofs, more gardens still.</p>
+    <p class="hero-scroll-a" data-split>Behind one iron gate: {{a yard of 1.2 hectares}}, sixty-four lime trees and [[a fountain that has been found twice]].</p>
+    <p class="hero-scroll-b" data-split>Around it stand five buildings in Paris limestone, and on their roofs, [[more gardens still]].</p>
   </div>
 </section>
 
 <section class="statement grid" data-theme="light" data-cover>
   <div class="statement-text h-lg" data-split>${statement}</div>
   <div class="statement-cols">
-    <p data-fade>The estate is new to the market but not to Paris. Le Grand Valcourt was built in 1872 for a single family. Its yard, stables and orangery have been restored, and two new wings now stand where the old service buildings were.</p>
+    <p data-fade>{{The estate is new to the market but not to Paris.}} Le Grand Valcourt was built in 1872 for a single family. Its yard, stables and orangery have been restored, and two new wings now stand where the old service buildings were.</p>
     ${linkBtn(u('batiments/'), 'Discover the buildings')}
   </div>
 </section>
@@ -543,7 +558,7 @@ function home() {
 ${buildingIndex()}
 
 <section class="res-sec" data-theme="light">
-  <div class="grid res-head">${split('h2', 'Six ways to live at Valcourt, from a pied-à-terre to a penthouse with a garden on the roof.', 'h-lg')}${linkBtn(u('residences/'), 'All residences', 'res-all')}</div>
+  <div class="grid res-head">${split('h2', '[[Six ways to live]] at Valcourt, from a pied-à-terre to a penthouse with a garden on the roof.', 'h-lg')}${linkBtn(u('residences/'), 'All residences', 'res-all')}</div>
   ${residencesBrowser()}
 </section>
 
@@ -580,7 +595,9 @@ function detail({ kind, item, title, subtitle, facts, card, gallery, prefix, ext
   const shots = item.shots.map((s, k) => ({ id: `${prefix}-${item.slug}-${k + 1}`, s }));
   const hero = shots[0];
   // Gallery: this place's own photos, then related places, never repeating a photo on the page.
-  const seenPhotos = new Set([photoN(hero.id)]);
+  const nextImg = next ? fresh([next.img, next.img.replace(/-1$/, '-2')], [photoN(hero.id)]) : null;
+  const seenPhotos = new Set([photoN(hero.id), ...pageUsed, ...(nextImg ? [photoN(nextImg)] : [])]);
+  if (similar && next) similar = similar.filter((x) => x.href !== next.href);
   const cells = [...shots.slice(1), ...related.map((id) => ({ id, s: photoOf(spotOf(id)).title }))].filter((c) => (seenPhotos.has(photoN(c.id)) ? false : seenPhotos.add(photoN(c.id)))).slice(0, 3);
   const g = gallery !== false && cells.length ? `
 <section class="gallery" data-theme="light">
@@ -596,7 +613,7 @@ function detail({ kind, item, title, subtitle, facts, card, gallery, prefix, ext
 </section>` : '';
   const nx = next ? `
 <a class="next" href="${next.href}" data-theme="dark">
-  <div class="next-media">${media(next.img, next.shot, { ratio: 'auto', speed: 0 })}</div>
+  <div class="next-media">${media(nextImg, next.shot, { ratio: 'auto', speed: 0 })}</div>
   <span class="next-k">Next</span><span class="next-name h-xl">${next.name}</span>${arrow}
 </a>` : '';
   const body = `
@@ -656,7 +673,7 @@ function buildingPage(b, i) {
   const extra = uniq.length ? `
 <section class="inside grid" data-theme="light">
   <h2 class="h-sm">Homes inside</h2>
-  <div class="inside-list">${uniq.map(residenceRow).join('')}</div>
+  <div class="inside-list">${uniq.map((r) => residenceRow(r, false)).join('')}</div>
 </section>` : '';
   return detail({
     kind: 'building', mq: MQ.buildings, item: b, prefix: 'building', title: b.name, subtitle: `${b.role}.<br>${b.year}`,
@@ -757,7 +774,7 @@ function personPage(p, i) {
 ${marquee(MQ.people)}
 <section class="loves" data-theme="light">
   <div class="grid"><h2 class="h-sm">Places ${p.name.split(' ')[0]} loves</h2></div>
-  <div class="loves-list grid">${loves.map((l) => `<a class="love" href="${u(l.href)}" data-tilt>${media(`${l.pre}-${l.slug}-1`, l.shots[0], { ratio: '4/5', speed: 0 })}<h3>${l.name}</h3></a>`).join('')}</div>
+  <div class="loves-list grid">${loves.filter((l) => !pageUsed.has(photoN(fresh([`${l.pre}-${l.slug}-1`, `${l.pre}-${l.slug}-2`])))).map((l) => `<a class="love" href="${u(l.href)}" data-tilt>${media(fresh([`${l.pre}-${l.slug}-1`, `${l.pre}-${l.slug}-2`]), l.shots[0], { ratio: '4/5', speed: 0 })}<h3>${l.name}</h3></a>`).join('')}</div>
 </section>
 <a class="next" href="${u(`personnes/${n.slug}/`)}" data-theme="dark">
   <div class="next-media">${media(`person-${n.slug}-1`, `${n.name}, ${n.role.toLowerCase()}`, { ratio: 'auto', speed: 0 })}</div>
@@ -770,17 +787,17 @@ ${marquee(MQ.people)}
 function residencesIndex() {
   const rows = D.residences.slice(0, 3).map((r) => ({ img: `residence-${r.slug}-2`, shot: r.shots[1], title: r.name, text: r.lead, href: u(`residences/${r.slug}/`) }));
   const body = `
-${pageHead('Les Résidences', 'Six types of home across five buildings, from 48 m² to 320 m². Every one opens onto a garden, a balcony or a roof terrace.')}
+${pageHead('Les Résidences', 'Six types of home across five buildings, from 48 m² to 320 m². {{Every one opens onto a garden, a balcony or a roof terrace.}}')}
 <section class="res-sec res-sec-page" data-theme="light">${residencesBrowser({ filters: true })}</section>
 ${marquee(MQ.residences)}
 ${imageRows(rows)}
-<section class="visit-sec tx-check" data-theme="light"><div class="grid">${split('h2', 'Homes available now', 'h-lg visit-title')}<div class="visit-avail visit-avail-full">${availabilityTable()}</div></div></section>`;
+<section class="visit-sec tx-check" data-theme="light"><div class="grid">${split('h2', 'Homes [[available now]]', 'h-lg visit-title')}<div class="visit-avail visit-avail-full">${availabilityTable()}</div></div></section>`;
   return layout({ title: 'Les Résidences, Domaine Valcourt', description: 'Six types of home at Domaine Valcourt, from a pied-à-terre to a penthouse with a roof garden.', body, page: 'residences' });
 }
 
 function buildingsIndex() {
   const body = `
-${pageHead('Les Bâtiments', 'One great house of 1872, two new wings, an orangery and a row of carriage houses, all in the same Paris limestone.')}
+${pageHead('Les Bâtiments', '{{One great house of 1872}}, two new wings, an orangery and a row of carriage houses, all in the same Paris limestone.')}
 ${buildingIndex()}
 ${marquee(MQ.buildings)}
 ${estateMap()}`;
@@ -790,7 +807,7 @@ ${estateMap()}`;
 function gardensIndex() {
   const rows = D.gardens.map((g) => ({ img: `garden-${g.slug}-2`, shot: g.shots[1], title: g.name, text: g.lead, href: u(`jardins/${g.slug}/`) }));
   const body = `
-${pageHead('Les Jardins', 'A yard of 1.2 hectares, a winter garden, roofs of wildflowers, a kitchen garden and one quiet court of old lime trees.')}
+${pageHead('Les Jardins', '{{A yard of 1.2 hectares}}, a winter garden, roofs of wildflowers, a kitchen garden and one quiet court of old lime trees.')}
 ${gardensGallery()}
 ${marquee(MQ.gardens)}
 ${imageRows(rows)}`;
@@ -798,19 +815,19 @@ ${imageRows(rows)}`;
 }
 
 function spacesIndex() {
-  const body = `${pageHead('Les Espaces', 'Six shared rooms for every resident, open early and late, and looked after by the estate team.')}${spacesAccordion({ full: true })}${marquee(MQ.spaces)}${lifeStack()}`;
+  const body = `${pageHead('Les Espaces', '{{Six shared rooms}} for every resident, open early and late, and looked after by the estate team.')}${spacesAccordion({ full: true })}${marquee(MQ.spaces)}${lifeStack()}`;
   return layout({ title: 'Les Espaces, Domaine Valcourt', description: 'Shared spaces at Domaine Valcourt.', body, page: 'spaces' });
 }
 
 function servicesIndex() {
-  const body = `${pageHead('Les Services', 'Five services run by the estate’s own team, included in every home’s service charge.')}${marquee(MQ.services)}${servicesSection({ full: true })}${numbersSection()}`;
+  const body = `${pageHead('Les Services', 'Five services run by the estate’s own team, {{included in every home’s service charge}}.')}${marquee(MQ.services)}${servicesSection({ full: true })}${numbersSection()}`;
   return layout({ title: 'Les Services, Domaine Valcourt', description: 'Services at Domaine Valcourt.', body, page: 'services' });
 }
 
 function storiesIndex() {
   const cats = [...new Set(D.stories.map((s) => s.cat))];
   const body = `
-${pageHead('Histoires', 'Stories and tales from the estate: its history, its gardens, its restorers and the people who live here now.')}
+${pageHead('Histoires', '{{Stories and tales from the estate}}: its history, its gardens, its restorers and the people who live here now.')}
 <section class="stories-page" data-theme="light" data-story-filter>
   <div class="grid"><div class="cat-filter">${['All', ...cats].map((c, i) => `<button class="btn btn-cat${i === 0 ? ' is-active' : ''}" data-cat="${c}"><span class="pill-text" data-text="${c}">${c}</span></button>`).join('')}</div></div>
   <div class="stories-grid grid">${storyCard(D.stories[0], 0, true)}${D.stories.slice(1).map((s, i) => storyCard(s, i + 1)).join('')}</div>
@@ -822,17 +839,17 @@ ${marquee(MQ.stories)}`;
 function peopleIndex() {
   const cards = D.people.map((p, i) => `<a class="pcard" href="${u(`personnes/${p.slug}/`)}" data-col="${i % 4}">${media(`person-${p.slug}-1`, `${p.name}, ${p.role.toLowerCase()}`, { ratio: '4/5', speed: 0 })}<div class="pcard-meta"><h3>${p.name}</h3><span>${p.role}</span></div></a>`).join('');
   const body = `
-${pageHead('Les Personnes', 'Gardeners, concierges, makers and neighbours. The estate is only as good as the people in it.')}
+${pageHead('Les Personnes', 'Gardeners, concierges, makers and neighbours. {{The estate is only as good as the people in it.}}')}
 ${peopleList()}
 ${marquee(MQ.people)}
 <section class="team" data-theme="light"><div class="team-grid grid" data-team>${cards}</div></section>
-<section class="founder grid" data-theme="light"><blockquote class="h-md" data-split>“My great-great-grandfather moved this house four metres to save nine trees. We tried to restore it in that spirit.”</blockquote><svg class="signature" viewBox="0 0 320 90" aria-hidden="true" data-signature><path d="M12 55 C 28 18, 52 22, 48 58 S 74 82, 92 44 S 118 12, 126 52 S 152 70, 168 42 C 184 24, 198 36, 204 52 S 226 66, 246 38 S 276 26, 308 40"/></svg><p class="muted">Claire Varenne, architect of the restoration</p></section>`;
+<section class="founder grid" data-theme="light"><blockquote class="h-md" data-split>“My great-great-grandfather moved this house four metres [[to save nine trees]]. We tried to restore it in that spirit.”</blockquote><svg class="signature" viewBox="0 0 320 90" aria-hidden="true" data-signature><path d="M12 55 C 28 18, 52 22, 48 58 S 74 82, 92 44 S 118 12, 126 52 S 152 70, 168 42 C 184 24, 198 36, 204 52 S 226 66, 246 38 S 276 26, 308 40"/></svg><p class="muted">Claire Varenne, architect of the restoration</p></section>`;
   return layout({ title: 'Les Personnes, Domaine Valcourt', description: 'The people of Domaine Valcourt.', body, page: 'people' });
 }
 
 function quartierIndex() {
   const body = `
-${pageHead('Le Quartier', 'Markets, schools, cafés and a theatre within a few minutes on foot, and the Bois de Boulogne at the end of the street.')}
+${pageHead('Le Quartier', 'Markets, schools, cafés and a theatre within a few minutes on foot, and {{the Bois de Boulogne at the end of the street}}.')}
 ${quartierSection({ full: true })}
 ${marquee(MQ.quartier)}
 ${imageRows([
@@ -845,11 +862,11 @@ ${imageRows([
 
 function visitIndex() {
   const body = `
-${pageHead('Visiter', 'Visits run Monday to Saturday, 9:00 to 19:00. Tell us a little about what you are looking for and we will call you back within a day.')}
+${pageHead('Visiter', 'Visits run Monday to Saturday, 9:00 to 19:00. Tell us a little about what you are looking for and we will {{call you back within a day}}.')}
 <section class="visit-sec visit-page tx-check" data-theme="light">
   <div class="grid">
     <div class="visit-avail visit-avail-full">${availabilityTable()}</div>
-    <div class="visit-form-wrap">${split('h2', 'Request a visit', 'h-md')}${visitForm()}</div>
+    <div class="visit-form-wrap">${split('h2', 'Request [[a visit]]', 'h-md')}${visitForm()}</div>
     <div class="visit-contact"><p><span class="muted">Address</span><br>${D.site.address}<br>${D.site.city}</p><p><span class="muted">Email</span><br><a href="mailto:${D.site.email}">${D.site.email}</a></p><p><span class="muted">Phone</span><br>${D.site.phone}</p></div>
   </div>
 </section>
@@ -869,12 +886,28 @@ ${pageHead('Mentions légales', 'Domaine Valcourt is a fictional estate created 
 }
 
 function notFound() {
-  const body = `<section class="nf" data-theme="light"><h1 class="h-xl" data-split>This door leads nowhere.</h1><p data-fade>The page you were looking for is not on the estate.</p>${pill(u(), 'Back to the yard', 'pill-dark')}</section>`;
+  const body = `<section class="nf" data-theme="light"><h1 class="h-xl" data-split>This door leads [[nowhere]].</h1><p data-fade>The page you were looking for is not on the estate.</p>${pill(u(), 'Back to the yard', 'pill-dark')}</section>`;
   return layout({ title: 'Page not found, Domaine Valcourt', description: 'Page not found.', body, page: 'nf' });
 }
 
 // ------------------------------------------------------------------ write
+// Copy emphasis: {{words}} = bold, [[words]] = bold in the accent colour.
+// Inside tags (alt, aria-label, data-text...), <title>, <script> and <style> the markers are simply removed.
+const strip = (t) => t.replace(/\{\{|\}\}|\[\[|\]\]/g, '');
+function emphasize(html) {
+  let raw = false;
+  return html.split(/(<[^>]+>)/).map((part) => {
+    if (part.startsWith('<')) {
+      if (/^<(script|style|title)\b/i.test(part)) raw = true;
+      else if (/^<\/(script|style|title)>/i.test(part)) raw = false;
+      return strip(part);
+    }
+    if (raw) return /\[\[|\{\{/.test(part) ? strip(part) : part;
+    return part.replace(/\[\[(.+?)\]\]/g, '<b class="em em-c">$1</b>').replace(/\{\{(.+?)\}\}/g, '<b class="em">$1</b>');
+  }).join('');
+}
 function write(rel, html) {
+  html = emphasize(html);
   const file = path.join(SRC, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);

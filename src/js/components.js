@@ -22,7 +22,7 @@ export function initHero() {
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
   tl.to(sky, { yPercent: 10, ease: 'none' }, 0)
     .to(title, { y: () => window.innerHeight * 0.2, scale: 0.92, ease: 'none' }, 0)
-    .to(building, { y: () => -window.innerHeight * 0.12, scale: 1.08, ease: 'none' }, 0)
+    .to(building, { scale: 1.08, ease: 'none' }, 0) // grows from its base, so the hidden base never rises into view
     .to([sub, facts], { opacity: 0, y: -40, ease: 'none', duration: 0.1 }, 0)
     .to($('.hero-dim', hero), { opacity: 0.58, ease: 'power1.in' }, 0);
   $$('.hero-scroll [data-split]', hero).forEach((p) => ScrollTrigger.create({ trigger: p, start: 'top 85%', once: true, onEnter: () => revealLines(p) }));
@@ -123,8 +123,12 @@ export function initHGallery() {
     const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
     const tween = gsap.to(track, { x: () => -dist(), ease: 'none' });
     ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + dist(), pin, scrub: 1, animation: tween, invalidateOnRefresh: true, onUpdate: (s) => gsap.set(fill, { scaleX: s.progress }) });
-    gsap.set(cards, { clipPath: 'inset(0 0 100% 0)' });
-    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: () => gsap.to(cards, { clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'expo.inOut', stagger: 0.08 }) });
+    // scroll-linked entrance: as the section climbs into view the cards rise and unveil one after another,
+    // finishing as the section pins, so nothing pops in at a fixed moment
+    const intro = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top top', scrub: 0.8 } });
+    intro.fromTo(cards, { yPercent: 28, clipPath: 'inset(100% 0% 0% 0% round 6px)' }, { yPercent: 0, clipPath: 'inset(0% 0% 0% 0% round 6px)', ease: 'power2.out', stagger: 0.12, duration: 1 }, 0)
+      .fromTo($('.hg-head p', sec), { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.8 }, 0.1)
+      .fromTo($('.hg-progress', sec), { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, ease: 'power2.out', duration: 1 }, 0.3);
     if (!finePointer) return;
     const inners = cards.map((c) => $('.media-inner', c)).filter(Boolean);
     const setters = inners.map((m) => ({ x: gsap.quickTo(m, 'x', { duration: 1.2, ease: 'power3' }), s: gsap.quickTo(m, 'scale', { duration: 1.2, ease: 'power3' }) }));

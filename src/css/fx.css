@@ -60,5 +60,3 @@ a:hover > .media.has-dots.is-dev::before, a:hover .rcard-media .media.has-dots.i
 html.js .page-title:not(.is-in) .kt-l { transform: translateY(115%); }
 html:not(.js) .kt-l, .no-motion .kt-l { transform: none !important; }
 
-/* ------------------------------------------------------------ big type leans with scroll speed */
-.h-xl, .page-title, .marquee-sec .marquee { transform: skewX(calc(var(--lean, 0deg) * -1)); }

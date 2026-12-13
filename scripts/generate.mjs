@@ -292,7 +292,7 @@ function gardensGallery() {
   return `
 <section class="hgallery" data-hgallery data-theme="light">
   <div class="hg-pin">
-    <div class="hg-head grid">${split('h2', 'Gardens that change the house with every season.', 'h-xl')}<p data-fade>Over a hectare of yard, alleys, roofs and kitchen garden, all looked after by three full-time gardeners.</p></div>
+    <div class="hg-head grid">${split('h2', 'Gardens that change the house with every season.', 'h-xl')}<p>Over a hectare of yard, alleys, roofs and kitchen garden, all looked after by three full-time gardeners.</p></div>
     <div class="hg-track">${cards}<a class="hcard hcard-end" href="${u('jardins/')}"><span>All the gardens</span>${arrow}</a></div>
     <div class="hg-progress"><i data-hg-fill></i></div>
   </div>
@@ -514,7 +514,7 @@ function home() {
       ${webPhoto(photoOf('hero-sky')) ? media('hero-sky', 'Cloudy blue sky', { ratio: 'auto', speed: 0, eager: true, cls: 'hero-sky-img', sizes: 'max(70vw, 105vh)' }) : '<div class="sky-gradient"></div><div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'}
     </div>
     <h1 class="hero-title hero-layer" data-depth="0.35" aria-label="Valcourt">${'VALCOURT'.split('').map((l) => `<span>${l}</span>`).join('')}</h1>
-    <div class="hero-building hero-layer" data-depth="0.7">${(findImage('hero-building'), picture(photoOf('hero-building'), 'Le Grand Valcourt, the centrepiece building', { eager: true, sizes: 'min(124vw, 116vh)' })) || buildingSVG()}</div>
+    <div class="hero-building hero-layer" data-depth="0.7">${(findImage('hero-building'), picture(photoOf('hero-building'), 'Le Grand Valcourt, the centrepiece building', { eager: true, sizes: '(max-width: 900px) 210vw, min(124vw, 125vh)' })) || buildingSVG()}</div>
     <div class="hero-shade"></div><div class="hero-dim"></div>
     <p class="hero-sub hero-layer" data-depth="0.9">A walled estate of gardens and stone<br>in the 16th arrondissement of Paris</p>
     ${factsBar(D.facts, 'hero-facts')}

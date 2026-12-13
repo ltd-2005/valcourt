@@ -256,13 +256,13 @@ export function pageIntro(onReady, critical = Promise.resolve()) {
   const fromTransition = store_.get(TKEY);
   store_.del(TKEY);
   const done = () => { document.body.classList.remove('is-loading'); document.documentElement.classList.add('is-loaded'); onReady(); };
-  if (reduced) { loader?.remove(); done(); return; }
+  if (reduced) { document.documentElement.classList.remove('from-t'); loader?.remove(); done(); return; }
   if (fromTransition) {
     loader?.remove();
     // y: 0 matters (as in the menu): GSAP otherwise reads the panel's CSS translateY(100%) as a pixel offset,
     // which cancels the -100% and leaves the new page covered for good
     gsap.set(panel, { y: 0, yPercent: 0 });
-    critical.then(() => gsap.to(panel, { y: 0, yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05, onStart: done }));
+    critical.then(() => gsap.to(panel, { y: 0, yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05, onStart: done, onComplete: () => document.documentElement.classList.remove('from-t') }));
     return;
   }
   // the welcome screen plays on every fresh load and reload (links inside the site use the panel above instead)

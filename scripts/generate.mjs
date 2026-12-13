@@ -532,7 +532,6 @@ function home() {
   <div class="hero-sticky">
     <div class="hero-sky">
       ${webPhoto(photoOf('hero-sky')) ? media('hero-sky', 'Cloudy blue sky', { ratio: 'auto', speed: 0, eager: true, cls: 'hero-sky-img', sizes: 'max(70vw, 105vh)' }) : '<div class="sky-gradient"></div><div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'}
-      ${fs.existsSync(path.join(ROOT, 'public', 'video', 'hero-sky.mp4')) ? `<video class="hero-sky-video" data-sky-video muted loop playsinline preload="auto" poster="${u('video/hero-sky-poster.webp')}" aria-hidden="true" tabindex="-1"><source src="${u('video/hero-sky.webm')}" type="video/webm"><source src="${u('video/hero-sky.mp4')}" type="video/mp4"></video>` : ''}
     </div>
     <h1 class="hero-title hero-layer" data-depth="0.35" aria-label="Valcourt">${'VALCOURT'.split('').map((l) => `<span>${l}</span>`).join('')}</h1>
     ${heroSide('left', 51, 'Pavillon Ouest, set back on the left')}${heroSide('right', 52, 'Pavillon Est, set back on the right')}

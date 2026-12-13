@@ -1,12 +1,12 @@
 // Drawn SVGs: the placeholder hero building, the estate plan and the neighbourhood map.
 
 /** Haussmann-style façade used until hero-building.png is supplied. Transparent background. */
-export function buildingSVG() {
-  const W = 1600, bays = 11, left = 60, bayW = (W - left * 2) / bays;
+export function buildingSVG(bays = 11, label = 'Le Grand Valcourt (placeholder drawing until the building photo is added)') {
+  const left = 60, bayW = (1600 - left * 2) / 11, W = Math.round(left * 2 + bayW * bays);
   const floorsY = [300, 425, 550, 675, 800]; // window rows, floors 1 to 5 (top row first)
   let s = '';
   // chimneys
-  [150, 420, 760, 1080, 1420].forEach((x, i) => {
+  [150, 420, 760, 1080, 1420].map((x) => Math.round(x * W / 1600)).filter((x, i, a) => bays > 6 || i % 2 === 0).forEach((x, i) => {
     s += `<rect x="${x}" y="${40 + (i % 2) * 18}" width="46" height="110" fill="#a59f95"/><rect x="${x - 4}" y="${34 + (i % 2) * 18}" width="54" height="12" fill="#8f897f"/>`;
     s += `<rect x="${x + 8}" y="${20 + (i % 2) * 18}" width="10" height="16" fill="#7c766d"/><rect x="${x + 26}" y="${22 + (i % 2) * 18}" width="10" height="14" fill="#7c766d"/>`;
   });
@@ -65,7 +65,7 @@ export function buildingSVG() {
   }
   // pilasters at the ends
   s += `<rect x="${left}" y="272" width="22" height="828" fill="#d6cebf"/><rect x="${W - left - 22}" y="272" width="22" height="828" fill="#d6cebf"/>`;
-  return `<svg class="building-svg" viewBox="0 0 ${W} 1100" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Le Grand Valcourt (placeholder drawing until the building photo is added)">${s}</svg>`;
+  return `<svg class="building-svg" viewBox="0 0 ${W} 1100" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">${s}</svg>`;
 }
 
 /** Plan of the estate. Each element carries data-map-id so the list and the plan can light each other up. */

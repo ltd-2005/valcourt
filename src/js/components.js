@@ -87,10 +87,13 @@ function heroSkyline(hero) {
 export function initHero() {
   const hero = $('[data-hero]');
   if (hero) heroSkyline(hero);
+  // the drifting sky (a CSS loop, see .sky-loop in home.css) rests while the hero is off screen
+  const sky = hero && $('[data-sky-loop]', hero);
+  if (sky && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => sky.classList.toggle('is-paused', !e.isIntersecting)).observe(hero);
   if (!hero || reduced) return;
   const title = $('.hero-title', hero), building = $('.hero-building', hero), left = $('.hero-side-left', hero), right = $('.hero-side-right', hero), sub = $('.hero-sub', hero), facts = $('.hero-facts', hero), shade = $('.hero-shade', hero);
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
-  // the sky stays perfectly still: no zoom, scroll drift or pointer parallax
+  // the sky only drifts sideways on its own: no zoom, scroll drift or pointer parallax
   tl.to(title, { y: () => window.innerHeight * 0.2, scale: 0.92, ease: 'none' }, 0)
     .to(building, { scale: 1.08, ease: 'none' }, 0) // grows from its base, so the hidden base never rises into view
     // the side buildings are further away: they drift apart and sink a little, slower than the centrepiece grows

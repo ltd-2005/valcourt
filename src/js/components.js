@@ -139,7 +139,7 @@ export function initBuildingIndex() {
       // which left some photos, Les Ateliers' among them, clipped shut)
       gsap.set(img, { clipPath: 'inset(100% 0% 0% 0%)' });
       gsap.fromTo(img, { y: speed * -0.5 }, { y: speed * 0.5, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
-      ScrollTrigger.create({ trigger: img, start: 'top 92%', once: true, onEnter: () => gsap.to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }) });
+      ScrollTrigger.create({ trigger: img, start: 'top 100%', once: true, onEnter: () => gsap.to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.93, ease: 'expo.inOut' }) });
     });
   });
 }

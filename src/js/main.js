@@ -13,7 +13,7 @@ import {
   pageIntro, initTransitions, initScrollbar, initMagnetic, cursor, initFooter, initMarquees, initForms,
 } from './core.js';
 import {
-  heroIntro, initHero, initShrink, initBuildingIndex, initResidences, initHGallery, initAccordion, initLife,
+  heroIntro, initHero, initShrink, initBuildingIndex, initScatter, initResidences, initHGallery, initAccordion, initLife,
   initNumbers, initEstateMap, initServices, initFloatCards, initTilt, initRails, initPeople, initTestimonials, initQuartier, initMisc,
 } from './components.js';
 import { initHalftone, initKinetic, initPointerParallax, initGhosts } from './fx.js';
@@ -45,6 +45,7 @@ async function start() {
   initHGallery();
   initCovers();
   initBuildingIndex();
+  initScatter();
   initResidences();
   initAccordion();
   initLife();

@@ -151,3 +151,17 @@
 .plan-media { color: var(--ink); }
 .plan-svg { width: 100%; height: auto; display: block; }
 .plan-svg text { font-family: var(--text); }
+
+/* ------------------------------------------------------------ scattered listings (people, stories, residences, detail galleries)
+   Like the home page's building index: cards of different widths start in different columns, sit at staggered heights
+   and drift at their own speeds (initScatter). Every card keeps its own row space so names and titles stay readable. */
+.scatter { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 9vh; align-items: start; padding-inline: var(--m); }
+.scatter > .sc, .scatter > .sc:nth-child(n) { grid-column: var(--c) / span var(--s); margin-top: var(--y); position: relative; }
+.scatter > .sc:hover { z-index: 2; }
+.gallery.scatter { padding-bottom: 16vh; }
+.gal-cell.sc .media { border-radius: 6px; overflow: hidden; }
+.stories-grid.scatter .story-card.is-big { margin-bottom: 4vh; }
+@media (max-width: 900px) {
+  .scatter { row-gap: 7vh; }
+  .scatter > .sc, .scatter > .sc:nth-child(n) { grid-column: var(--mc) / span var(--ms); margin-top: 0; }
+}

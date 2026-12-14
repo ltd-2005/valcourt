@@ -144,6 +144,25 @@ export function initBuildingIndex() {
   });
 }
 
+// ------------------------------------------------------------ scattered listings: each card drifts at its own speed and
+// opens from the bottom, like the building index photos (speeds come from data-sc, set in scripts/generate.mjs)
+export function initScatter() {
+  if (reduced) return;
+  const k = window.innerWidth < 900 ? 0.25 : 0.5;
+  $$('[data-scatter] > .sc').forEach((card) => {
+    const speed = +card.dataset.sc * k;
+    const frame = $('.rcard-media, .media', card);
+    gsap.fromTo(card, { y: -speed }, { y: speed, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!frame) return;
+    gsap.set(frame, { clipPath: 'inset(100% 0% 0% 0%)' });
+    const inner = $('.media-inner', frame);
+    ScrollTrigger.create({ trigger: card, start: 'top 92%', once: true, onEnter: () => {
+      gsap.to(frame, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', onComplete: () => gsap.set(frame, { clearProps: 'clipPath' }) });
+      if (inner) gsap.fromTo(inner, { scale: 1.25 }, { scale: 1, duration: 1.9, ease: EASE });
+    } });
+  });
+}
+
 // ------------------------------------------------------------ residences: grid/list, cycling cards, filters
 export function initResidences() {
   $$('[data-rbrowser]').forEach((rb) => {
@@ -426,7 +445,7 @@ export function initQuartier() {
   });
 }
 
-// ------------------------------------------------------------ signatures, read progress, story filter, team drift, detail hero
+// ------------------------------------------------------------ signatures, read progress, story filter, detail hero
 export function initMisc() {
   $$('[data-signature] path').forEach((p) => {
     p.setAttribute('pathLength', '1');
@@ -445,10 +464,6 @@ export function initMisc() {
     }));
   });
   if (!reduced) {
-    $$('[data-team] .pcard').forEach((c) => {
-      const col = +c.dataset.col;
-      gsap.fromTo(c, { y: [40, -30, 70, -10][col] }, { y: [-40, 30, -70, 10][col], ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
     const dh = $('[data-dhero]');
     if (dh) {
       const m = $('.dhero-media', dh);

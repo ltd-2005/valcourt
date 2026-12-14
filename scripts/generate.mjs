@@ -107,6 +107,17 @@ const heroSide = (side, n, label) => {
   const pic = picture({ n, slug: `hero-building-${side}` }, label, { eager: true, sizes: '(max-width: 900px) 42vh, min(59vh, 46vw)' });
   return `<div class="hero-side hero-side-${side}${pic ? '' : ' is-drawn'}" data-hero-side="${side}">${pic || buildingSVG(6, `${label} (placeholder drawing until the cut-out is added)`)}</div>`;
 };
+/** The home hero sky: Đạt's seamless panorama (tools/make-sky.py), two copies side by side drifting left in one
+ *  endless loop. Each copy is its own composited image layer moved by a CSS transform, so the browser only slides
+ *  the decoded picture along and never repaints it. Loaded like the other first-screen photos: preloaded from the
+ *  head, held until __vrel() gives it sizes for this screen, and waited for by the loader. */
+const SKY_W = [2816, 5632], SKY_SIZES = 'max(496vh, 130vw)'; // the strip is 62vh tall and 8:1, see .sky-loop in home.css
+function skyLoop() {
+  const set = (ext) => SKY_W.map((w) => `${u(`images/hero-sky-loop-${w}.${ext}`)} ${w}w`).join(', ');
+  pagePreloads.push([set('avif'), SKY_SIZES]);
+  const tile = (copy) => `<picture class="sky-tile"><source type="image/avif" data-srcset="${set('avif')}" data-sizes="${SKY_SIZES}"><img data-srcset="${set('webp')}" data-sizes="${SKY_SIZES}" width="5632" height="704" alt="${copy ? '' : 'Blue sky with clouds drifting slowly to the left'}"${copy ? ' aria-hidden="true"' : ''} decoding="async" fetchpriority="high" data-eager data-photo-img></picture>`;
+  return `<div class="sky-loop" data-sky-loop>${tile(0)}${tile(1)}</div><script>__vrel()</script>`;
+}
 const tint = (photo) => { const m = webPhoto(photo); return m ? `background-color:${m.color};background-image:url(${m.lqip});` : ''; };
 
 /** A media frame. Uses the real photo when present, otherwise a labelled placeholder. */
@@ -568,7 +579,7 @@ function home() {
 <section class="hero" data-hero data-theme="dark">
   <div class="hero-sticky">
     <div class="hero-sky">
-      ${webPhoto(photoOf('hero-sky')) ? media('hero-sky', 'Cloudy blue sky', { ratio: 'auto', speed: 0, eager: true, cls: 'hero-sky-img', sizes: 'max(70vw, 105vh)' }) : '<div class="sky-gradient"></div><div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'}
+      ${skyLoop()}
     </div>
     <h1 class="hero-title hero-layer" data-depth="0.35" aria-label="Valcourt">${'VALCOURT'.split('').map((l) => `<span>${l}</span>`).join('')}</h1>
     ${heroSide('left', 51, 'Pavillon Ouest, set back on the left')}${heroSide('right', 52, 'Pavillon Est, set back on the right')}

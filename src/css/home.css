@@ -10,7 +10,7 @@
 .sky-tile { flex: none; height: 100%; }
 /* the copy overlaps by 1px so no hairline shows between them; the loop restarts on the same picture, 1px apart */
 .sky-tile + .sky-tile { margin-left: -1px; }
-.sky-tile img { display: block; height: 100%; width: auto; max-width: none; will-change: transform; animation: sky-drift 420s linear infinite; }
+.sky-tile img { display: block; height: 100%; width: auto; max-width: none; will-change: transform; animation: sky-drift 210s linear infinite; }
 .sky-loop.is-paused img { animation-play-state: paused; }
 @keyframes sky-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .sky-tile img { animation: none; } }

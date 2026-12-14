@@ -527,18 +527,6 @@ function visitForm() {
 </form>`;
 }
 
-function visitSection() {
-  return `
-<section class="visit-sec tx-check" data-theme="light">
-  ${ghost('Visite')}
-  <div class="grid">
-    ${split('h2', '[[Come and see it.]] Visits run every day except Sunday.', 'h-lg visit-title')}
-    <div class="visit-avail">${availabilityTable(D.availability.slice(0, 6))}${linkBtn(u('visiter/'), 'Every available home')}</div>
-    <div class="visit-form-wrap">${visitForm()}</div>
-  </div>
-</section>`;
-}
-
 // A moving line of words and photo pills. Words thicken and darken as the pointer passes over them.
 function marquee(items, { cls = '', theme = 'light', size = '' } = {}) {
   const seq = items.map((it) => (it.img
@@ -638,9 +626,7 @@ ${testimonialsSection()}
 
 ${marquee(MQ.home1)}
 
-${quartierSection()}
-
-${visitSection()}`;
+${quartierSection()}`;
   return layout({ title: 'Domaine Valcourt, a garden estate in Paris 16e', description: 'Five stone buildings around one great yard in Paris 16e. 212 homes, 1.2 hectares of gardens, delivery 2028.', body, page: 'home' });
 }
 

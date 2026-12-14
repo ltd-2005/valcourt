@@ -2,6 +2,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { sfx } from './sound.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -240,6 +241,7 @@ export function initMenu() {
     document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
     menu.setAttribute('aria-hidden', !open);
+    sfx.menu(open);
     if (open) { lenis?.stop(); tl.timeScale(1).play(); }
     else { lenis?.start(); tl.timeScale(1.6).reverse(); }
   };
@@ -262,7 +264,7 @@ export function pageIntro(onReady, critical = Promise.resolve()) {
     // y: 0 matters (as in the menu): GSAP otherwise reads the panel's CSS translateY(100%) as a pixel offset,
     // which cancels the -100% and leaves the new page covered for good
     gsap.set(panel, { y: 0, yPercent: 0 });
-    critical.then(() => gsap.to(panel, { y: 0, yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05, onStart: done, onComplete: () => document.documentElement.classList.remove('from-t') }));
+    critical.then(() => gsap.to(panel, { y: 0, yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05, onStart: () => { sfx.wipeIn(); done(); }, onComplete: () => document.documentElement.classList.remove('from-t') }));
     return;
   }
   // the welcome screen plays on every fresh load and reload (links inside the site use the panel above instead)
@@ -297,6 +299,7 @@ export function initTransitions() {
     e.preventDefault();
     sessionStorage.setItem(TKEY, '1');
     lenis?.stop();
+    sfx.wipeOut();
     gsap.fromTo(panel, { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, duration: 0.85, ease: 'expo.inOut', onComplete: () => { location.href = url.href; } });
   });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { gsap.set(panel, { y: 0, yPercent: 100 }); lenis?.start(); document.body.classList.remove('menu-open'); } });

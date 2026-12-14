@@ -158,6 +158,7 @@ function header() {
   <nav class="header-nav" aria-label="Main">${links}</nav>
   <div class="header-actions">
     ${pill(u('visiter/'), 'Book a visit', 'pill-cta')}
+    <button class="sound-btn is-on" type="button" data-sound-btn aria-pressed="true" aria-label="Turn sound off"><span class="sb-bar"></span><span class="sb-bar"></span><span class="sb-bar"></span><span class="sb-bar"></span></button>
     <button class="menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>`;

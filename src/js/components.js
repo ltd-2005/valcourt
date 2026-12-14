@@ -220,7 +220,10 @@ export function initHGallery() {
     if (reduced || window.innerWidth < 700) { track.style.overflowX = 'auto'; track.style.width = 'auto'; return; }
     const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
     const tween = gsap.to(track, { x: () => -dist(), ease: 'none' });
-    ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + dist(), pin, scrub: 0.6, anticipatePin: 1, animation: tween, invalidateOnRefresh: true, onUpdate: (s) => gsap.set(fill, { scaleX: s.progress }) });
+    // scrub: true and no anticipatePin. Lenis already smooths the scroll, so the track follows it 1:1. A scrub lag kept the
+    // cards sliding sideways after the pin let go, so the page moved two ways at once; anticipatePin (meant for native
+    // scroll) fixed the panel a few frames early on the way back up, and the heading jumped 40-65 px then crept back.
+    ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + dist(), pin, scrub: true, animation: tween, invalidateOnRefresh: true, onUpdate: (s) => gsap.set(fill, { scaleX: s.progress }) });
     // scroll-linked entrance: as the section climbs into view the cards rise and unveil one after another,
     // finishing as the section pins, so nothing pops in at a fixed moment
     // it ends well before the pin engages and follows the scroll closely, so nothing is still moving when the section locks

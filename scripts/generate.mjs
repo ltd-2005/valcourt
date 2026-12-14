@@ -285,11 +285,12 @@ function floatingCard(items) {
 </aside>`;
 }
 
-function residenceCard(r, i) {
+function residenceCard(r, i, scatter = false) {
   const b = byslug(D.buildings, r.building);
-  const imgs = r.shots.slice(0, 3).map((s, k) => `<div class="cycle-item${k === 0 ? ' is-active' : ''}">${media(`residence-${r.slug}-${k + 1}`, s, { ratio: i % 3 === 0 ? '4/5' : '1/1', speed: 0 })}</div>`).join('');
+  const sc = scatter ? scatterAt(i) : null;
+  const imgs = r.shots.slice(0, 3).map((s, k) => `<div class="cycle-item${k === 0 ? ' is-active' : ''}">${media(`residence-${r.slug}-${k + 1}`, s, { ratio: sc ? sc.ratio : i % 3 === 0 ? '4/5' : '1/1', speed: 0 })}</div>`).join('');
   return `
-<a class="rcard" href="${u(`residences/${r.slug}/`)}" data-beds="${r.beds}" data-building="${r.building}" data-fade>
+<a class="rcard${sc ? ' sc' : ''}" href="${u(`residences/${r.slug}/`)}" data-beds="${r.beds}" data-building="${r.building}" ${sc ? sc.attrs : 'data-fade'}>
   <div class="rcard-media" data-cycle>${imgs}<span class="rcard-plus" aria-hidden="true">+</span></div>
   <div class="rcard-meta"><h3>${r.name}</h3><p>${r.kind}. ${r.surface}</p><span class="tag">${b.name}</span></div>
 </a>`;
@@ -318,7 +319,7 @@ function residencesBrowser({ filters = false } = {}) {
   <div class="rbrowser-bar grid">
     <div class="view-toggle" role="tablist"><button class="is-active" data-view="grid">Grid</button><button data-view="list">List</button></div>
   </div>
-  <div class="rgrid">${D.residences.map(residenceCard).join('')}</div>
+  <div class="rgrid${filters ? ' scatter" data-scatter' : '"'}>${D.residences.map((r, i) => residenceCard(r, i, filters)).join('')}</div>
   <div class="rlist">${D.residences.map(residenceRow).join('')}</div>
   ${filterUI}
 </div>`;
@@ -446,10 +447,24 @@ function servicesSection({ full = false } = {}) {
 }
 
 const RAIL_RATIOS = ['4/3', '2/3', '1/1', '16/10', '3/4', '4/5', '1/1', '3/2'];
-function storyCard(s, i, big = false, rail = false) {
-  const ratio = rail ? RAIL_RATIOS[i % 8] : big ? '16/10' : i % 2 ? '4/5' : '3/4';
+// Scattered listing galleries (people, stories, residences, detail galleries), after the home page's building index:
+// varied widths and column starts, staggered tops, and each card drifting at its own speed (src/js/components.js initScatter).
+// Each entry: desktop column, span, top offset (vh), phone column, span, photo ratio.
+const SCATTER = [
+  [1, 5, 0, 1, 9, '4/5'], [7, 3, 16, 5, 8, '3/4'], [10, 3, 4, 2, 7, '1/1'], [3, 3, 0, 6, 7, '2/3'],
+  [7, 5, 10, 1, 8, '5/4'], [1, 4, 8, 4, 9, '3/4'], [6, 3, 26, 1, 7, '4/5'], [10, 3, 0, 6, 7, '1/1'],
+];
+const SCATTER_GAL = [[1, 6, 0, 1, 10, '4/5'], [8, 4, 18, 3, 10, '3/4'], [3, 7, 4, 1, 12, '16/9']];
+const SCATTER_SPEED = [-120, 80, -40, 140, -90, 50, 110, -70];
+function scatterAt(i, set = SCATTER) {
+  const [c, s, y, mc, ms, ratio] = set[i % set.length];
+  return { ratio, attrs: `style="--c:${c};--s:${s};--y:${y}vh;--mc:${mc};--ms:${ms}" data-sc="${SCATTER_SPEED[i % SCATTER_SPEED.length]}"` };
+}
+
+function storyCard(s, i, big = false, rail = false, sc = null) {
+  const ratio = sc ? sc.ratio : rail ? RAIL_RATIOS[i % 8] : big ? '16/10' : i % 2 ? '4/5' : '3/4';
   return `
-<a class="story-card${big ? ' is-big' : ''}${rail ? ` rv-${i % 8}` : ''}" href="${u(`histoires/${s.slug}/`)}" data-cat="${s.cat}">
+<a class="story-card${big ? ' is-big' : ''}${rail ? ` rv-${i % 8}` : ''}${sc ? ' sc' : ''}" href="${u(`histoires/${s.slug}/`)}" data-cat="${s.cat}" ${sc ? sc.attrs : ''}>
   ${media(`story-${s.slug}-1`, `${s.title}, lead image`, { ratio, speed: 0 })}
   <div class="story-meta"><span class="tag">${s.cat}</span><span class="muted">${s.date}. ${s.read}</span></div>
   <h3>${s.title}</h3>
@@ -640,10 +655,10 @@ function detail({ kind, item, title, subtitle, facts, card, gallery, prefix, ext
   if (similar && next) similar = similar.filter((x) => x.href !== next.href);
   const cells = [...shots.slice(1), ...related.map((id) => ({ id, s: photoOf(spotOf(id)).title }))].filter((c) => (seenPhotos.has(photoN(c.id)) ? false : seenPhotos.add(photoN(c.id)))).slice(0, 3);
   const g = gallery !== false && cells.length ? `
-<section class="gallery" data-theme="light">
+<section class="gallery scatter" data-scatter data-theme="light">
   ${cells.map((sh, k) => {
-    const wide = k % 3 === 2;
-    return `<div class="gal-cell ${wide ? 'is-wide' : ''}">${media(sh.id, sh.s, { ratio: wide ? '16/9' : '4/5', speed: 0.14, attrs: 'data-clip' })}</div>`;
+    const sc = scatterAt(k, SCATTER_GAL);
+    return `<div class="gal-cell sc" ${sc.attrs}>${media(sh.id, sh.s, { ratio: sc.ratio, speed: 0.1 })}</div>`;
   }).join('')}
 </section>` : '';
   const sim = similar && similar.length ? `
@@ -870,19 +885,19 @@ function storiesIndex() {
 ${pageHead('Histoires', '{{Stories and tales from the estate}}: its history, its gardens, its restorers and the people who live here now.')}
 <section class="stories-page" data-theme="light" data-story-filter>
   <div class="grid"><div class="cat-filter">${['All', ...cats].map((c, i) => `<button class="btn btn-cat${i === 0 ? ' is-active' : ''}" data-cat="${c}"><span class="pill-text" data-text="${c}">${c}</span></button>`).join('')}</div></div>
-  <div class="stories-grid grid">${storyCard(D.stories[0], 0, true)}${D.stories.slice(1).map((s, i) => storyCard(s, i + 1)).join('')}</div>
+  <div class="stories-grid grid scatter" data-scatter>${storyCard(D.stories[0], 0, true)}${D.stories.slice(1).map((s, i) => storyCard(s, i + 1, false, false, scatterAt(i))).join('')}</div>
 </section>
 ${marquee(MQ.stories)}`;
   return layout({ title: 'Histoires, Domaine Valcourt', description: 'Stories and tales from Domaine Valcourt.', body, page: 'stories' });
 }
 
 function peopleIndex() {
-  const cards = D.people.map((p, i) => `<a class="pcard" href="${u(`personnes/${p.slug}/`)}" data-col="${i % 4}">${media(`person-${p.slug}-1`, `${p.name}, ${p.role.toLowerCase()}`, { ratio: '4/5', speed: 0 })}<div class="pcard-meta"><h3>${p.name}</h3><span>${p.role}</span></div></a>`).join('');
+  const cards = D.people.map((p, i) => { const sc = scatterAt(i); return `<a class="pcard sc" href="${u(`personnes/${p.slug}/`)}" ${sc.attrs}>${media(`person-${p.slug}-1`, `${p.name}, ${p.role.toLowerCase()}`, { ratio: sc.ratio, speed: 0 })}<div class="pcard-meta"><h3>${p.name}</h3><span>${p.role}</span></div></a>`; }).join('');
   const body = `
 ${pageHead('Les Personnes', 'Gardeners, concierges, makers and neighbours. {{The estate is only as good as the people in it.}}')}
 ${peopleList()}
 ${marquee(MQ.people)}
-<section class="team" data-theme="light"><div class="team-grid grid" data-team>${cards}</div></section>
+<section class="team" data-theme="light"><div class="team-grid grid scatter" data-scatter>${cards}</div></section>
 <section class="founder grid" data-theme="light"><blockquote class="h-md" data-split>“My great-great-grandfather moved this house four metres [[to save nine trees]]. We tried to restore it in that spirit.”</blockquote><svg class="signature" viewBox="0 0 320 90" aria-hidden="true" data-signature><path d="M12 55 C 28 18, 52 22, 48 58 S 74 82, 92 44 S 118 12, 126 52 S 152 70, 168 42 C 184 24, 198 36, 204 52 S 226 66, 246 38 S 276 26, 308 40"/></svg><p class="muted">Claire Varenne, architect of the restoration</p></section>`;
   return layout({ title: 'Les Personnes, Domaine Valcourt', description: 'The people of Domaine Valcourt.', body, page: 'people' });
 }

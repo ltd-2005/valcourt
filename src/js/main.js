@@ -17,6 +17,7 @@ import {
   initNumbers, initEstateMap, initServices, initFloatCards, initTilt, initRails, initPeople, initTestimonials, initQuartier, initMisc,
 } from './components.js';
 import { initHalftone, initKinetic, initPointerParallax, initGhosts } from './fx.js';
+import { initSound } from './sound.js';
 import { initPhotos, criticalPhotos, registerPhotoCache } from './photos.js';
 
 document.documentElement.classList.add('js');
@@ -35,6 +36,7 @@ async function start() {
   initHeader();
   initMenu();
   initTransitions();
+  initSound();
   initScrollbar();
   initForms();
   cursor.init();

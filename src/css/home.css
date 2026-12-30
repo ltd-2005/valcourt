@@ -135,7 +135,7 @@
 .rcard:nth-child(6n + 4), .rcard:nth-child(6n + 5) { grid-column: span 3; }
 .rcard:nth-child(6n + 6) { grid-column: span 6; }
 .rcard-media { position: relative; display: grid; }
-.cycle-item { grid-area: 1 / 1; opacity: 0; transition: opacity 0.9s var(--ease); }
+.cycle-item { grid-area: 1 / 1; opacity: 0; transition: opacity 0.45s var(--ease); }
 .cycle-item.is-active { opacity: 1; }
 .cycle-item .media { height: 100%; }
 .rcard-media .media { transition: transform 1.2s var(--ease); }
@@ -155,11 +155,11 @@
 .rrow-name { font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: -0.02em; }
 .rrow .tag { justify-self: start; }
 .rrow-thumbs { display: flex; gap: 6px; align-items: flex-start; justify-content: flex-end; }
-.thumb { width: 22%; transform: translateY(14px) scale(0.9); opacity: 0.0; transition: transform 0.7s var(--ease), opacity 0.6s var(--ease); }
+.thumb { width: 22%; transform: translateY(14px) scale(0.9); opacity: 0.0; transition: transform 0.35s var(--ease), opacity 0.3s var(--ease); }
 .rrow:hover .thumb, .rrow.is-in .thumb { opacity: 1; transform: none; }
-.thumb.t1 { transition-delay: 0.05s; width: 26%; }
-.thumb.t2 { transition-delay: 0.1s; }
-.thumb.t3 { transition-delay: 0.15s; }
+.thumb.t1 { transition-delay: 0.025s; width: 26%; }
+.thumb.t2 { transition-delay: 0.05s; }
+.thumb.t3 { transition-delay: 0.075s; }
 .thumb .ph-label, .thumb .ph-file { display: none; }
 @media (max-width: 900px) { .rcard, .rcard:nth-child(n) { grid-column: span 12; } .rrow { grid-template-columns: 1fr 1fr; } .rrow-thumbs { grid-column: 1 / -1; justify-content: flex-start; } }
 
@@ -203,7 +203,7 @@
 .accordion-sec { background: var(--black); color: var(--bg); padding-block: 16vh 16vh; position: relative; z-index: 10; }
 .acc-title { grid-column: 1 / 11; margin-bottom: 10vh; }
 .acc-imgs { grid-column: 1 / 5; position: sticky; top: 20vh; align-self: start; aspect-ratio: 4 / 5; }
-.acc-img { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); transition: clip-path 0.9s var(--ease); }
+.acc-img { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); transition: clip-path 0.45s var(--ease); }
 .acc-img.is-active { clip-path: inset(0 0 0 0); z-index: 2; }
 .acc-img .media { height: 100%; aspect-ratio: auto; filter: grayscale(0.2); }
 .acc-list { grid-column: 6 / 13; }
@@ -320,7 +320,7 @@
 .svc-title { grid-column: 1 / 10; margin-bottom: 8vh; }
 /* photo window: the active service's photo wipes up over the last, its figure rises out of a mask */
 .svc-stage { grid-column: 1 / 6; position: sticky; top: calc(var(--header) + 4vh); aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: var(--bg-2); }
-.svc-shot { position: absolute; inset: 0; clip-path: inset(100% 0% 0% 0%); transition: clip-path 0.9s var(--ease); }
+.svc-shot { position: absolute; inset: 0; clip-path: inset(100% 0% 0% 0%); transition: clip-path 0.45s var(--ease); }
 .svc-shot.is-active { clip-path: inset(0% 0% 0% 0%); z-index: 2; }
 .svc-shot .media { height: 100%; aspect-ratio: auto; }
 .svc-shot .media.has-dots::before { display: none; }
@@ -406,7 +406,7 @@
 .pl-name { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4vw, 66px); letter-spacing: -0.045em; line-height: 1; }
 .pl-role { font-size: 16px; }
 .portrait-follow { position: fixed; left: 0; top: 0; width: 240px; z-index: 30; pointer-events: none; opacity: 0; transform: scale(0.6); }
-.pf-item { position: absolute; inset: 0 auto auto 0; width: 240px; opacity: 0; transition: opacity 0.35s; }
+.pf-item { position: absolute; inset: 0 auto auto 0; width: 240px; opacity: 0; transition: opacity 0.175s; }
 .pf-item.is-active { opacity: 1; }
 @media (hover: none) { .portrait-follow { display: none; } }
 

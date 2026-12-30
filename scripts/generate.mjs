@@ -240,6 +240,8 @@ function layout({ title, description, body, page = 'page', theme = 'light' }) {
 <meta name="twitter:image" content="https://ltd-2005.github.io/valcourt/share.jpg">
 <meta name="theme-color" content="#ECEAE5">
 <link rel="icon" href="${u('favicon.svg')}" type="image/svg+xml">
+<!-- resting on a link fetches that page ahead of the click (Chromium; the browser skips it on Save-Data) -->
+<script type="speculationrules">${safeJs(JSON.stringify({ prefetch: [{ where: { href_matches: `${BASE}*` }, eagerness: 'moderate' }] }))}</script>
 ${(pageUsed = new Set(), '')}
 <script type="module" src="/js/main.js"></script>
 </head>

@@ -9,7 +9,7 @@ import '../css/pages.css';
 import '../css/fx.css';
 
 import {
-  ScrollTrigger, reduced, initScroll, initSplits, initReveals, initCovers, initHeader, initMenu,
+  ScrollTrigger, reduced, initScroll, initSplits, initReveals, openReveals, initCovers, initHeader, initMenu,
   pageIntro, initTransitions, initScrollbar, initMagnetic, cursor, initFooter, initMarquees, initForms,
 } from './core.js';
 import {
@@ -65,12 +65,14 @@ async function start() {
   initPointerParallax();
   initGhosts();
   initHalftone();
+  initReveals();
+  ScrollTrigger.refresh();
+  // only what plays as the page opens is left for that moment
   pageIntro(() => {
     initKinetic();
     heroIntro();
     initMisc();
-    initReveals();
-    ScrollTrigger.refresh();
+    openReveals();
   }, critical);
 }
 

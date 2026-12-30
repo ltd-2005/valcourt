@@ -37,9 +37,9 @@ body::after {
   content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; --dot: 2.4px;
   background: radial-gradient(circle, var(--bg) 0 var(--dot), transparent calc(var(--dot) + 0.4px)) 0 0 / 6px 6px;
   mix-blend-mode: screen; opacity: 0.85;
-  transition: --dot 1.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 1.8s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: --dot 0.9s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.media.has-dots.is-dev::before { --dot: 0px; opacity: 0; visibility: hidden; transition: --dot 1.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 1.8s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 1.8s; }
+.media.has-dots.is-dev::before { --dot: 0px; opacity: 0; visibility: hidden; transition: --dot 0.9s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 0.9s; }
 /* hovering a card brings a light screen back for a moment */
 a:hover > .media.has-dots.is-dev::before, a:hover .rcard-media .media.has-dots.is-dev::before, .love:hover .media.has-dots::before { --dot: 0.9px; opacity: 0.5; visibility: visible; transition: --dot 0.5s, opacity 0.5s, visibility 0s; }
 

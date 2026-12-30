@@ -1,5 +1,5 @@
 // Section components. Each init function is safe to call on any page.
-import { gsap, ScrollTrigger, $, $$, reduced, finePointer, EASE, revealLines, cursor, lenis, debounce, onVisible } from './core.js';
+import { gsap, ScrollTrigger, $, $$, reduced, finePointer, EASE, revealLines, cursor, lenis, debounce, onVisible, whenOpen } from './core.js';
 
 // ------------------------------------------------------------ home hero: four depths + pointer tilt
 export function heroIntro() {
@@ -10,8 +10,8 @@ export function heroIntro() {
   if (reduced) return;
   gsap.timeline()
     .fromTo(letters, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, ease: EASE, stagger: 0.06 }, 0.1)
-    .fromTo(sides, { yPercent: 14 }, { yPercent: 0, duration: 2.2, ease: EASE, stagger: 0.08 }, 0.2)
-    .fromTo(building, { yPercent: 18 }, { yPercent: 0, duration: 2, ease: EASE }, 0.25)
+    .fromTo(sides, { yPercent: 14 }, { yPercent: 0, duration: 1.1, ease: EASE, stagger: 0.04 }, 0.1)
+    .fromTo(building, { yPercent: 18 }, { yPercent: 0, duration: 1, ease: EASE }, 0.125)
     .fromTo($$('.hero-sub, .hero-facts .fact', hero), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.07 }, 0.9);
 }
 
@@ -139,7 +139,7 @@ export function initBuildingIndex() {
       // which left some photos, Les Ateliers' among them, clipped shut)
       gsap.set(img, { clipPath: 'inset(100% 0% 0% 0%)' });
       gsap.fromTo(img, { y: speed * -0.5 }, { y: speed * 0.5, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
-      ScrollTrigger.create({ trigger: img, start: 'top 100%', once: true, onEnter: () => gsap.to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.93, ease: 'expo.inOut' }) });
+      ScrollTrigger.create({ trigger: img, start: 'top 100%', once: true, onEnter: whenOpen(() => gsap.to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.465, ease: 'expo.inOut' })) });
     });
   });
 }
@@ -156,10 +156,10 @@ export function initScatter() {
     if (!frame) return;
     gsap.set(frame, { clipPath: 'inset(100% 0% 0% 0%)' });
     const inner = $('.media-inner', frame);
-    ScrollTrigger.create({ trigger: card, start: 'top 92%', once: true, onEnter: () => {
-      gsap.to(frame, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', onComplete: () => gsap.set(frame, { clearProps: 'clipPath' }) });
-      if (inner) gsap.fromTo(inner, { scale: 1.25 }, { scale: 1, duration: 1.9, ease: EASE });
-    } });
+    ScrollTrigger.create({ trigger: card, start: 'top 92%', once: true, onEnter: whenOpen(() => {
+      gsap.to(frame, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'expo.inOut', onComplete: () => gsap.set(frame, { clearProps: 'clipPath' }) });
+      if (inner) gsap.fromTo(inner, { scale: 1.25 }, { scale: 1, duration: 0.95, ease: EASE });
+    }) });
   });
 }
 
@@ -171,7 +171,7 @@ export function initResidences() {
       const list = b.dataset.view === 'list';
       const target = list ? $('.rlist', rb) : $('.rgrid', rb);
       rb.classList.toggle('is-list', list);
-      gsap.fromTo(target.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE, stagger: 0.05, overwrite: true });
+      gsap.fromTo(target.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: EASE, stagger: 0.025, overwrite: true });
       ScrollTrigger.refresh();
     }));
     // touch: show thumbnails for rows in view
@@ -188,7 +188,7 @@ export function initResidences() {
           const okB = building === 'all' || c.dataset.building === building;
           c.classList.toggle('is-filtered-out', !(okBeds && okB));
         });
-        gsap.fromTo($$('.rcard:not(.is-filtered-out), .rrow:not(.is-filtered-out)', rb), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: EASE, stagger: 0.04 });
+        gsap.fromTo($$('.rcard:not(.is-filtered-out), .rrow:not(.is-filtered-out)', rb), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: EASE, stagger: 0.02 });
         ScrollTrigger.refresh();
       });
     }
@@ -279,9 +279,9 @@ export function initLife() {
     if (reduced) return;
     const clips = panels.map((p) => $('.day-clip', p) || p);
     gsap.set(clips, { clipPath: 'inset(100% 0% 0% 0%)' });
-    ScrollTrigger.create({ trigger: row, start: 'top 78%', once: true, onEnter: () => {
-      gsap.to(clips, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', stagger: 0.08, clearProps: 'clipPath' });
-    } });
+    ScrollTrigger.create({ trigger: row, start: 'top 78%', once: true, onEnter: whenOpen(() => {
+      gsap.to(clips, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'expo.out', stagger: 0.04, clearProps: 'clipPath' });
+    }) });
     gsap.fromTo(row, { y: 60 }, { y: -40, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 }
@@ -390,7 +390,7 @@ export function initRails() {
       const skew = Math.max(-4, Math.min(4, (target - x) * 0.01));
       track.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${skew.toFixed(2)}deg)`;
     });
-    if (!reduced) gsap.fromTo($$('.story-card', track), { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 1.4, ease: EASE, stagger: 0.07, scrollTrigger: { trigger: rail, start: 'top 85%', once: true } });
+    if (!reduced) gsap.fromTo($$('.story-card', track), { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.7, ease: EASE, stagger: 0.035, scrollTrigger: { trigger: rail, start: 'top 85%', once: true } });
   });
 }
 
@@ -405,7 +405,7 @@ export function initPeople() {
     let lx = 0;
     const list = $('.people-list', sec);
     list.addEventListener('pointermove', (e) => { xTo(e.clientX + 30); yTo(e.clientY - 160); rTo(Math.max(-12, Math.min(12, (e.clientX - lx) * 0.6))); lx = e.clientX; });
-    list.addEventListener('pointerenter', () => gsap.to(follow, { opacity: 1, scale: 1, duration: 0.5, ease: EASE }));
+    list.addEventListener('pointerenter', () => gsap.to(follow, { opacity: 1, scale: 1, duration: 0.25, ease: EASE }));
     list.addEventListener('pointerleave', () => gsap.to(follow, { opacity: 0, scale: 0.6, duration: 0.4, ease: EASE }));
     links.forEach((l) => l.addEventListener('pointerenter', () => items.forEach((it) => it.classList.toggle('is-active', it.dataset.pf === l.dataset.person))));
   });
@@ -462,7 +462,7 @@ export function initMisc() {
     btns.forEach((b) => b.addEventListener('click', () => {
       btns.forEach((x) => x.classList.toggle('is-active', x === b));
       cards.forEach((c) => c.classList.toggle('is-filtered-out', b.dataset.cat !== 'All' && c.dataset.cat !== b.dataset.cat));
-      gsap.fromTo(cards.filter((c) => !c.classList.contains('is-filtered-out')), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE, stagger: 0.05 });
+      gsap.fromTo(cards.filter((c) => !c.classList.contains('is-filtered-out')), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: EASE, stagger: 0.025 });
       ScrollTrigger.refresh();
     }));
   });
@@ -470,7 +470,7 @@ export function initMisc() {
     const dh = $('[data-dhero]');
     if (dh) {
       const m = $('.dhero-media', dh);
-      gsap.fromTo(m, { scale: 1.18 }, { scale: 1, duration: 2.4, ease: EASE });
+      gsap.fromTo(m, { scale: 1.18 }, { scale: 1, duration: 1.2, ease: EASE });
       gsap.fromTo($$('.dhero-facts .fact, .dhero-back', dh), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.06, delay: 0.5 });
     }
   }

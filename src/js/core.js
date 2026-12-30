@@ -19,6 +19,10 @@ export function initScroll() {
   if (reduced) return;
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
   window.__l = lenis;
+  // One ScrollTrigger pass per frame: while Lenis glides, the browser's own scroll event reports the same movement a
+  // second time, after the tweens have written their styles, and reading the position then forced a full style pass.
+  // Window scroll listeners therefore miss the glide: anything that must hear every scroll uses lenis.on('scroll').
+  document.addEventListener('scroll', (e) => { if (e.target === document && lenis.isScrolling === 'smooth') e.stopImmediatePropagation(); }, { capture: true, passive: true });
   lenis.on('scroll', ScrollTrigger.update);
   // prioritised: Lenis scrolls before GSAP renders its tweens, so window.scrollTo meets clean layout and the
   // scrubbed tweens ScrollTrigger sets from the new position render in the same frame
@@ -26,7 +30,7 @@ export function initScroll() {
   gsap.ticker.lagSmoothing(0);
 }
 ScrollTrigger.config({ ignoreMobileResize: true });
-gsap.config({ force3D: true });
+gsap.config({ force3D: 'auto' }); // a GPU layer while a tween runs, given back when it ends
 if (document.readyState !== 'complete') window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
 /** Calls fn(true/false) when el comes into or leaves the screen (with a margin), so hidden loops can idle. */
@@ -39,7 +43,9 @@ export const scrollTo = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.6 }) : w
 
 // ------------------------------------------------------------ line splitting
 const store = new WeakMap();
-export function splitLines(el) {
+// Three steps, so many titles can be split with a single layout: wrap every word, measure them all, then build the lines.
+export function splitLines(el) { return buildLines(el, groupLines(el, wrapWords(el))); }
+function wrapWords(el) {
   if (!store.has(el)) store.set(el, el.innerHTML);
   else el.innerHTML = store.get(el);
   const units = [];
@@ -75,7 +81,10 @@ export function splitLines(el) {
     });
   };
   walk(el);
-  // group by vertical position
+  return units;
+}
+// group by vertical position (reads layout only)
+function groupLines(el, units) {
   const lines = [];
   let current = null, lastTop = null;
   const tol = parseFloat(getComputedStyle(el).fontSize) * 0.45;
@@ -86,6 +95,9 @@ export function splitLines(el) {
     if (lastTop === null || Math.abs(top - lastTop) > tol) { current = []; lines.push(current); lastTop = top; }
     current.push(u);
   });
+  return lines;
+}
+function buildLines(el, lines) {
   el.innerHTML = '';
   lines.forEach((line) => {
     const l = document.createElement('span'); l.className = 'line';
@@ -99,7 +111,8 @@ export function splitLines(el) {
 
 export function initSplits() {
   const els = $$('[data-split]');
-  els.forEach((el) => splitLines(el));
+  const units = els.map(wrapWords), lines = els.map((el, i) => groupLines(el, units[i]));
+  els.forEach((el, i) => buildLines(el, lines[i]));
   let w = window.innerWidth;
   window.addEventListener('resize', debounce(() => {
     if (Math.abs(window.innerWidth - w) < 40) return;
@@ -115,6 +128,12 @@ export function revealLines(el, delay = 0) {
 }
 
 // ------------------------------------------------------------ reveals
+// The reveals are set up under the welcome screen and wait here until it opens, so the opening itself has little to do.
+let queue = [];
+export const whenOpen = (fn) => () => (queue ? queue.push(fn) : fn());
+export function openReveals() { const q = queue || []; queue = null; q.forEach((fn) => fn()); }
+/** Anything that carries a photo is revealed in half the time of text. */
+const hasPhoto = (el) => !!el.querySelector('.media');
 export function initReveals(skipSelector = '[data-intro]') {
   if (reduced) {
     $$('[data-split] .line-inner').forEach((l) => (l.style.transform = 'none'));
@@ -123,24 +142,24 @@ export function initReveals(skipSelector = '[data-intro]') {
   }
   $$('[data-split]').forEach((el) => {
     if (el.closest(skipSelector)) return;
-    ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => revealLines(el) });
+    ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: whenOpen(() => revealLines(el)) });
   });
   $$('[data-fade]').forEach((el) => {
-    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 1.3, ease: EASE, delay: (el.dataset.delay || 0) * 1 }) });
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: whenOpen(() => gsap.to(el, { opacity: 1, y: 0, duration: hasPhoto(el) ? 0.65 : 1.3, ease: EASE, delay: (el.dataset.delay || 0) * 1 })) });
   });
   $$('[data-stagger]').forEach((el) => {
     const kids = [...el.children];
     gsap.set(kids, { opacity: 0, y: 24 });
-    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(kids, { opacity: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.06 }) });
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: whenOpen(() => gsap.to(kids, { opacity: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.06 })) });
   });
   $$('[data-clip]').forEach((el) => {
     const inner = $('.media-inner', el) || el.firstElementChild;
     ScrollTrigger.create({
       trigger: el, start: 'top 88%', once: true,
-      onEnter: () => {
-        gsap.to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' });
-        if (inner) gsap.fromTo(inner, { scale: 1.3 }, { scale: 1, duration: 2, ease: EASE });
-      },
+      onEnter: whenOpen(() => {
+        gsap.to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'expo.inOut' });
+        if (inner) gsap.fromTo(inner, { scale: 1.3 }, { scale: 1, duration: 1, ease: EASE });
+      }),
     });
   });
   // parallax inside media frames
@@ -195,7 +214,7 @@ export function initHeader() {
   // The theme under the header, read once per frame at most, at the start of the frame while layout is still clean.
   // It reads the boxes of the themed sections instead of hit testing the page: elementsFromPoint inside the scroll
   // event forced a full style and layout pass every frame, and even at the start of the frame it cost ~1 ms.
-  let compact = null, dark = null, dirty = true;
+  let compact = null, dark = null, dirty = true, switching = 0;
   const skip = '[data-header], [data-menu], .loader, .transition, .float-card, .filters, .portrait-follow';
   const zones = $$('[data-theme]').filter((z) => !z.closest(skip))
     .map((z, i) => { let d = 0; for (let p = z.parentElement; p; p = p.parentElement) if (p.dataset && p.dataset.theme) d++; return { z, d, i, foot: z.matches('footer, footer *') }; })
@@ -214,7 +233,10 @@ export function initHeader() {
       if (r.top <= 30 && r.bottom > 30 && r.left <= x && r.right > x && r.height) { theme = z.dataset.theme; break; }
     }
     const d = theme === 'dark';
-    if (d !== dark) header.classList.toggle('is-dark', (dark = d));
+    if (d !== dark) {
+      if (dark !== null) { header.classList.add('is-switching'); clearTimeout(switching); switching = setTimeout(() => header.classList.remove('is-switching'), 600); }
+      header.classList.toggle('is-dark', (dark = d));
+    }
   };
   const mark = () => (dirty = true);
   probe();
@@ -257,7 +279,9 @@ export function pageIntro(onReady, critical = Promise.resolve()) {
   const loader = $('[data-loader]');
   const fromTransition = store_.get(TKEY);
   store_.del(TKEY);
-  const done = () => { document.body.classList.remove('is-loading'); document.documentElement.classList.add('is-loaded'); onReady(); };
+  // turning transitions on restyles the whole page, so it happens while the welcome word stands still, not as the screen opens
+  const settle = () => document.documentElement.classList.add('is-settled');
+  const done = () => { settle(); document.body.classList.remove('is-loading'); document.documentElement.classList.add('is-loaded'); onReady(); };
   if (reduced) { document.documentElement.classList.remove('from-t'); loader?.remove(); done(); return; }
   if (fromTransition) {
     loader?.remove();
@@ -278,7 +302,7 @@ export function pageIntro(onReady, critical = Promise.resolve()) {
     const intro = gsap.timeline()
       .fromTo(letters, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 1.2, ease: EASE, stagger: 0.06 })
       .to(bar, { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0.1);
-    Promise.all([critical, new Promise((r) => intro.eventCallback('onComplete', r))]).then(() => out.play());
+    Promise.all([critical, new Promise((r) => intro.eventCallback('onComplete', r))]).then(() => { settle(); out.play(); });
     return;
   }
   loader?.remove();
@@ -318,7 +342,7 @@ export function initScrollbar() {
     const max = docH - vh;
     const nh = Math.round(Math.max(40, (vh / docH) * vh));
     if (nh !== h) bar.style.height = (h = nh) + 'px';
-    bar.style.transform = `translate3d(0,${((window.scrollY / Math.max(max, 1)) * (vh - h)).toFixed(1)}px,0)`;
+    bar.style.transform = `translate3d(0,${(((lenis ? lenis.animatedScroll : window.scrollY) / Math.max(max, 1)) * (vh - h)).toFixed(1)}px,0)`;
     if (!on) { on = true; document.documentElement.classList.add('is-scrolling'); }
     clearTimeout(t); t = setTimeout(() => { on = false; document.documentElement.classList.remove('is-scrolling'); }, 900);
   };
